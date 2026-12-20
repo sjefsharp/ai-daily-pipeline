@@ -54,6 +54,12 @@ The repo contains the charter, README, pipeline tooling, and CI. The first workf
 - Write miscellaneous documents, except Agent Customizations, with the `humanizer` skill.
 - Work in the current working directory; do not read or take sibling folders into context.
 
+## PR checks
+
+- The PR title and commits follow Conventional Commits, with an optional catalog gitmoji. The commitlint CI job checks them.
+- The PR body follows the required sections, checks its boxes, and includes a mermaid diagram in its own `## Diagram` section. The `repo-hygiene` CI job checks this.
+- The commit-msg hook covers commit messages; CI covers PR title and body.
+
 ## Conventions
 
 - Use Markdown with short headings and lists. Keep the charter's stage names: Intake, Specification, Architecture and design, Work breakdown, Implementation, Verification and validation, Release, Operate.
