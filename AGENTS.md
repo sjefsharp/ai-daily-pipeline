@@ -50,9 +50,16 @@ The repo contains the charter, README, pipeline tooling, and CI. The first workf
 
 ## Factory workflow
 
-- After project creation, create an issue for each later step or task with the `humanizer` skill. Each issue describes the next step or task. Read the issue and perform it.
+- After project creation, create an issue for each later step or task with the `humanizer` skill. Each issue describes the next step or task. Read the issue and perform it. For reading and interacting with issues, load `github-issue-interaction`; read the full body, comments, labels, state, and project item before acting.
 - Write miscellaneous documents, except Agent Customizations, with the `humanizer` skill.
 - Work in the current working directory; do not read or take sibling folders into context.
+
+## Issue reading and interaction
+
+- Load `github-issue-interaction` before reading or updating issues.
+- Read the full issue body, comments, labels, state, and project item; do not treat an emoji reaction as approval.
+- Record explicit written approval in an issue comment with approver, date, and scope; update `approved: yes`/change control in canonical documents.
+- Apply issue state and labels together, sync project Status, and close/reopen one issue per command.
 
 ## Strategic Architecture & Motivation Modeling
 
