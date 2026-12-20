@@ -17,10 +17,10 @@ let messages = [raw];
 if (rangeIndex !== -1) {
   const base = args[rangeIndex + 1];
   const head = args[rangeIndex + 2];
-  const log = execFileSync('git', ['log', '--format=%B%x1e', `${base}..${head}`], { encoding: 'utf8' });
+  const log = execFileSync('/usr/bin/git', ['log', '--format=%B%x1e', `${base}..${head}`], { encoding: 'utf8' });
   messages = log.split('\x1e').map((message) => message.replace(/^\n+/, '')).filter(Boolean);
 } else if (args.includes('--last')) {
-  messages = [execFileSync('git', ['log', '-1', '--format=%B'], { encoding: 'utf8' })];
+  messages = [execFileSync('/usr/bin/git', ['log', '-1', '--format=%B'], { encoding: 'utf8' })];
 }
 
 for (const message of messages) {
@@ -36,7 +36,7 @@ for (const message of messages) {
     : message;
 
   try {
-    execFileSync('npx', ['commitlint', '--verbose'], {
+    execFileSync(process.execPath, [join(here, '..', 'node_modules', '.bin', 'commitlint')], {
       input: clean,
       stdio: ['pipe', 'inherit', 'inherit'],
     });
