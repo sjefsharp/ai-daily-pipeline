@@ -11,9 +11,8 @@ const allowed = new Set(catalog.gitmojis.flatMap((gitmoji) => [gitmoji.code, git
 
 const args = process.argv.slice(2);
 const requireGitmoji = args.includes('--require-gitmoji');
-const raw = readFileSync(0, 'utf8');
 const rangeIndex = args.indexOf('--range');
-let messages = [raw];
+let messages;
 
 if (rangeIndex !== -1) {
   const base = args[rangeIndex + 1];
@@ -22,6 +21,8 @@ if (rangeIndex !== -1) {
   messages = log.split('\x1e').map((message) => message.replace(/^\n+/, '')).filter(Boolean);
 } else if (args.includes('--last')) {
   messages = [execFileSync('/usr/bin/git', ['log', '-1', '--format=%B'], { encoding: 'utf8' })];
+} else {
+  messages = [readFileSync(0, 'utf8')];
 }
 
 for (const message of messages) {

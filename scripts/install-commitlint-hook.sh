@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-hook=".git/hooks/commit-msg"
+hook="$(git rev-parse --git-path hooks/commit-msg)"
 mkdir -p "$(dirname "$hook")"
 
 cat > "$hook" <<'EOF'
