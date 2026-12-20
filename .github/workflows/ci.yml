@@ -38,7 +38,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
-      - name: Validate hygiene
+      - name: Validate hygiene, PR body, and checklist
         env:
           EVENT_NAME: ${{ inputs.event-name || github.event_name }}
           PR_TITLE: ${{ inputs.pr-title || github.event.pull_request.title || '' }}
