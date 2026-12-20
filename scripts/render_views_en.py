@@ -57,6 +57,15 @@ LEFTOVER_DUTCH = (
 )
 
 
+def safe_repo_path(value: str, label: str) -> Path:
+    """Resolve a path and keep it inside the repository root."""
+    root = Path.cwd().resolve()
+    path = (root / value).resolve() if not Path(value).is_absolute() else Path(value).resolve()
+    if path != root and root not in path.parents:
+        raise SystemExit(f"{label} must be inside the repository root: {value}")
+    return path
+
+
 def translate(text: str) -> str:
     for old, new in REPLACEMENTS:
         text = text.replace(old, new)
@@ -90,8 +99,8 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="Render to a temp tree and compare with the committed views.")
     args = parser.parse_args()
 
-    model = Path(args.model)
-    out = Path(args.out)
+    model = safe_repo_path(args.model, "--model")
+    out = safe_repo_path(args.out, "--out")
     if not model.exists():
         print(f"Model not found: {model}", file=sys.stderr)
         return 1
