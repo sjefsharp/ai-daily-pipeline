@@ -15,7 +15,7 @@ rationale: The fixed one-edition-per-day goal shapes the three-products-only req
 
 ## Semantic rationale
 
-The Goal “Publish one edition per scheduled day” affects Requirement “Three products only” by limiting daily output to the established readable newsletter, spoken narrative, and research audit/index.
+The Goal “Publish one edition per scheduled day” affects Requirement “Three products only” by limiting daily output to the established readable newsletter, internal audit/research audit, and daily index; spoken narrative is deferred to a later phase.
 
 ## Relationship type selection
 
@@ -24,6 +24,12 @@ Influence is appropriate because the goal constrains the requirement. Realizatio
 ## Traceability
 
 Source and target are canonical ArchiMate identifiers. Rationale lives only in this relationship document.
+
+## Change control
+
+Obtain authorization before changing approved intent. Record decision, approver, date, and rationale.
+- 2026-12-20: Owner `sjefsharp` approved Mission/Vision and derived strategic elements via issue #19 comment “I approve.” Recorded `approved: yes` here; element IDs, relationship endpoints/types, and model content unchanged.
+- 2026-12-20: Synced rationale with first-slice charter (`docs/delivery-charter.md:34`): readable newsletter plus internal audit/research audit and daily index; spoken narrative deferred. Recorded via PR #21 review comment reconciliation; source/target IDs unchanged.
 
 ## Open questions
 

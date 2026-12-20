@@ -14,7 +14,7 @@ canonical_document: docs/strategy/mission.md
 - Document type: Mission
 - Status: `approved`
 - Owner: `sjefsharp`
-- Approved: `no`
+- Approved: `yes`
 - Version: `0.1.0`
 - Effective date: `2026-12-20`
 - Review date: `2027-03-20`

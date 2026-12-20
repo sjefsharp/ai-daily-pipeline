@@ -20,11 +20,11 @@ related: []
 
 ## Statement
 
-Generate exactly the existing three daily UTF-8 Markdown products and daily `index.md`; preserve file names, relative links, and existing root index.
+Generate exactly the existing three daily UTF-8 Markdown products and daily `index.md` for the full product state. First slice delivers the readable edition and daily index plus internal audit; the spoken narrative is deferred to a later phase. Preserve file names, relative links, and existing root index.
 
 ## Rationale
 
-No new daily document is required for a visual treatment; no Astro/Hermes build, deploy, or transfer as part of this scheduled task.
+No new daily document is required for a visual treatment; no Astro/Hermes build, deploy, or transfer as part of this scheduled task. Spoken narrative remains out of first-slice scope.
 
 ## Traceability
 
@@ -38,6 +38,7 @@ Status is `approved`; `approved: yes`. Approved strategic intent.
 
 Obtain authorization before changing approved intent. Record decision, approver, date, and rationale.
 - 2026-12-20: Owner `sjefsharp` approved Mission/Vision and derived strategic elements via issue #19 comment “I approve.” Recorded `approved: yes` here; element IDs, relationship endpoints/types, and model content unchanged.
+- 2026-12-20: Scoped three-products-only to first-slice charter (`docs/delivery-charter.md:34`): first slice delivers readable edition and daily index plus internal audit; spoken narrative deferred to a later phase. Recorded via PR #21 review comment reconciliation; element IDs and relationship endpoints/types unchanged.
 
 ## Open questions
 
