@@ -1,0 +1,67 @@
+# AGENTS.md
+
+## Project
+
+This repository is the production system and operating charter for the AI Daily Intelligence newsletter, with the pipeline tooling. The end product is a daily newsletter edition, not a website. A website or audio feed is a delivery surface, not the product.
+
+The repo contains the charter, README, pipeline tooling, and CI. The first workflow slice is not designed or built yet.
+
+## Repository layout
+
+- `README.md`: project overview and current state.
+- `AGENTS.md`: this operating contract.
+- `docs/delivery-charter.md`: scope, stage details, gates, acceptance criteria, and operating rules; the detailed authority.
+- `package.json`, `pnpm-lock.yaml`: pipeline tooling and dependencies.
+- `.github/workflows/ci.yml`: reusable CI with hygiene and commitlint jobs.
+- `.github/rulesets/main-protection.json`: main-branch ruleset.
+- `scripts/`: commitlint wrapper, hook installer, and hygiene validator.
+
+## Working rules
+
+- Treat `docs/delivery-charter.md` as the authority when it is more specific than this file or `README.md`. If they conflict, flag the conflict; do not silently choose.
+- Keep the product as the edition. Delivery channels are adapters, not the product.
+- Treat a different publication or product as a new project. Domain rules such as source rings, language, and editorial gates belong in a workflow profile, not the core.
+- Keep public content and the internal technical audit separate.
+- Keep production credentials out of the repository and out of prompts.
+- Do not claim publication from generation or upload alone. Distinguish generated, validated, published, and verified. A live check is required before "published" or "verified".
+- Use exactly one gate result: `pass`, `fail`, `unverified`, or `not assessable`. Do not infer pass from the absence of an error.
+- Work only in this repository unless the user explicitly authorizes another folder. Do not infer conventions from sibling projects.
+- When this repository is under version control, use a new branch or worktree for changes. Do not alter another branch without authorization.
+- Ask before changing the pipeline, schedule, hosting account, or product scope.
+- Create repositories only with `guided-repository-setup`. Do not create a second repository; merge another project into this one or remove it.
+- Do not use npm; use pnpm.
+
+## Dev environment
+
+- This repository uses Node.js 20+ and pnpm 12.24.0.
+- Use pnpm, not npm, for dependency installation and scripts:
+  - `pnpm install`
+  - `pnpm install --frozen-lockfile` (CI)
+  - `pnpm run lint:commits`
+  - `pnpm run lint:commits:last`
+  - `pnpm run install:commitlint-hook`
+- Do not use npm or npx for dependency installation. The commitlint wrapper invokes `node` and `/usr/bin/git`.
+- If code or automation is added, add the manifest or config and document the exact commands here before relying on them.
+
+## Build and test
+
+- In this repository: `pnpm install --frozen-lockfile` and `pnpm run lint:commits:last`.
+- Before adding a command, define what it checks and add it to this file with the exact invocation.
+
+## Conventions
+
+- Use Markdown with short headings and lists. Keep the charter's stage names: Intake, Specification, Architecture and design, Work breakdown, Implementation, Verification and validation, Release, Operate.
+- Keep the charter's terms stable: edition, publication, delivery surface, gate, run record. If a term needs a precise definition, add it to the charter or a dedicated term register before using it in prompts.
+- Keep the two current deliverables separate: the readable newsletter edition and the internal technical audit. The spoken narrative is explicitly out of scope for the first slice.
+- Do not add a native mobile app or the full operational contract to the first slice.
+
+## Pitfalls
+
+- Treating the website as the product. The edition is the product.
+- Starting with the full operational contract or a native app. Start with one edition and the smallest runner that proves the path.
+- Using one giant prompt or one agent per stage. Deterministic code owns scheduling, state, file writes, checks, and deployments; agents own ambiguous judgment. A separate reviewer is useful; the same model reviewing its own draft is not independent validation.
+- Hardcoding newsletter-specific rules into the core pipeline. They are a workflow profile.
+- Treating `unverified` as `pass`, or calling an upload a publication without a live check.
+- Changing schedules, credentials, or other systems without explicit authorization.
+- Using npm instead of pnpm.
+- Creating a second repository instead of using `guided-repository-setup` or merging another project here.

@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reusable CI workflow with Conventional Branch, Conventional Commits, gitmoji, and pull request hygiene checks.
 - Commitlint with an allowed-gitmoji wrapper, commit-msg hook installer, and `commitlint` CI job.
 - Switch dependency installation and CI to pnpm; replace `package-lock.json` with `pnpm-lock.yaml`.
+- Consolidated the AI Daily Intelligence charter, README, and AGENTS.md into this repository.
 
 ### Changed
 
