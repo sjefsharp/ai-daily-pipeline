@@ -28,7 +28,7 @@ The repo contains the charter, README, pipeline tooling, and CI. The first workf
 - Work only in this repository unless the user explicitly authorizes another folder. Do not infer conventions from sibling projects.
 - When this repository is under version control, use a new branch or worktree for changes. Do not alter another branch without authorization.
 - Ask before changing the pipeline, schedule, hosting account, or product scope.
-- Create repositories only with `guided-repository-setup`. Do not create a second repository; merge another project into this one or remove it.
+- Extra repositories are allowed in this factory and its applicable skills. Work in the current working directory; do not read or take sibling folders into context. The second-repository mistake was corrected: `ai-daily-pipeline` is the repository.
 - Do not use npm; use pnpm.
 
 ## Dev environment
@@ -48,6 +48,12 @@ The repo contains the charter, README, pipeline tooling, and CI. The first workf
 - In this repository: `pnpm install --frozen-lockfile` and `pnpm run lint:commits:last`.
 - Before adding a command, define what it checks and add it to this file with the exact invocation.
 
+## Factory workflow
+
+- After project creation, create an issue for each later step or task with the `humanizer` skill. Each issue describes the next step or task. Read the issue and perform it.
+- Write miscellaneous documents, except Agent Customizations, with the `humanizer` skill.
+- Work in the current working directory; do not read or take sibling folders into context.
+
 ## Conventions
 
 - Use Markdown with short headings and lists. Keep the charter's stage names: Intake, Specification, Architecture and design, Work breakdown, Implementation, Verification and validation, Release, Operate.
@@ -64,4 +70,4 @@ The repo contains the charter, README, pipeline tooling, and CI. The first workf
 - Treating `unverified` as `pass`, or calling an upload a publication without a live check.
 - Changing schedules, credentials, or other systems without explicit authorization.
 - Using npm instead of pnpm.
-- Creating a second repository instead of using `guided-repository-setup` or merging another project here.
+- Taking a sibling folder into context or carrying a stale second repository forward. Work in the current working directory; extra repositories are allowed. The second-repository mistake was corrected by merging into `ai-daily-pipeline`.
