@@ -1,9 +1,29 @@
 name: ci
 
 on:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
+  workflow_call:
+    inputs:
+      event-name:
+        required: false
+        type: string
+      pr-title:
+        required: false
+        type: string
+      pr-body:
+        required: false
+        type: string
+      head-ref:
+        required: false
+        type: string
+      base-sha:
+        required: false
+        type: string
+      head-sha:
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -13,8 +33,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Require repository files
-        run: |
-          test -f README.md
-          test -f LICENSE
-          test -f .gitignore
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Validate hygiene
+        env:
+          EVENT_NAME: ${{ inputs.event-name || github.event_name }}
+          PR_TITLE: ${{ inputs.pr-title || github.event.pull_request.title || '' }}
+          PR_BODY: ${{ inputs.pr-body || github.event.pull_request.body || '' }}
+          HEAD_REF: ${{ inputs.head-ref || github.head_ref || github.ref_name }}
+          BASE_SHA: ${{ inputs.base-sha || github.event.pull_request.base.sha || '' }}
+          HEAD_SHA: ${{ inputs.head-sha || github.event.pull_request.head.sha || github.sha }}
+        run: python3 scripts/validate_hygiene.py
