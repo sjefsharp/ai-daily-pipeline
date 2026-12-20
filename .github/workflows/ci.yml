@@ -54,11 +54,15 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.24.0
+          run_install: false
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-          cache: npm
-      - run: npm ci --ignore-scripts
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Lint commits and PR title
         env:
           EVENT_NAME: ${{ inputs.event-name || github.event_name }}

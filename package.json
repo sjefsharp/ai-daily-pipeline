@@ -4,6 +4,7 @@
   "private": true,
   "description": "Newsletter production pipeline with staged gates and a static preview.",
   "license": "MIT",
+  "packageManager": "pnpm@12.24.0",
   "engines": {
     "node": ">=20"
   },

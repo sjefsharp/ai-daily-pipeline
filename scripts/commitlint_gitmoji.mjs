@@ -36,7 +36,7 @@ for (const message of messages) {
     : message;
 
   try {
-    execFileSync(process.execPath, [join(here, '..', 'node_modules', '.bin', 'commitlint')], {
+    execFileSync(process.execPath, [join(here, '..', 'node_modules', '@commitlint', 'cli', 'cli.js')], {
       input: clean,
       stdio: ['pipe', 'inherit', 'inherit'],
     });
