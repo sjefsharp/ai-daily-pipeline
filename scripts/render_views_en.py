@@ -4,11 +4,17 @@
 The ArchiMate model and canonical Markdown remain authoritative. This script
 only runs the native renderer and replaces the fixed Dutch UI strings emitted
 by archi-cli 0.4.0; it does not edit elements, relationships, or layout.
+
+Rendering writes to a temporary tree first and replaces the committed views
+only after rendering and localization both succeed, so a failed render never
+destroys the last good views. `--check` compares both file sets and contents
+between a fresh render and the committed views.
 """
 
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -40,6 +46,38 @@ REPLACEMENTS = [
         "*Gegenereerd uit `model/architecture.archimate` — pijlstijlen: `--o` bevat (aggregatie/compositie), `-.->` gestippeld (beïnvloedt/realiseert), `-->` overig.*",
         "*Generated from `model/architecture.archimate` — line styles: `--o` contains (aggregation/composition), `-.->` dashed (influences/realizes), `-->` other.*",
     ),
+    (
+        'text="Alle views"',
+        'text="All views"',
+    ),
+    (
+        "<p class=\"doc\">Views gegenereerd uit <code>model/architecture.archimate</code>, met de layout zoals die in het model is vastgelegd.</p>",
+        "<p class=\"doc\">Views generated from <code>model/architecture.archimate</code>, with the layout fixed in the model.</p>",
+    ),
+    (
+        " elementen, ",
+        " elements, ",
+    ),
+    (
+        " elementen · ",
+        " elements · ",
+    ),
+    (
+        " getekende verbindingen",
+        " drawn connections",
+    ),
+    (
+        " verbindingen",
+        " connections",
+    ),
+    (
+        " gegenereerd uit ",
+        " generated from ",
+    ),
+    (
+        " vastgelegd.",
+        " fixed.",
+    ),
 ]
 
 LEFTOVER_DUTCH = (
@@ -54,6 +92,12 @@ LEFTOVER_DUTCH = (
     "gestippeld",
     "overig",
     'lang="nl"',
+    "Alle",
+    "elementen",
+    "verbindingen",
+    "getekende",
+    "gegenereerd",
+    "vastgelegd",
 )
 
 
@@ -75,21 +119,46 @@ def translate(text: str) -> str:
     return text
 
 
-def render(model: Path, out: Path) -> None:
-    if out.exists():
-        for path in out.rglob("*"):
-            if path.is_file() and path.suffix in {".md", ".html"}:
-                path.unlink()
+def localize_tree(root: Path) -> None:
+    for path in sorted(root.rglob("*")):
+        if path.is_file() and path.suffix in {".md", ".html"}:
+            path.write_text(translate(path.read_text(encoding="utf-8")), encoding="utf-8")
+
+
+def render_tree(model: Path, tmp: Path) -> None:
     subprocess.run(
-        ["archi", "--model", str(model), "render", "--out", str(out)],
+        ["archi", "--model", str(model), "render", "--out", str(tmp)],
         check=True,
     )
 
 
-def localize_tree(root: Path) -> None:
-    for path in sorted(root.rglob("*")):
-        if path.suffix in {".md", ".html"}:
-            path.write_text(translate(path.read_text(encoding="utf-8")), encoding="utf-8")
+def replace_tree(src: Path, dst: Path) -> None:
+    """Replace dst with src only after render/localize have succeeded."""
+    if dst.exists():
+        backup = Path(tempfile.mkdtemp(prefix=".archi-render-en-old-", dir=dst.parent))
+        try:
+            os.replace(dst, backup / dst.name)
+        except OSError:
+            shutil.rmtree(dst)
+        shutil.move(str(src), str(dst))
+        shutil.rmtree(backup, ignore_errors=True)
+    else:
+        shutil.move(str(src), str(dst))
+
+
+def file_set(root: Path) -> dict[str, Path]:
+    return {path.relative_to(root).as_posix(): path for path in root.rglob("*") if path.is_file()}
+
+
+def render(model: Path, out: Path) -> None:
+    tmp = Path(tempfile.mkdtemp(prefix=".archi-render-en-", dir=out.parent))
+    try:
+        render_tree(model, tmp)
+        localize_tree(tmp)
+        replace_tree(tmp, out)
+    except Exception:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
 
 
 def main() -> int:
@@ -111,18 +180,22 @@ def main() -> int:
             return 1
         tmp = Path(tempfile.mkdtemp(prefix=".archi-render-en-", dir=out.parent))
         try:
-            render(model, tmp)
+            render_tree(model, tmp)
             localize_tree(tmp)
+            expected = file_set(tmp)
+            actual = file_set(out)
+            missing = sorted(set(expected) - set(actual))
+            extra = sorted(set(actual) - set(expected))
             mismatches = []
-            for path in sorted(out.rglob("*")):
-                if not path.is_file():
-                    continue
-                relative = path.relative_to(out)
-                candidate = tmp / relative
-                if not candidate.exists() or candidate.read_text(encoding="utf-8") != path.read_text(encoding="utf-8"):
-                    mismatches.append(relative.as_posix())
+            if missing or extra:
+                mismatches.append(f"missing: {', '.join(missing)}" if missing else "")
+                mismatches.append(f"extra: {', '.join(extra)}" if extra else "")
+            else:
+                for relative in sorted(expected):
+                    if expected[relative].read_text(encoding="utf-8") != actual[relative].read_text(encoding="utf-8"):
+                        mismatches.append(relative)
             if mismatches:
-                print(f"Generated views are stale or not English: {', '.join(mismatches)}")
+                print(f"Generated views are stale or not English: {'; '.join(m for m in mismatches if m)}")
                 return 1
             print("OK: generated views are current and English.")
             return 0
@@ -130,7 +203,6 @@ def main() -> int:
             shutil.rmtree(tmp, ignore_errors=True)
 
     render(model, out)
-    localize_tree(out)
     print(f"Rendered and localized views in {out}")
     return 0
 
