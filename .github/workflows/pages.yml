@@ -29,6 +29,8 @@ jobs:
       - name: Build views
         run: |
           uv tool install archi-cli==0.4.0
+          export PATH="$HOME/.local/bin:$PATH"
+          archi --version
           python3 scripts/render_views_en.py --model model/architecture.archimate --out views
           rm -rf _site
           mkdir -p _site/views
