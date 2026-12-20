@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="AI Daily Intelligence — Motivation &amp; Strategy" id="id-model-1" version="5.0.0">
-  <folder name="Strategy" id="id-folder-strategy" type="strategy">
-    </folder>
-  <folder name="Business" id="id-folder-business" type="business">
-    </folder>
-  <folder name="Application" id="id-folder-application" type="application">
-    </folder>
-  <folder name="Technology &amp; Physical" id="id-folder-technology" type="technology">
-    </folder>
+  <folder name="Strategy" id="id-folder-strategy" type="strategy"/>
+  <folder name="Business" id="id-folder-business" type="business"/>
+  <folder name="Application" id="id-folder-application" type="application"/>
+  <folder name="Technology &amp; Physical" id="id-folder-technology" type="technology"/>
   <folder name="Motivation" id="id-folder-motivation" type="motivation">
     <element xsi:type="archimate:Goal" name="Publish one edition per scheduled day" id="id-f4fae70f-fb1e-470e-9f62-073343ec713a">
       <documentation>One trustworthy Dutch AI Daily Intelligence edition per scheduled day at fixed 05:00 Europe/Amsterdam reference time.</documentation>
@@ -85,43 +81,43 @@
   <folder name="Implementation &amp; Migration" id="id-folder-impl" type="implementation_migration"/>
   <folder name="Other" id="id-folder-other" type="other"/>
   <folder name="Relations" id="id-folder-relations" type="relations">
-    <element xsi:type="archimate:InfluenceRelationship" id="id-e4f60f9e-6f6f-47f8-b8ed-096cb4158087" source="id-ba89af7f-c35c-4a34-8ac2-e7a15b08a334" target="id-f4fae70f-fb1e-470e-9f62-073343ec713a" name="motivates">
+    <element xsi:type="archimate:InfluenceRelationship" name="motivates" id="id-e4f60f9e-6f6f-47f8-b8ed-096cb4158087" source="id-ba89af7f-c35c-4a34-8ac2-e7a15b08a334" target="id-f4fae70f-fb1e-470e-9f62-073343ec713a">
       <property key="document" value="docs/strategy/relationships/driver-publication-timing-influences-goal-publish-one-edition.md"/>
     </element>
-    <element xsi:type="archimate:InfluenceRelationship" id="id-ea99eac1-b78a-4f89-bce5-9edacea31d03" source="id-3edf5c30-6a8a-45c4-b4fb-0f5a2a4aada1" target="id-fd67e5f1-0c97-4722-8c2a-e20a8d71a680" name="motivates">
+    <element xsi:type="archimate:InfluenceRelationship" name="motivates" id="id-ea99eac1-b78a-4f89-bce5-9edacea31d03" source="id-3edf5c30-6a8a-45c4-b4fb-0f5a2a4aada1" target="id-fd67e5f1-0c97-4722-8c2a-e20a8d71a680">
       <property key="document" value="docs/strategy/relationships/driver-reader-needs-accessibility-influences-goal-readable-spoken.md"/>
     </element>
-    <element xsi:type="archimate:InfluenceRelationship" id="id-f959420e-dc41-44d7-a449-2df0757543a0" source="id-fa04e974-ea2e-47dd-a777-4f70ec34f905" target="id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc" name="motivates">
+    <element xsi:type="archimate:InfluenceRelationship" name="motivates" id="id-f959420e-dc41-44d7-a449-2df0757543a0" source="id-fa04e974-ea2e-47dd-a777-4f70ec34f905" target="id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc">
       <property key="document" value="docs/strategy/relationships/driver-evidence-and-traceability-influences-goal-understandable.md"/>
     </element>
-    <element xsi:type="archimate:InfluenceRelationship" id="id-347567ea-58e4-4d17-b237-17c773075933" source="id-734ddd30-390e-45eb-9196-b4a1fa68f3f4" target="id-cff21fc2-f27d-40ab-b0b3-15760ba34925" name="motivates">
+    <element xsi:type="archimate:InfluenceRelationship" name="motivates" id="id-347567ea-58e4-4d17-b237-17c773075933" source="id-734ddd30-390e-45eb-9196-b4a1fa68f3f4" target="id-cff21fc2-f27d-40ab-b0b3-15760ba34925">
       <property key="document" value="docs/strategy/relationships/principle-evidence-before-claims-influences-requirement-novelty-gate.md"/>
     </element>
-    <element xsi:type="archimate:InfluenceRelationship" id="id-d9fbfb9d-3f48-4175-9842-fffd8bf2b49a" source="id-42125392-3815-4c73-93ba-dbf788e57883" target="id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc" name="motivates">
+    <element xsi:type="archimate:InfluenceRelationship" name="motivates" id="id-d9fbfb9d-3f48-4175-9842-fffd8bf2b49a" source="id-42125392-3815-4c73-93ba-dbf788e57883" target="id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc">
       <property key="document" value="docs/strategy/relationships/principle-vendor-neutral-judgment-influences-goal-understandable.md"/>
     </element>
-    <element xsi:type="archimate:InfluenceRelationship" id="id-3f206fa0-54db-4a8d-a02d-dbc6852a3bda" source="id-ba89af7f-c35c-4a34-8ac2-e7a15b08a334" target="id-0275ca7a-b648-4846-b154-50b61ae56ad6" name="determines">
+    <element xsi:type="archimate:InfluenceRelationship" name="determines" id="id-3f206fa0-54db-4a8d-a02d-dbc6852a3bda" source="id-ba89af7f-c35c-4a34-8ac2-e7a15b08a334" target="id-0275ca7a-b648-4846-b154-50b61ae56ad6">
       <property key="document" value="docs/strategy/relationships/driver-publication-timing-determines-requirement-fixed-edition-time.md"/>
     </element>
-    <element xsi:type="archimate:InfluenceRelationship" id="id-9e8f5f71-689e-4068-b719-3d67f06ff9cd" source="id-f4fae70f-fb1e-470e-9f62-073343ec713a" target="id-d09d6746-d8c6-4753-99ba-1b0da89bd66f" name="shapes">
+    <element xsi:type="archimate:InfluenceRelationship" name="shapes" id="id-9e8f5f71-689e-4068-b719-3d67f06ff9cd" source="id-f4fae70f-fb1e-470e-9f62-073343ec713a" target="id-d09d6746-d8c6-4753-99ba-1b0da89bd66f">
       <property key="document" value="docs/strategy/relationships/goal-publish-one-edition-shapes-requirement-three-products.md"/>
     </element>
-    <element xsi:type="archimate:InfluenceRelationship" id="id-c90935d0-c9a4-4dd7-a0de-35faa218e0c4" source="id-bcf487bf-ddf5-4ffc-a635-9b11383c991e" target="id-28f90739-3b1c-47bc-9db0-30d768fca2c2" name="bounds">
+    <element xsi:type="archimate:InfluenceRelationship" name="bounds" id="id-c90935d0-c9a4-4dd7-a0de-35faa218e0c4" source="id-bcf487bf-ddf5-4ffc-a635-9b11383c991e" target="id-28f90739-3b1c-47bc-9db0-30d768fca2c2">
       <property key="document" value="docs/strategy/relationships/principle-accessible-honest-statuses-bounds-constraint-no-system-changes.md"/>
     </element>
-    <element xsi:type="archimate:InfluenceRelationship" id="id-db09fd17-bb8f-441f-be53-46a10bc1b985" source="id-bcf487bf-ddf5-4ffc-a635-9b11383c991e" target="id-4d961413-8da5-480f-82d3-c7bc7de60171" name="bounds">
+    <element xsi:type="archimate:InfluenceRelationship" name="bounds" id="id-db09fd17-bb8f-441f-be53-46a10bc1b985" source="id-bcf487bf-ddf5-4ffc-a635-9b11383c991e" target="id-4d961413-8da5-480f-82d3-c7bc7de60171">
       <property key="document" value="docs/strategy/relationships/principle-accessible-honest-statuses-bounds-constraint-no-fabrication.md"/>
     </element>
   </folder>
   <folder name="Views" id="id-folder-views" type="diagrams">
     <element xsi:type="archimate:ArchimateDiagramModel" name="Motivatie-overzicht" id="id-b767c273-2ceb-4907-9199-7dd8d012d73c">
-      <child xsi:type="archimate:DiagramObject" id="id-a7a9cb62-7aa6-48cd-9c42-ac9de41cacfa" archimateElement="id-f4fae70f-fb1e-470e-9f62-073343ec713a" targetConnections="id-5c85dda3-b889-4684-ab4a-8a53c6d7fcbe">
+      <child xsi:type="archimate:DiagramObject" id="id-a7a9cb62-7aa6-48cd-9c42-ac9de41cacfa" targetConnections="id-5c85dda3-b889-4684-ab4a-8a53c6d7fcbe" archimateElement="id-f4fae70f-fb1e-470e-9f62-073343ec713a">
         <bounds x="60" y="60" width="220" height="70"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-dc80a9b6-1e7b-4870-8747-bd4424e39962" archimateElement="id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc" targetConnections="id-dedead0e-d448-47cf-8b9a-4fb057582d40 id-fe3ec5a8-8862-48ed-a1ee-843c8c1c3a89">
+      <child xsi:type="archimate:DiagramObject" id="id-dc80a9b6-1e7b-4870-8747-bd4424e39962" targetConnections="id-dedead0e-d448-47cf-8b9a-4fb057582d40 id-fe3ec5a8-8862-48ed-a1ee-843c8c1c3a89" archimateElement="id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc">
         <bounds x="340" y="60" width="220" height="70"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-388220fc-f00e-44c8-82b6-852c615f92d1" archimateElement="id-fd67e5f1-0c97-4722-8c2a-e20a8d71a680" targetConnections="id-f0faca89-1d16-4a89-a2ee-3b0feb30e6eb">
+      <child xsi:type="archimate:DiagramObject" id="id-388220fc-f00e-44c8-82b6-852c615f92d1" targetConnections="id-f0faca89-1d16-4a89-a2ee-3b0feb30e6eb" archimateElement="id-fd67e5f1-0c97-4722-8c2a-e20a8d71a680">
         <bounds x="620" y="60" width="220" height="70"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-36ac5b95-ba25-4a0e-8900-f239d15ca3eb" archimateElement="id-ba89af7f-c35c-4a34-8ac2-e7a15b08a334">
@@ -162,7 +158,7 @@
       <child xsi:type="archimate:DiagramObject" id="id-ab397c6e-1d43-4362-afa8-37b3b9880d47" archimateElement="id-0275ca7a-b648-4846-b154-50b61ae56ad6">
         <bounds x="340" y="320" width="220" height="70"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-55778566-bc80-49b8-8ccd-6094307f3dc1" archimateElement="id-cff21fc2-f27d-40ab-b0b3-15760ba34925" targetConnections="id-c0eae380-3d56-4c24-bf6b-12488d2a9eae">
+      <child xsi:type="archimate:DiagramObject" id="id-55778566-bc80-49b8-8ccd-6094307f3dc1" targetConnections="id-c0eae380-3d56-4c24-bf6b-12488d2a9eae" archimateElement="id-cff21fc2-f27d-40ab-b0b3-15760ba34925">
         <bounds x="620" y="320" width="220" height="70"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-be1a8b3c-501c-45f1-bffa-796db20d5559" archimateElement="id-d09d6746-d8c6-4753-99ba-1b0da89bd66f">
