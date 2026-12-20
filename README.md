@@ -1,14 +1,30 @@
-# ai-daily-pipeline
+# AI Daily Intelligence
 
-Newsletter production pipeline with staged gates and a static preview.
+AI Daily Intelligence is a newsletter production system. The thing you get is a daily edition. The website is one place that edition can live, not the thing itself.
 
-Status: repository initialized. The first slice has not been designed or built yet. Runtime and language are deferred to the architect phase.
+The first slice is a short path from a brief to a published, checked edition:
 
-## Scope
+1. Give the system an editorial brief or a day's news brief.
+2. Turn it into requirements, an editorial plan, a publication architecture, an edition design, and acceptance criteria.
+3. Compose the readable edition. The spoken narrative and technical audit stay separate outputs when they are in scope.
+4. Run deterministic checks and a separate review.
+5. Package the edition and publish it to the chosen channel.
+6. Check the live result and record what happened at each gate.
 
-This repository will contain the pipeline that takes an editorial brief, produces a newsletter edition with a readable publication and an internal audit, validates it, and publishes a static preview.
+This is a standalone project. It does not depend on another repository. A thin runner follows an explicit stage-and-gate contract, so the first slice can run with the smallest toolchain that works. The pipeline does not belong to one agent product. Hermes can be one runtime adapter; others can use the same interface.
+
+A new publication or product is a new project. The core pipeline should accept a new brief without carrying the newsletter's domain rules along. Those rules belong in a workflow profile.
+
+## Pipeline tooling
+
+- pnpm for dependency installation and CI.
+- commitlint with an allowed-gitmoji wrapper that requires a gitmoji on PR titles and allows one on commits.
+- PR body hygiene with required sections, checked checkboxes, and a mermaid diagram in its own section.
+- GitHub security and CI hygiene checks.
+- The delivery charter is in `docs/delivery-charter.md`.
 
 ## Current state
 
-- GitHub repository initialized with an MIT license.
-- No application code or workflow design yet.
+- Charter and first-slice plan are in this repository.
+- Pipeline tooling is present: package manifest, pnpm lockfile, commitlint wrapper, install script, CI workflow, and ruleset JSON.
+- The first workflow slice is not designed or built yet. Runtime and language are deferred to the architect phase.

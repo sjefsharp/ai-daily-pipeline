@@ -38,7 +38,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
-      - name: Validate hygiene
+      - name: Validate hygiene, PR body, and checklist
         env:
           EVENT_NAME: ${{ inputs.event-name || github.event_name }}
           PR_TITLE: ${{ inputs.pr-title || github.event.pull_request.title || '' }}
@@ -47,3 +47,32 @@ jobs:
           BASE_SHA: ${{ inputs.base-sha || github.event.pull_request.base.sha || '' }}
           HEAD_SHA: ${{ inputs.head-sha || github.event.pull_request.head.sha || github.sha }}
         run: python3 scripts/validate_hygiene.py
+
+  commitlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          version: 12.24.0
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Lint commits and PR title
+        env:
+          EVENT_NAME: ${{ inputs.event-name || github.event_name }}
+          PR_TITLE: ${{ inputs.pr-title || github.event.pull_request.title || '' }}
+          BASE_SHA: ${{ inputs.base-sha || github.event.pull_request.base.sha || '' }}
+          HEAD_SHA: ${{ inputs.head-sha || github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            node scripts/commitlint_gitmoji.mjs --range "$BASE_SHA" "$HEAD_SHA"
+            printf '%s\n' "$PR_TITLE" | node scripts/commitlint_gitmoji.mjs --require-gitmoji
+          else
+            node scripts/commitlint_gitmoji.mjs --last
+          fi

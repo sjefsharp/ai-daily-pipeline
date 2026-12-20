@@ -1,0 +1,21 @@
+{
+  "name": "ai-daily-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Newsletter production pipeline with staged gates and a static preview.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.24.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint:commits": "node scripts/commitlint_gitmoji.mjs",
+    "lint:commits:last": "node scripts/commitlint_gitmoji.mjs --last",
+    "install:commitlint-hook": "bash scripts/install-commitlint-hook.sh"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "conventional-changelog-conventionalcommits": "^10.4.1"
+  }
+}

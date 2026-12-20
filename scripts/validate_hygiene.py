@@ -59,9 +59,28 @@ def check_commit(message):
         return True, ""
     return True, ""
 
+
+def split_gitmoji(text):
+    match = gitmoji_re.match(text)
+    if match:
+        return match.group("rest"), match.group("gitmoji")
+    return text, None
+
+
+def has_mermaid_section(body):
+    in_diagram_section = False
+    for line in body.splitlines():
+        if re.match(r"^#{1,6}\s+", line):
+            in_diagram_section = bool(re.search(r"diagram", line, re.IGNORECASE))
+        elif in_diagram_section and "```mermaid" in line:
+            return True
+    return False
+
 if is_pr:
     if title:
-        check(bool(commit_re.match(title)), f"PR title does not follow Conventional Commits: {title!r}")
+        rest, gitmoji = split_gitmoji(title)
+        check(gitmoji is not None, "PR title must include an allowed gitmoji.")
+        check(bool(commit_re.match(rest)), f"PR title does not follow Conventional Commits: {title!r}")
     else:
         errors.append("PR_TITLE is empty; pass the pull request title to the validator.")
 
@@ -77,7 +96,8 @@ if is_pr:
             "## Validation",
         ]:
             check(section in body, f"PR body is missing {section}")
-        check("```mermaid" in body, "PR body must include at least one mermaid diagram.")
+        check(not re.search(r"^\s*[-*]\s*\[ \]", body, re.MULTILINE), "PR body has unchecked checkboxes; check them off before review.")
+        check(has_mermaid_section(body), "PR body must include a mermaid diagram in its own identifiable section, such as a `## Diagram` heading.")
     else:
         errors.append("PR_BODY is empty; pass the pull request body to the validator.")
 
