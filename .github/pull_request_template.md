@@ -30,6 +30,7 @@ flowchart LR
 
 ## Validation
 - [ ] The PR title and commits follow Conventional Commits.
+- [ ] The PR title includes an allowed gitmoji.
 - [ ] `pnpm install --frozen-lockfile` passes.
 - [ ] `--last` and `--range` pass on valid history.
 - [ ] Invalid gitmoji and non-conforming commit fail.

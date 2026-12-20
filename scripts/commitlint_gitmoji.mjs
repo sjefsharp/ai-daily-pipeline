@@ -10,6 +10,7 @@ const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
 const allowed = new Set(catalog.gitmojis.flatMap((gitmoji) => [gitmoji.code, gitmoji.emoji, gitmoji.emoji.replace(/\uFE0F$/, '')]));
 
 const args = process.argv.slice(2);
+const requireGitmoji = args.includes('--require-gitmoji');
 const raw = readFileSync(0, 'utf8');
 const rangeIndex = args.indexOf('--range');
 let messages = [raw];
@@ -33,7 +34,12 @@ for (const message of messages) {
           console.error(`Gitmoji not allowed: ${match[1]}`);
           process.exit(1);
         })()
-    : message;
+    : requireGitmoji
+      ? (() => {
+          console.error('Gitmoji required');
+          process.exit(1);
+        })()
+      : message;
 
   try {
     execFileSync(process.execPath, [join(here, '..', 'node_modules', '@commitlint', 'cli', 'cli.js')], {

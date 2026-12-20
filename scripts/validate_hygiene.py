@@ -60,6 +60,13 @@ def check_commit(message):
     return True, ""
 
 
+def split_gitmoji(text):
+    match = gitmoji_re.match(text)
+    if match:
+        return match.group("rest"), match.group("gitmoji")
+    return text, None
+
+
 def has_mermaid_section(body):
     in_diagram_section = False
     for line in body.splitlines():
@@ -71,7 +78,9 @@ def has_mermaid_section(body):
 
 if is_pr:
     if title:
-        check(bool(commit_re.match(title)), f"PR title does not follow Conventional Commits: {title!r}")
+        rest, gitmoji = split_gitmoji(title)
+        check(gitmoji is not None, "PR title must include an allowed gitmoji.")
+        check(bool(commit_re.match(rest)), f"PR title does not follow Conventional Commits: {title!r}")
     else:
         errors.append("PR_TITLE is empty; pass the pull request title to the validator.")
 

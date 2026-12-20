@@ -72,7 +72,7 @@ jobs:
         run: |
           if [ "$EVENT_NAME" = "pull_request" ]; then
             node scripts/commitlint_gitmoji.mjs --range "$BASE_SHA" "$HEAD_SHA"
-            printf '%s\n' "$PR_TITLE" | node scripts/commitlint_gitmoji.mjs
+            printf '%s\n' "$PR_TITLE" | node scripts/commitlint_gitmoji.mjs --require-gitmoji
           else
             node scripts/commitlint_gitmoji.mjs --last
           fi
