@@ -1,0 +1,43 @@
+name: Deploy ArchiMate views
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+      - name: Build views
+        run: |
+          uv tool install archi-cli==0.4.0
+          python3 scripts/render_views_en.py --model model/architecture.archimate --out views
+          rm -rf _site
+          mkdir -p _site/views
+          cp -r docs _site/
+          cp -r views/html _site/views/
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
