@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Renamed Dutch view `Motivatie-overzicht` to `Motivation overview` for consistency across generated views and links.
+- Add `sonar-project.properties` exclusions for derived `views/` and generated `tools/links.toml` so they do not fail SonarCloud new-code duplication gates.
 
 - Updated `actions/checkout` and `actions/setup-python` to current major versions using Node 24.
 - Added `commitlint` to the main-branch ruleset required checks.
