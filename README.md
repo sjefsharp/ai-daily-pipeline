@@ -18,7 +18,7 @@ A new publication or product is a new project. The core pipeline should accept a
 ## Pipeline tooling
 
 - pnpm for dependency installation and CI.
-- commitlint with an allowed-gitmoji wrapper for commits and PR titles.
+- commitlint with an allowed-gitmoji wrapper that requires a gitmoji on PR titles and allows one on commits.
 - PR body hygiene with required sections, checked checkboxes, and a mermaid diagram in its own section.
 - GitHub security and CI hygiene checks.
 - The delivery charter is in `docs/delivery-charter.md`.

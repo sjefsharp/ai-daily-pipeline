@@ -56,7 +56,7 @@ The repo contains the charter, README, pipeline tooling, and CI. The first workf
 
 ## PR checks
 
-- The PR title and commits follow Conventional Commits, with an optional catalog gitmoji. The commitlint CI job checks them.
+- The PR title requires an allowed gitmoji and follows Conventional Commits. Commit messages may include an allowed gitmoji optionally. The commitlint CI job checks them.
 - The PR body follows the required sections, checks its boxes, and includes a mermaid diagram in its own `## Diagram` section. The `repo-hygiene` CI job checks this.
 - The commit-msg hook covers commit messages; CI covers PR title and body.
 
