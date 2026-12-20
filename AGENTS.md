@@ -50,9 +50,24 @@ The repo contains the charter, README, pipeline tooling, and CI. The first workf
 
 ## Factory workflow
 
-- After project creation, create an issue for each later step or task with the `humanizer` skill. Each issue describes the next step or task. Read the issue and perform it.
+- After project creation, create an issue for each later step or task with the `humanizer` skill. Each issue describes the next step or task. Read the issue and perform it. For reading and interacting with issues, load `github-issue-interaction`; read the full body, comments, labels, state, and project item before acting.
 - Write miscellaneous documents, except Agent Customizations, with the `humanizer` skill.
 - Work in the current working directory; do not read or take sibling folders into context.
+
+## Issue reading and interaction
+
+- Load `github-issue-interaction` before reading or updating issues.
+- Read the full issue body, comments, labels, state, and project item; do not treat an emoji reaction as approval.
+- Record explicit written approval in an issue comment with approver, date, and scope; update `approved: yes`/change control in canonical documents.
+- Apply issue state and labels together, sync project Status, and close/reopen one issue per command.
+
+## Strategic Architecture & Motivation Modeling
+
+- The native `.archimate` model is authoritative for formal structure, element identity, and typed relationships. Canonical Markdown in `docs/` is authoritative for descriptive and normative content. Generated views, indexes, and reports are derived artifacts, not sources of truth.
+- Before deriving requirements or making architectural decisions, agents MUST consult the strategic model when strategic intent is in scope. If no approved Mission, Vision, Goals, Drivers, Principles, Requirements, or Constraints exist, do not invent them; report the gap and request approval or clarification.
+- Requirements and architectural decisions MUST remain traceable to approved strategic intent. Respect approved strategic boundaries. Escalate strategic conflicts, gaps, and ambiguities before proceeding. Obtain authorization before changing approved strategic intent.
+- Mission and Vision are canonical Markdown strategic documents; they are not native ArchiMate element types. Do not introduce non-standard element types.
+- Load the `strategic-architecture-motivation` skill for modeling, canonical documentation, `archi-cli` workflows, validation, views, and change control. This file states the authority and obligations; the skill owns detailed conventions.
 
 ## PR checks
 
