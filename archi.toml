@@ -1,0 +1,4 @@
+[tool.archi]
+model = "model/architecture.archimate"
+conventions = "docs/strategy/conventions.md"
+fonts = "system"

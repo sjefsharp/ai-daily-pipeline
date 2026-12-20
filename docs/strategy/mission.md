@@ -1,3 +1,14 @@
+---
+document_type: Mission
+status: proposed
+owner: sjefsharp
+approved: no
+version: 0.1.0
+effective_date: 2026-12-20
+review_date: 2027-03-20
+canonical_document: docs/strategy/mission.md
+---
+
 # Mission: AI Daily Intelligence
 
 - Document type: Mission

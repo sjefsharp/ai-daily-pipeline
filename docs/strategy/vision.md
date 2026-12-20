@@ -1,3 +1,14 @@
+---
+document_type: Vision
+status: proposed
+owner: sjefsharp
+approved: no
+version: 0.1.0
+effective_date: 2026-12-20
+review_date: 2027-03-20
+canonical_document: docs/strategy/vision.md
+---
+
 # Vision: AI Daily Intelligence
 
 - Document type: Vision
