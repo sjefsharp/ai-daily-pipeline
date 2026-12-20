@@ -4,9 +4,9 @@ document_type: Relationship
 type: Influence
 source: id-bcf487bf-ddf5-4ffc-a635-9b11383c991e
 target: id-28f90739-3b1c-47bc-9db0-30d768fca2c2
-status: proposed
+status: approved
 owner: sjefsharp
-approved: no
+approved: yes
 document: docs/strategy/relationships/principle-accessible-honest-statuses-bounds-constraint-no-system-changes.md
 rationale: The principle of accessible and honest statuses bounds the no-system-changes constraint: gate results must remain explicit and scheduled automation must not be changed without authorization.
 ---

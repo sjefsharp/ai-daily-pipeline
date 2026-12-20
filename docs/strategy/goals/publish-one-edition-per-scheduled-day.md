@@ -3,9 +3,9 @@ archimate_id: id-f4fae70f-fb1e-470e-9f62-073343ec713a
 document_type: Element
 type: Goal
 name: Publish one edition per scheduled day
-status: proposed
+status: approved
 owner: sjefsharp
-approved: no
+approved: yes
 version: 0.1.0
 effective_date: 2026-12-20
 review_date: 2027-03-20
@@ -33,11 +33,12 @@ Derived from Mission and Vision. The Driver “Publication timing governs news e
 
 ## Approval
 
-Status is `proposed`; `approved: no`. Not approved strategic intent.
+Status is `approved`; `approved: yes`. Approved strategic intent.
 
 ## Change control
 
 Obtain authorization before changing approved intent. Record decision, approver, date, and rationale.
+- 2026-12-20: Owner `sjefsharp` approved Mission/Vision and derived strategic elements via issue #19 comment “I approve.” Recorded `approved: yes` here; element IDs, relationship endpoints/types, and model content unchanged.
 
 ## Open questions
 

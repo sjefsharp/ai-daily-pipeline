@@ -3,9 +3,9 @@ archimate_id: id-734ddd30-390e-45eb-9196-b4a1fa68f3f4
 document_type: Element
 type: Principle
 name: Evidence before claims
-status: proposed
+status: approved
 owner: sjefsharp
-approved: no
+approved: yes
 version: 0.1.0
 effective_date: 2026-12-20
 review_date: 2027-03-20
@@ -33,11 +33,12 @@ Derived from Mission and Vision. Influences Requirement “Novelty gate before p
 
 ## Approval
 
-Status is `proposed`; `approved: no`. Not approved strategic intent.
+Status is `approved`; `approved: yes`. Approved strategic intent.
 
 ## Change control
 
 Obtain authorization before changing approved intent. Record decision, approver, date, and rationale.
+- 2026-12-20: Owner `sjefsharp` approved Mission/Vision and derived strategic elements via issue #19 comment “I approve.” Recorded `approved: yes` here; element IDs, relationship endpoints/types, and model content unchanged.
 
 ## Open questions
 

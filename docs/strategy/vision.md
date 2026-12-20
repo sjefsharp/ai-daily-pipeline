@@ -1,8 +1,8 @@
 ---
 document_type: Vision
-status: proposed
+status: approved
 owner: sjefsharp
-approved: no
+approved: yes
 version: 0.1.0
 effective_date: 2026-12-20
 review_date: 2027-03-20
@@ -12,7 +12,7 @@ canonical_document: docs/strategy/vision.md
 # Vision: AI Daily Intelligence
 
 - Document type: Vision
-- Status: `proposed`
+- Status: `approved`
 - Owner: `sjefsharp`
 - Approved: `no`
 - Version: `0.1.0`
@@ -20,7 +20,7 @@ canonical_document: docs/strategy/vision.md
 - Review date: `2027-03-20`
 - Canonical document: `docs/strategy/vision.md`
 
-Not a native ArchiMate element. No element ID. Operationalized through Goals, Drivers, Principles, Outcomes, Requirements, and Constraints. None are approved yet.
+Not a native ArchiMate element. No element ID. Operationalized through Goals, Drivers, Principles, Outcomes, Requirements, and Constraints. Approved as strategic intent.
 
 ## Statement
 
@@ -38,18 +38,20 @@ AI Daily Intelligence is a trusted daily intelligence product. It helps adult re
 
 ## Model trace
 
-- No native ArchiMate element. This vision is documented in Markdown and operationalized through Goals, Drivers, Principles, Outcomes, Requirements, and Constraints. None are approved yet.
+- No native ArchiMate element. No element ID. Operationalized through Goals, Drivers, Principles, Outcomes, Requirements, and Constraints. Approved as strategic intent.
 
 ## Approval
 
-Status is `proposed`. The drafts in this repository are not approved strategic intent. Approval requires an explicit decision by the owner.
+Status is `approved`. Approved by owner `sjefsharp` on 2026-12-20 via issue #19 comment “I approve.” This document is now approved strategic intent.
 
 ## Change control
 
 Obtain authorization before changing approved intent. Record the decision, approver, date, and rationale.
 
+- 2026-12-20: Owner `sjefsharp` approved Mission/Vision and derived strategic elements via issue #19 comment “I approve.” Recorded `approved: yes` here; element IDs, relationship endpoints/types, and model content unchanged.
+
 ## Open questions
 
-- Confirm the owner and approval route for this Vision.
+- Resolved: owner `sjefsharp` approved this Vision via issue #19 on 2026-12-20.
 - Confirm whether the future state includes a specific audience, region, or product surface beyond the Dutch newsletter.
 - Confirm the review cadence and the first strategic objectives to derive after approval.

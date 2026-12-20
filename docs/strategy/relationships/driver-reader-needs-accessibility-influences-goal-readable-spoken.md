@@ -4,9 +4,9 @@ document_type: Relationship
 type: Influence
 source: id-3edf5c30-6a8a-45c4-b4fb-0f5a2a4aada1
 target: id-fd67e5f1-0c97-4722-8c2a-e20a8d71a680
-status: proposed
+status: approved
 owner: sjefsharp
-approved: no
+approved: yes
 document: docs/strategy/relationships/driver-reader-needs-accessibility-influences-goal-readable-spoken.md
 rationale: Reader needs for accessibility and standalone clarity motivate the goal to deliver readable and spoken editions independently; listeners cannot reread or view visuals, so the spoken narrative must stand alone.
 ---

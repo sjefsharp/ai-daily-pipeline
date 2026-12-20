@@ -4,9 +4,9 @@ document_type: Relationship
 type: Influence
 source: id-42125392-3815-4c73-93ba-dbf788e57883
 target: id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc
-status: proposed
+status: approved
 owner: sjefsharp
-approved: no
+approved: yes
 document: docs/strategy/relationships/principle-vendor-neutral-judgment-influences-goal-understandable.md
 rationale: Vendor-neutral news judgment shapes the understandable-goal because story selection must not start from GitHub/Copilot/VS Code or any supplier preference; cross-vendor agent primitives receive independent technical weight.
 ---

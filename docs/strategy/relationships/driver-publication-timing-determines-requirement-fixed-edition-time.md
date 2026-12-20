@@ -4,9 +4,9 @@ document_type: Relationship
 type: Influence
 source: id-ba89af7f-c35c-4a34-8ac2-e7a15b08a334
 target: id-0275ca7a-b648-4846-b154-50b61ae56ad6
-status: proposed
+status: approved
 owner: sjefsharp
-approved: no
+approved: yes
 document: docs/strategy/relationships/driver-publication-timing-determines-requirement-fixed-edition-time.md
 rationale: The publication-time driver determines the fixed-edition-time requirement because novelty eligibility is bounded by the 05:00–05:00 window; without this requirement the driver has no operational consequence.
 ---

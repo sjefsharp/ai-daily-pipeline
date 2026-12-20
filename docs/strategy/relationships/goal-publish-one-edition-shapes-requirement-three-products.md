@@ -4,9 +4,9 @@ document_type: Relationship
 type: Influence
 source: id-f4fae70f-fb1e-470e-9f62-073343ec713a
 target: id-d09d6746-d8c6-4753-99ba-1b0da89bd66f
-status: proposed
+status: approved
 owner: sjefsharp
-approved: no
+approved: yes
 document: docs/strategy/relationships/goal-publish-one-edition-shapes-requirement-three-products.md
 rationale: The fixed one-edition-per-day goal shapes the three-products-only requirement: the edition boundary and publishing cadence constrain the deliverables to the existing three products and daily index.
 ---

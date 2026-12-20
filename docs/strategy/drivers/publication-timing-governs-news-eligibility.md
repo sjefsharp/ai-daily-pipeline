@@ -3,9 +3,9 @@ archimate_id: id-ba89af7f-c35c-4a34-8ac2-e7a15b08a334
 document_type: Element
 type: Driver
 name: Publication timing governs news eligibility
-status: proposed
+status: approved
 owner: sjefsharp
-approved: no
+approved: yes
 version: 0.1.0
 effective_date: 2026-12-20
 review_date: 2027-03-20
@@ -33,11 +33,12 @@ Derived from Mission and Vision. Influences Goal “Publish one edition per sche
 
 ## Approval
 
-Status is `proposed`; `approved: no`. Not approved strategic intent.
+Status is `approved`; `approved: yes`. Approved strategic intent.
 
 ## Change control
 
 Obtain authorization before changing approved intent. Record decision, approver, date, and rationale.
+- 2026-12-20: Owner `sjefsharp` approved Mission/Vision and derived strategic elements via issue #19 comment “I approve.” Recorded `approved: yes` here; element IDs, relationship endpoints/types, and model content unchanged.
 
 ## Open questions
 

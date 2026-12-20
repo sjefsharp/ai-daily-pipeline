@@ -4,9 +4,9 @@ document_type: Relationship
 type: Influence
 source: id-bcf487bf-ddf5-4ffc-a635-9b11383c991e
 target: id-4d961413-8da5-480f-82d3-c7bc7de60171
-status: proposed
+status: approved
 owner: sjefsharp
-approved: no
+approved: yes
 document: docs/strategy/relationships/principle-accessible-honest-statuses-bounds-constraint-no-fabrication.md
 rationale: The principle of accessible and honest statuses bounds the no-fabrication constraint: no gate may be marked passed merely because it is listed, and no source, search, or action may be invented.
 ---

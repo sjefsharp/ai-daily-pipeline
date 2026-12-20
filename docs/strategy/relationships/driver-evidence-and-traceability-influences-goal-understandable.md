@@ -4,9 +4,9 @@ document_type: Relationship
 type: Influence
 source: id-fa04e974-ea2e-47dd-a777-4f70ec34f905
 target: id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc
-status: proposed
+status: approved
 owner: sjefsharp
-approved: no
+approved: yes
 document: docs/strategy/relationships/driver-evidence-and-traceability-influences-goal-understandable.md
 rationale: Evidence and traceability requirements motivate the understandable-goal because technical depth and original sources must survive simplification for ADHD-friendly readers and listeners.
 ---

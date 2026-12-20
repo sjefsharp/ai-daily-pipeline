@@ -4,9 +4,9 @@ document_type: Relationship
 type: Influence
 source: id-ba89af7f-c35c-4a34-8ac2-e7a15b08a334
 target: id-f4fae70f-fb1e-470e-9f62-073343ec713a
-status: proposed
+status: approved
 owner: sjefsharp
-approved: no
+approved: yes
 document: docs/strategy/relationships/driver-publication-timing-influences-goal-publish-one-edition.md
 rationale: Publication timing is the controlling novelty condition; it motivates the fixed-edition-time goal because eligibility is determined by first public disclosure within the scheduled 05:00–05:00 window.
 ---

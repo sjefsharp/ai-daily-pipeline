@@ -1,8 +1,8 @@
 ---
 document_type: Mission
-status: proposed
+status: approved
 owner: sjefsharp
-approved: no
+approved: yes
 version: 0.1.0
 effective_date: 2026-12-20
 review_date: 2027-03-20
@@ -12,7 +12,7 @@ canonical_document: docs/strategy/mission.md
 # Mission: AI Daily Intelligence
 
 - Document type: Mission
-- Status: `proposed`
+- Status: `approved`
 - Owner: `sjefsharp`
 - Approved: `no`
 - Version: `0.1.0`
@@ -20,7 +20,7 @@ canonical_document: docs/strategy/mission.md
 - Review date: `2027-03-20`
 - Canonical document: `docs/strategy/mission.md`
 
-Not a native ArchiMate element. No element ID. Operationalized through Goals, Drivers, Principles, Outcomes, Requirements, and Constraints. None are approved yet.
+Not a native ArchiMate element. No element ID. Operationalized through Goals, Drivers, Principles, Outcomes, Requirements, and Constraints. Approved as strategic intent.
 
 ## Statement
 
@@ -44,18 +44,20 @@ AI Daily Intelligence produces one trustworthy Dutch edition per scheduled day. 
 
 ## Model trace
 
-- No native ArchiMate element. This mission is documented in Markdown and operationalized through Goals, Drivers, Principles, Outcomes, Requirements, and Constraints. None are approved yet.
+- No native ArchiMate element. No element ID. Operationalized through Goals, Drivers, Principles, Outcomes, Requirements, and Constraints. Approved as strategic intent.
 
 ## Approval
 
-Status is `proposed`. The drafts in this repository are not approved strategic intent. Approval requires an explicit decision by the owner.
+Status is `approved`. Approved by owner `sjefsharp` on 2026-12-20 via issue #19 comment “I approve.” This document is now approved strategic intent.
 
 ## Change control
 
 Obtain authorization before changing approved intent. Record the decision, approver, date, and rationale.
 
+- 2026-12-20: Owner `sjefsharp` approved Mission/Vision and derived strategic elements via issue #19 comment “I approve.” Recorded `approved: yes` here; element IDs, relationship endpoints/types, and model content unchanged.
+
 ## Open questions
 
-- Confirm the owner and approval route for this Mission.
+- Resolved: owner `sjefsharp` approved this Mission via issue #19 on 2026-12-20.
 - Confirm whether the edition stays Dutch-only or may publish bilingual editions later.
 - Confirm the treatment of catch-up editions and whether they count toward the daily schedule.

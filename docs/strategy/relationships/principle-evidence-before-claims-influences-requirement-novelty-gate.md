@@ -4,9 +4,9 @@ document_type: Relationship
 type: Influence
 source: id-734ddd30-390e-45eb-9196-b4a1fa68f3f4
 target: id-cff21fc2-f27d-40ab-b0b3-15760ba34925
-status: proposed
+status: approved
 owner: sjefsharp
-approved: no
+approved: yes
 document: docs/strategy/relationships/principle-evidence-before-claims-influences-requirement-novelty-gate.md
 rationale: The principle that verifiable evidence precedes claims shapes the novelty-gate requirement: a publication timestamp alone is insufficient, and final temporal novelty must be verified before publication.
 ---
