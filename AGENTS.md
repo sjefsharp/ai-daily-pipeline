@@ -54,6 +54,14 @@ The repo contains the charter, README, pipeline tooling, and CI. The first workf
 - Write miscellaneous documents, except Agent Customizations, with the `humanizer` skill.
 - Work in the current working directory; do not read or take sibling folders into context.
 
+## Strategic Architecture & Motivation Modeling
+
+- The native `.archimate` model is authoritative for formal structure, element identity, and typed relationships. Canonical Markdown in `docs/` is authoritative for descriptive and normative content. Generated views, indexes, and reports are derived artifacts, not sources of truth.
+- Before deriving requirements or making architectural decisions, agents MUST consult the strategic model when strategic intent is in scope. If no approved Mission, Vision, Goals, Drivers, Principles, Requirements, or Constraints exist, do not invent them; report the gap and request approval or clarification.
+- Requirements and architectural decisions MUST remain traceable to approved strategic intent. Respect approved strategic boundaries. Escalate strategic conflicts, gaps, and ambiguities before proceeding. Obtain authorization before changing approved strategic intent.
+- Mission and Vision are canonical Markdown strategic documents; they are not native ArchiMate element types. Do not introduce non-standard element types.
+- Load the `strategic-architecture-motivation` skill for modeling, canonical documentation, `archi-cli` workflows, validation, views, and change control. This file states the authority and obligations; the skill owns detailed conventions.
+
 ## PR checks
 
 - The PR title requires an allowed gitmoji and follows Conventional Commits. Commit messages may include an allowed gitmoji optionally. The commitlint CI job checks them.
