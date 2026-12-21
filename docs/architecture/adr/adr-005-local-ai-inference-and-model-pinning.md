@@ -45,6 +45,20 @@ Rejected options: local LLM as the default because CPU generation is slower and 
 
 Run a local benchmark and a quality/format/JSON/evidence evaluation set for any local model used. Test the provider abstraction with a hosted provider, a local engine, and an unavailable path. Record runtime/model/revision/quant/license. For audio, run a Dutch TTS quality/length/pronunciation check. A pass means the evaluation set meets the recorded thresholds, the LLM is not used as the sole source of truth, and no secrets appear in logs.
 
+## Boundary and traceability
+
+- Scope status: `first-slice` for provider-agnostic inference/model pinning; hosted multi-provider routing is `first-slice/operational`; local engine is `optional/future` fallback/test; audio is `deferred`.
+- Requirement refs: ADIQ-FUNC-010, ADIQ-NFR-001, ADIQ-FUNC-007, ADIQ-FUNC-008, ADIQ-CON-002.
+- Model refs: `Compose and Gate Edition`, `Edition Builder`, `Daily Edition`, `Technical Audit`, `Audit Service`, `Evidence Audit`; full IDs are in the traceability matrix.
+- Strategic refs: Goal “Make AI developments understandable without losing depth”; Goal “Deliver readable and spoken editions independently”; Principle “Vendor-neutral news judgment”; Principle “Evidence before claims”; Principle “Accessible and honest statuses”; Constraint “No fabrication or unverified pass”.
+- Delivery boundary: inference/model pinning and optional local fallback; no external publish by the scheduled task; audio is deferred.
+- Publish boundary: `none for the scheduled task`; external publication is a separate approved/manual step.
+- Data boundary: no new canonical data; inference/audit outputs remain in Git/derived artifacts and optional managed paths.
+- Runner boundary: GitHub-hosted standard runners primary; self-hosted homelab only as approved ephemeral fallback/exception for optional heavy jobs.
+- Key handling: GitHub Actions secrets/Hermes/`.env` only; no key values in repository, logs, prompts, or generated artifacts.
+- Vendor-neutrality: provider/engine choice is operational, not editorial; story selection remains vendor-neutral.
+- Confirmation: benchmark/quality/format/JSON/evidence evaluation, provider/local/unavailable path test, audio Dutch check, secret scan, and separate review.
+
 ## Pros and Cons of the Options
 
 ### Provider-agnostic interface + optional local engines
@@ -79,4 +93,4 @@ Run a local benchmark and a quality/format/JSON/evidence evaluation set for any 
 
 ## More Information
 
-Research log: `docs/architecture/adr/research-log.md`. See `docs/architecture/business-application-technology-evaluation-plan.md` for the evaluation dimensions. Related ADRs: ADR-007 (multi-provider/reasoning effort), ADR-010 (audio newsletter).
+Research log: `docs/architecture/adr/research-log.md`. See `docs/architecture/business-application-technology-evaluation-plan.md` for the evaluation dimensions, and the Business/Application to ADR contract. Related ADRs: ADR-002 (orchestration/time), ADR-006 (CI/validation/security), ADR-007 (multi-provider/reasoning effort), ADR-008 (GitHub-hosted primary/self-hosted fallback), and ADR-010 (audio newsletter).

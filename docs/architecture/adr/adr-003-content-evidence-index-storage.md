@@ -46,6 +46,20 @@ Rejected options: PostgreSQL/MongoDB as the canonical system of record because a
 
 Run the deterministic validators and index/regression checks. Rebuild the SQLite cache from Git-tracked sources and compare key counts/checks. Confirm no binary SQLite artifact is committed and no external DB service is required for local mode. For the managed path, test schema migration, backup/restore, pause/scale-to-zero behavior, storage/egress budgets, and query performance. Confirm Neon/Supabase credentials are stored in the secret store, not the repo, and that an exit/export path exists. A green build and clean Git status confirm the canonical/derived split.
 
+## Boundary and traceability
+
+- Scope status: `first-slice` for Git canonical + derived SQLite; Neon is `optional/future` managed Postgres; Supabase is `optional/future` auth/storage/realtime extension.
+- Requirement refs: ADIQ-FUNC-005, ADIQ-FUNC-006, ADIQ-FUNC-007, ADIQ-NFR-001, ADIQ-NFR-002.
+- Model refs: `Source Ledger`, `Discover and Filter News`, `Evidence Audit`, `Technical Audit`, `Audit Service`, `Eligibility Window`; full IDs are in the traceability matrix.
+- Strategic refs: Driver “Evidence and traceability are required for trust”; Principle “Evidence before claims”; Principle “Accessible and honest statuses”; Constraint “No scheduled task or system changes”; Constraint “No fabrication or unverified pass”.
+- Delivery boundary: local generation/validation; managed data optional; no external publish by the scheduled task.
+- Publish boundary: `none for the scheduled task`; external publication is a separate approved/manual step.
+- Data boundary: Git canonical, SQLite derived local, Neon optional managed Postgres, Supabase optional extension; local mode must not require hosted services.
+- Runner boundary: GitHub-hosted standard runners primary; self-hosted homelab only as approved ephemeral fallback/exception for CI jobs.
+- Key handling: GitHub Actions secrets/Hermes/`.env` only; no key values in repository, logs, prompts, or generated artifacts.
+- Vendor-neutrality: storage/provider choice is operational, not editorial; story selection remains vendor-neutral.
+- Confirmation: index/regression checks, SQLite rebuild, managed migration/restore/pause/egress tests, secret scan, and separate review.
+
 ## Pros and Cons of the Options
 
 ### Git canonical + derived SQLite
@@ -80,4 +94,4 @@ Run the deterministic validators and index/regression checks. Rebuild the SQLite
 
 ## More Information
 
-Research log: `docs/architecture/adr/research-log.md`. See `docs/architecture/business-application-traceability.md` and the canonical element/relationship documents for the evidence and audit boundaries. Related ADR: ADR-009 (Neon vs Supabase managed data selection).
+Research log: `docs/architecture/adr/research-log.md`. See `docs/architecture/business-application-traceability.md` and the canonical element/relationship documents for the evidence and audit boundaries, and the Business/Application to ADR contract. Related ADRs: ADR-009 (Neon vs Supabase), ADR-008 (GitHub-hosted primary/self-hosted fallback).

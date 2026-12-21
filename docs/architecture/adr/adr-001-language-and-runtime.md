@@ -46,6 +46,20 @@ Rejected options: Node-only because text/HTML/Markdown/audio-script work is less
 
 Run `node --version` (26.15.1), `pnpm --version` (12.30.1), and `python3 --version` (3.15.x) in CI and locally. Use `pnpm install --frozen-lockfile`, commitlint, and the deterministic validators. A clean install/check confirms the pinned versions; a version drift is a failure or a change-control item. For audio, confirm the TTS/runtime pinning in ADR-010 separately.
 
+## Boundary and traceability
+
+- Scope status: `first-slice` for runtime/language/tooling; audio is `deferred`; website/content is `optional/future`.
+- Requirement refs: ADIQ-NFR-001, ADIQ-NFR-002, ADIQ-FUNC-006, ADIQ-FUNC-009, ADIQ-CON-001.
+- Model refs: `Compose and Gate Edition`, `Edition Builder`, `Daily Edition`, `Reader`, `Technical Audit`, `Audit Service`; full IDs are in the traceability matrix.
+- Strategic refs: Goal “Publish one edition per scheduled day”; Goal “Deliver readable and spoken editions independently”; Driver “Readers need accessibility and standalone clarity”; Driver “Evidence and traceability are required for trust”; Principle “Evidence before claims”; Principle “Accessible and honest statuses”; Constraint “No scheduled task or system changes”; Constraint “No fabrication or unverified pass”.
+- Delivery boundary: language/runtime/tooling only; the scheduled task does not publish externally; audio is deferred and website/content are future/optional.
+- Publish boundary: `none for the scheduled task`; any external publication is a separate approved/manual step.
+- Data boundary: no new canonical data; tooling reads repository/derived artifacts and optional managed data only when configured.
+- Runner boundary: GitHub-hosted standard runners primary; self-hosted homelab only as approved ephemeral fallback/exception.
+- Key handling: GitHub Actions secrets/Hermes/`.env` only; no key values in repository, logs, prompts, or generated artifacts.
+- Vendor-neutrality: runtime/tooling choice is operational, not editorial; story selection remains vendor-neutral.
+- Confirmation: version pins, frozen lockfile, commitlint/validators, render/link checks, and separate review.
+
 ## Pros and Cons of the Options
 
 ### Python + Node 26 + pnpm 12
@@ -75,4 +89,4 @@ Run `node --version` (26.15.1), `pnpm --version` (12.30.1), and `python3 --versi
 
 ## More Information
 
-Research log: `docs/architecture/adr/research-log.md`. See also `docs/architecture/business-application-handoff-contract.md`. Related ADRs: ADR-005 (inference/model pinning), ADR-007 (multi-provider/reasoning effort), ADR-010 (audio newsletter).
+Research log: `docs/architecture/adr/research-log.md`. See also `docs/architecture/business-application-handoff-contract.md` and the Business/Application to ADR contract. Related ADRs: ADR-002 (orchestration/time), ADR-005 (inference/model pinning), ADR-007 (multi-provider/reasoning effort), ADR-008 (GitHub-hosted primary/self-hosted fallback), and ADR-010 (audio newsletter).

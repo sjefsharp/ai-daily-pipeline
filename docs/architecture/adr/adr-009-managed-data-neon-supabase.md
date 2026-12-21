@@ -55,6 +55,20 @@ Rejected options: Supabase as the primary relational store for this workload bec
 
 Test schema migration, backup/restore, pause/scale-to-zero, storage/egress budgets, query performance, and exit/export. Confirm local mode works with Git + SQLite only. Confirm credentials are in the secret store and not in logs/commits. Confirm canonical/derived/binary boundaries and that no SQLite file or audio binary is committed as canonical. A pass means local mode, managed mode, migration/restore, budgets, and exit/export all hold.
 
+## Boundary and traceability
+
+- Scope status: `first-slice` for Git canonical + derived SQLite; Neon is `optional/future` managed Postgres; Supabase is `optional/future` auth/storage/realtime extension.
+- Requirement refs: ADIQ-FUNC-005, ADIQ-FUNC-006, ADIQ-FUNC-007, ADIQ-NFR-001, ADIQ-NFR-002.
+- Model refs: `Source Ledger`, `Discover and Filter News`, `Evidence Audit`, `Technical Audit`, `Audit Service`, `Eligibility Window`; full IDs are in the traceability matrix.
+- Strategic refs: Driver “Evidence and traceability are required for trust”; Principle “Evidence before claims”; Principle “Accessible and honest statuses”; Constraint “No scheduled task or system changes”; Constraint “No fabrication or unverified pass”.
+- Delivery boundary: local generation/validation; managed data optional; no external publish by the scheduled task.
+- Publish boundary: `none for the scheduled task`; external publication is a separate approved/manual step.
+- Data boundary: Git canonical, SQLite derived local, Neon optional managed Postgres, Supabase optional extension; local mode must not require hosted services.
+- Runner boundary: GitHub-hosted standard runners primary; self-hosted homelab only as approved ephemeral fallback/exception for CI jobs.
+- Key handling: GitHub Actions secrets/Hermes/`.env` only; no key values in repository, logs, prompts, or generated artifacts.
+- Vendor-neutrality: storage/provider choice is operational, not editorial; story selection remains vendor-neutral.
+- Confirmation: index/regression checks, SQLite rebuild, managed migration/restore/pause/egress tests, secret scan, and separate review.
+
 ## Pros and Cons of the Options
 
 ### Git + SQLite + Neon Free + optional Supabase
@@ -83,4 +97,4 @@ Test schema migration, backup/restore, pause/scale-to-zero, storage/egress budge
 
 ## More Information
 
-Research log: `docs/architecture/adr/research-log.md`. See `docs/architecture/business-application-traceability.md` and the canonical element/relationship documents. Related ADR: ADR-003 (content/evidence/index storage).
+Research log: `docs/architecture/adr/research-log.md`. See `docs/architecture/business-application-traceability.md` and the canonical element/relationship documents, and the Business/Application to ADR contract. Related ADRs: ADR-003 (content/evidence/index storage), ADR-008 (GitHub-hosted primary/self-hosted fallback).

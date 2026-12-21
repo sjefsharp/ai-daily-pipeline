@@ -57,6 +57,7 @@ Map provider-specific effort values to the documented range (`none`/`low`/`mediu
 - Do not send secrets to providers; redact credentials and sensitive personal data where the source/privacy policy allows. News content may be sent to a provider only under the approved privacy/data boundary.
 - Prefer a cheap extraction model and a stronger reasoning model for distinct steps; do not use one call for everything by default.
 - No automatic fallback for irreversible actions; a draft or gate review may be recomputed, but a published edition must pass the separate review/gate path.
+- Provider/model routing is operational, not editorial. Story selection, novelty, and vendor-neutral judgment remain independent of the LLM provider.
 
 ### Consequences
 
@@ -67,6 +68,20 @@ Map provider-specific effort values to the documented range (`none`/`low`/`mediu
 ### Confirmation
 
 Run a provider failover drill for each fallback, a reasoning-effort matrix, a cost/latency/quality evaluation, and an audit-log check. Confirm secrets are absent from logs/commits, that each provider's model slug/effort is pinned, and that a failed primary triggers a recorded fallback only when policy allows. A pass means the fallback works, the audit is complete, and the LLM is not the sole source of truth.
+
+## Boundary and traceability
+
+- Scope status: `first-slice/operational` for multi-provider LLM routing and reasoning effort; audio is `deferred`; self-hosted runner is `optional/future` fallback only.
+- Requirement refs: ADIQ-FUNC-010, ADIQ-NFR-001, ADIQ-FUNC-007, ADIQ-FUNC-008, ADIQ-CON-002.
+- Model refs: `Compose and Gate Edition`, `Edition Builder`, `Daily Edition`, `Technical Audit`, `Audit Service`, `Evidence Audit`; full IDs are in the traceability matrix.
+- Strategic refs: Goal “Make AI developments understandable without losing depth”; Goal “Deliver readable and spoken editions independently”; Principle “Vendor-neutral news judgment”; Principle “Evidence before claims”; Principle “Accessible and honest statuses”; Constraint “No scheduled task or system changes”; Constraint “No fabrication or unverified pass”.
+- Delivery boundary: LLM routing/reasoning/audit only; no external publish by the scheduled task; audio is deferred.
+- Publish boundary: `none for the scheduled task`; external publication is a separate approved/manual step.
+- Data boundary: no new canonical data; provider/audit outputs remain in Git/derived artifacts and optional managed paths.
+- Runner boundary: GitHub-hosted standard runners primary; self-hosted homelab only as approved ephemeral fallback/exception for optional heavy jobs.
+- Key handling: existing Hermes/`.env` and GitHub Actions secrets only; no key values in repository, logs, prompts, or generated artifacts; no automatic secret fallback outside the approved credential path.
+- Vendor-neutrality: provider/model routing is operational, not editorial; story selection, novelty, and vendor-neutral judgment remain independent of the provider.
+- Confirmation: failover drill for each fallback, reasoning-effort matrix, cost/latency/quality evaluation, audit-log check, secret scan, and separate review.
 
 ## Pros and Cons of the Options
 
@@ -102,4 +117,4 @@ Run a provider failover drill for each fallback, a reasoning-effort matrix, a co
 
 ## More Information
 
-Research log: `docs/architecture/adr/research-log.md`. See `docs/architecture/business-application-technology-evaluation-plan.md` and the source/evidence boundaries. Related ADRs: ADR-005 (inference engine/model pinning), ADR-010 (audio newsletter).
+Research log: `docs/architecture/adr/research-log.md`. See `docs/architecture/business-application-technology-evaluation-plan.md` and the Business/Application to ADR contract. Related ADRs: ADR-005 (inference/model pinning), ADR-006 (CI/validation/security), ADR-008 (GitHub-hosted primary/self-hosted fallback), and ADR-010 (audio newsletter).

@@ -20,6 +20,22 @@ Research current options first, compare them against explicit criteria, then rec
 - [ADR-010: Audio newsletter and multi-surface delivery](adr-010-audio-newsletter-multisurface.md)
 - [Research log](research-log.md)
 - [MADR/ADR template](template.md)
+- [Business/Application to ADR contract](../business-application-to-adr-contract.md): scope statuses, required ADR boundary section, publish/runner/key rules, and cascading verification.
+
+## Scope summary
+
+| ADR | Primary scope status | Key boundary |
+|---|---|---|
+| ADR-001 | `first-slice` runtime/language | Audio `deferred`; website/content `optional/future` |
+| ADR-002 | `first-slice` scheduling/time | GitHub-hosted runner primary; self-hosted `optional/future` fallback |
+| ADR-003 | `first-slice` Git + SQLite; Neon/Supabase `optional/future` | Local mode must not require hosted services |
+| ADR-004 | `first-slice` static delivery/preview | Website/content/audio `optional/future`; audio `deferred` |
+| ADR-005 | `first-slice` inference/model pinning | Local engine `optional/future`; audio `deferred` |
+| ADR-006 | `operational/CI` GitHub-hosted primary | Self-hosted `optional/future` fallback/exception |
+| ADR-007 | `first-slice/operational` multi-provider routing | Provider choice is operational, not editorial |
+| ADR-008 | `operational/CI` GitHub-hosted primary | Self-hosted `optional/future` fallback/exception |
+| ADR-009 | `first-slice` Git + SQLite; Neon/Supabase `optional/future` | Local mode must not require hosted services |
+| ADR-010 | `deferred` audio | No audio generation or external publish by the scheduled task |
 
 ## Status rule
 
