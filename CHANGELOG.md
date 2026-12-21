@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Consolidated the AI Daily Intelligence charter, README, and AGENTS.md into this repository.
 
 ### Changed
+- Corrected `DQ-004` to require an explicit `INACCESSIBLE` status distinct from `CHECKED_NONE`, and recorded the quiet-day/charter conflict so `ADIQ-NFR-003` is proposed and blocked pending an approved charter exception or amendment.
 - Renamed Dutch view `Motivatie-overzicht` to `Motivation overview` for consistency across generated views and links.
 - Add `sonar-project.properties` exclusions for derived `views/` and generated `tools/links.toml` so they do not fail SonarCloud new-code duplication gates.
 

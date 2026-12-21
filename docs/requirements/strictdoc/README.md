@@ -1,13 +1,13 @@
 # StrictDoc requirements baseline
 
-Status: owner-approved baseline, approved by `sjefsharp` on 2026-12-21 as written. Approved ArchiMate elements remain the strategic source of truth. The 14-section operational contract draft is not approved strategic intent and is not used as a source.
+Status: owner-approved baseline, approved by `sjefsharp` on 2026-12-21 as written except `ADIQ-NFR-003`, which is proposed and blocked pending an approved charter exception or amendment. Approved ArchiMate elements remain the strategic source of truth. The 14-section operational contract draft is not approved strategic intent and is not used as a source.
 
 ## Scope
 
 - In scope: requirements derived from the approved motivation model and canonical strategy documents, bounded by the SPEM/process-component handoff contract.
 - First slice: readable edition, daily index, and internal audit. The spoken narrative is deferred to a later phase.
-- Resolved decisions: Dutch-only now; catch-up not counted as scheduled; quarterly review plus event-driven change control; canonical ledger at `docs/research/discovery-ledger.md`; quiet days produce a scheduled quiet-day edition with explicit no-qualifying-news status; first strategic objectives are the three Goals; spoken remains deferred. See `decisions.md`.
-- Open for later design/implementation: the internal mechanics of the approved quiet-day and catch-up behavior, the exact source-ledger export format, and any future bilingual or catch-up expansion. These are implementation details, not unresolved scope questions.
+- Resolved decisions: Dutch-only now; catch-up not counted as scheduled; quarterly review plus event-driven change control; canonical ledger at `docs/research/discovery-ledger.md` with `INACCESSIBLE` reserved distinct from `CHECKED_NONE`; first strategic objectives are the three Goals; spoken remains deferred. Quiet days record the charter conflict and are not ready until an approved charter exception or amendment; see `decisions.md`.
+- Open for later design/implementation: the approved charter exception or amendment needed for quiet days, the internal mechanics of the approved catch-up behavior, the exact source-ledger export format, and any future bilingual or catch-up expansion. These are implementation details or required approvals, not unresolved scope questions.
 - Out of scope: runtime, hosting, architecture, or scope choices; Astro/Hermes build/deploy/transfer; autonomous changes to the scheduled task or other systems; fabrication or unverified passes.
 
 ## Files

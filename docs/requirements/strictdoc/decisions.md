@@ -27,15 +27,15 @@ Status: approved.
 
 ### DQ-004 — Source inventory and discovery ledger location
 
-Recommendation: canonical source inventory/discovery ledger in `docs/research/discovery-ledger.md`, with one canonical record per source/check and human review of significant changes. If the existing external Library path is inaccessible, record `CHECKED_NONE` or an explicit inaccessible status after a real attempted check; do not claim coverage. A machine-readable export may be generated from the same record, but the Markdown ledger remains canonical.
+Recommendation: canonical source inventory/discovery ledger in `docs/research/discovery-ledger.md`, with one canonical record per source/check and human review of significant changes. If the existing external Library path is inaccessible, record an explicit `INACCESSIBLE` status after a real attempted check; reserve `CHECKED_NONE` for successfully checked sources with no qualifying results. Do not claim coverage. A machine-readable export may be generated from the same record, but the Markdown ledger remains canonical.
 
 Status: approved.
 
 ### DQ-005 — Quiet days and catch-up behavior
 
-Recommendation: a scheduled quiet day still produces the scheduled edition with an explicit `NO_QUALIFYING_NEWS`/quiet-day status; it must not fabricate, invent, or substitute stale content. Catch-up behavior follows DQ-002. The pipeline must handle these cases with explicit gates and honest gaps.
+Recommendation: a scheduled quiet day must not fabricate, invent, or substitute stale content. The current baseline records a conflict: the delivery charter requires the first-milestone edition to contain at least two items, while a quiet day has no qualifying news. The quiet-day scenario is not ready for downstream design or verification until an approved charter exception or amendment explicitly reconciles the quiet-day/no-qualifying-news case with that at-least-two-items acceptance criterion. Catch-up behavior follows DQ-002. The pipeline must handle these cases with explicit gates and honest gaps.
 
-Status: approved.
+Status: approved for conflict recording; implementation blocked pending an approved charter exception or amendment.
 
 ### DQ-006 — First strategic objectives
 

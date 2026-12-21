@@ -1,6 +1,6 @@
 # AI Daily Intelligence requirements
 
-This is the owner-approved StrictDoc requirements baseline. It is not a replacement for the ArchiMate model. Approved ArchiMate elements remain the strategic source of truth. The baseline was approved by owner `sjefsharp` on 2026-12-21 as written; scope deferrals and remaining design details are recorded in `decisions.md`. The operational contract draft is not approved strategic intent and is not used as a source.
+This is the owner-approved StrictDoc requirements baseline. It is not a replacement for the ArchiMate model. Approved ArchiMate elements remain the strategic source of truth. The baseline was approved by owner `sjefsharp` on 2026-12-21 as written, except `ADIQ-NFR-003`, which is proposed and blocked pending an approved charter exception or amendment. Scope deferrals and remaining design details are recorded in `decisions.md`. The operational contract draft is not approved strategic intent and is not used as a source.
 
 ## Scheduled edition delivery
 
@@ -95,5 +95,5 @@ This is the owner-approved StrictDoc requirements baseline. It is not a replacem
 ## Quiet-day and catch-up handling
 
 **UID**: ADIQ-NFR-003
-**Status**: approved
-**Statement**: The system shall produce a scheduled quiet-day edition with an explicit no-qualifying-news status and no fabricated or stale content; catch-up editions, if separately authorized later, shall be clearly labeled, shall not count toward the scheduled daily total, and shall not change the schedule.
+**Status**: proposed
+**Statement**: The system shall record the conflict between a scheduled quiet day and the delivery charter's first-milestone requirement that the edition contain at least two items; it shall not fabricate, invent, or substitute stale content, and shall not use the quiet-day scenario as ready for design or verification until an approved charter exception or amendment reconciles the two contracts. Catch-up editions, if separately authorized later, shall be clearly labeled, shall not count toward the scheduled daily total, and shall not change the schedule.
