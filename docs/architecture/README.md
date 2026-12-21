@@ -7,7 +7,7 @@ This directory contains the canonical Business and Application architecture slic
 - [Traceability matrix](business-application-traceability.md): StrictDoc UID to element/relationship mapping, including deferred and blocked items.
 - [Architecture decision-making handoff](business-application-decision-handoff.md): decision-record contract and readiness/completion criteria for the next phase.
 - [Technology research and selection evaluation plan](business-application-technology-evaluation-plan.md): evaluation dimensions and process for the following phase.
-- [Architecture decision records](adr/README.md): MADR/ADR index, research log, template, and decisions for language/runtime, orchestration/time, storage, delivery/hosting, local AI inference, and CI/security.
+- [Architecture decision records](adr/README.md): MADR/ADR index, research log, template, and decisions for language/runtime, orchestration/time, storage, delivery/hosting/website/audio distribution, inference/model pinning, multi-provider LLM/reasoning effort, self-hosted runner/homelab CI/CD, managed data (Neon/Supabase), and CI/security.
 
 ## Business layer
 - [Reader](business/reader.md)
