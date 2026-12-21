@@ -10,3 +10,6 @@ Views generated from `model/architecture.archimate`. These files are generated b
 - [Principles viewpoint](principles-viewpoint.md)
 - [Strategy viewpoint](strategy-viewpoint.md)
 - [Requirements Realization viewpoint](requirements-realization-viewpoint.md)
+- [Business layer](business-layer.md)
+- [Application layer](application-layer.md)
+- [Business Application requirements realization](business-application-requirements-realization.md)

@@ -1,8 +1,228 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="AI Daily Intelligence — Motivation &amp; Strategy" id="id-model-1" version="5.0.0">
   <folder name="Strategy" id="id-folder-strategy" type="strategy"/>
-  <folder name="Business" id="id-folder-business" type="business"/>
-  <folder name="Application" id="id-folder-application" type="application"/>
+  <folder name="Business" id="id-folder-business" type="business">
+    <element xsi:type="archimate:BusinessActor" name="Reader" id="id-52f39383-5bfd-4241-8af9-dd28637cc24d">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/business/reader.md"/>
+      <property key="derived_from" value="docs/strategy/requirements/novelty-gate-before-publication.md"/>
+      <property key="related" value="docs/architecture/business/daily-edition.md"/>
+    </element>
+    <element xsi:type="archimate:BusinessActor" name="Engineer" id="id-2fd54be9-2da0-4fa9-a65f-a7aabaed1596">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/business/engineer.md"/>
+    </element>
+    <element xsi:type="archimate:BusinessRole" name="Editor" id="id-90902402-eead-4333-8a5e-29dac308e464">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/business/editor.md"/>
+    </element>
+    <element xsi:type="archimate:BusinessRole" name="Reviewer" id="id-1b11f653-20f1-49d6-9829-dc1b8ee35a1e">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/business/reviewer.md"/>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="Discover and Filter News" id="id-3e89db7b-e33d-4dd5-9b97-a639f3d44303">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/business/discover-and-filter-news.md"/>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="Compose and Gate Edition" id="id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/business/compose-and-gate-edition.md"/>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="Review and Approve Edition" id="id-12070de3-1ec4-4911-9416-ec7f6c6f2e47">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/business/review-and-approve-edition.md"/>
+    </element>
+    <element xsi:type="archimate:BusinessService" name="Daily Edition" id="id-6d5ae30a-5a73-47a8-8ec7-1d45064ebac0">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/business/daily-edition.md"/>
+    </element>
+    <element xsi:type="archimate:BusinessService" name="Evidence Audit" id="id-0eec909c-3f6c-4d22-866c-dd2e2ec619b7">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/business/evidence-audit.md"/>
+    </element>
+    <element xsi:type="archimate:BusinessObject" name="Fact Dossier" id="id-94db7b02-ac07-4e99-bed1-7b8568882be3">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/business/fact-dossier.md"/>
+    </element>
+    <element xsi:type="archimate:BusinessObject" name="Source Ledger" id="id-56469ce3-5489-472b-9589-248e32fca36a">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/business/source-ledger.md"/>
+    </element>
+    <element xsi:type="archimate:BusinessObject" name="Gate Decision" id="id-1f56a5f4-f11d-468e-ad51-e2e6bf630cc7">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/business/gate-decision.md"/>
+    </element>
+  </folder>
+  <folder name="Application" id="id-folder-application" type="application">
+    <element xsi:type="archimate:ApplicationComponent" name="Discovery Runner" id="id-ef99255f-7fe1-4cd2-93f1-9785f2b6be95">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/application/discovery-runner.md"/>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Eligibility Window" id="id-d4da1bf0-cd9c-486e-a7f5-be7d7316c036">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/application/eligibility-window.md"/>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Novelty Gate" id="id-4f48d4ea-80ff-4104-8fcd-6c05b35ec347">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/application/novelty-gate.md"/>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Edition Builder" id="id-4eef2c91-af90-4baf-aead-2a5b07f2d4b9">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/application/edition-builder.md"/>
+    </element>
+    <element xsi:type="archimate:ApplicationComponent" name="Technical Audit" id="id-085a163b-32fd-45c5-b2b0-4b6ee09db3d9">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/application/technical-audit.md"/>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Discovery Service" id="id-151e7757-a1af-4270-9b45-054b5b2a7c53">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/application/discovery-service.md"/>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Eligibility Service" id="id-cd0bcb62-8fdf-42d9-820e-0ab35c19d735">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/application/eligibility-service.md"/>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Novelty Service" id="id-5b7a75f7-ab8c-4cb8-91b8-f2c23d2f818a">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/application/novelty-service.md"/>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Edition Service" id="id-7698e282-bd8f-4dba-a1d2-71c2425cd540">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/application/edition-service.md"/>
+    </element>
+    <element xsi:type="archimate:ApplicationService" name="Audit Service" id="id-6d5069c8-4bac-4b75-8bd6-a58661aaf35c">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/application/audit-service.md"/>
+    </element>
+    <element xsi:type="archimate:DataObject" name="Edition Draft" id="id-2ff8699b-1903-441f-a425-2f145e298b12">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/application/edition-draft.md"/>
+    </element>
+    <element xsi:type="archimate:DataObject" name="Gate Record" id="id-2cf4ace2-8518-4fe1-a70d-3454473bfab9">
+      <property key="owner" value="sjefsharp"/>
+      <property key="status" value="approved"/>
+      <property key="approved" value="yes"/>
+      <property key="version" value="0.1.0"/>
+      <property key="effective_date" value="2026-12-21"/>
+      <property key="review_date" value="2027-03-20"/>
+      <property key="document" value="docs/architecture/application/gate-record.md"/>
+    </element>
+  </folder>
   <folder name="Technology &amp; Physical" id="id-folder-technology" type="technology"/>
   <folder name="Motivation" id="id-folder-motivation" type="motivation">
     <element xsi:type="archimate:Goal" name="Publish one edition per scheduled day" id="id-f4fae70f-fb1e-470e-9f62-073343ec713a">
@@ -107,6 +327,114 @@
     </element>
     <element xsi:type="archimate:InfluenceRelationship" name="bounds" id="id-db09fd17-bb8f-441f-be53-46a10bc1b985" source="id-bcf487bf-ddf5-4ffc-a635-9b11383c991e" target="id-4d961413-8da5-480f-82d3-c7bc7de60171">
       <property key="document" value="docs/strategy/relationships/principle-accessible-honest-statuses-bounds-constraint-no-fabrication.md"/>
+    </element>
+    <element xsi:type="archimate:AssignmentRelationship" name="assigns" id="id-f53c60e8-b718-410e-b3d5-a261f211b9da" source="id-90902402-eead-4333-8a5e-29dac308e464" target="id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9">
+      <property key="document" value="docs/architecture/business/editor-assigns-compose-and-gate-edition.md"/>
+    </element>
+    <element xsi:type="archimate:AssignmentRelationship" name="assigns" id="id-96830816-49e7-4548-80a7-56ba211b7bc7" source="id-1b11f653-20f1-49d6-9829-dc1b8ee35a1e" target="id-12070de3-1ec4-4911-9416-ec7f6c6f2e47">
+      <property key="document" value="docs/architecture/business/reviewer-assigns-review-and-approve-edition.md"/>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" name="serves" id="id-0fbb0d49-4309-47e6-a283-ec64b3184cdc" source="id-6d5ae30a-5a73-47a8-8ec7-1d45064ebac0" target="id-52f39383-5bfd-4241-8af9-dd28637cc24d">
+      <property key="document" value="docs/architecture/business/daily-edition-serves-reader.md"/>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" name="serves" id="id-db01c010-e085-430a-9fe0-f866a1ce6ceb" source="id-0eec909c-3f6c-4d22-866c-dd2e2ec619b7" target="id-2fd54be9-2da0-4fa9-a65f-a7aabaed1596">
+      <property key="document" value="docs/architecture/business/evidence-audit-serves-engineer.md"/>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" name="realizes" id="id-33c3996a-fbca-43a8-9e14-110558cfa770" source="id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9" target="id-6d5ae30a-5a73-47a8-8ec7-1d45064ebac0">
+      <property key="document" value="docs/architecture/business/compose-and-gate-edition-realizes-daily-edition.md"/>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" name="realizes" id="id-942fa59a-cbd0-49d0-914d-4cdc6154f0a5" source="id-12070de3-1ec4-4911-9416-ec7f6c6f2e47" target="id-0eec909c-3f6c-4d22-866c-dd2e2ec619b7">
+      <property key="document" value="docs/architecture/business/review-and-approve-edition-realizes-evidence-audit.md"/>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" name="accesses" id="id-30045b6c-00e2-462e-a47c-c1b8b7dd20aa" source="id-3e89db7b-e33d-4dd5-9b97-a639f3d44303" target="id-56469ce3-5489-472b-9589-248e32fca36a">
+      <property key="document" value="docs/architecture/business/discover-and-filter-news-accesses-source-ledger.md"/>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" name="accesses" id="id-d38d744e-1734-4874-bc73-f823ca22f49d" source="id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9" target="id-94db7b02-ac07-4e99-bed1-7b8568882be3">
+      <property key="document" value="docs/architecture/business/compose-and-gate-edition-accesses-fact-dossier.md"/>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" name="accesses" id="id-aa10aee4-922d-42ec-84ee-a5549e0e6bca" source="id-12070de3-1ec4-4911-9416-ec7f6c6f2e47" target="id-1f56a5f4-f11d-468e-ad51-e2e6bf630cc7">
+      <property key="document" value="docs/architecture/business/review-and-approve-edition-accesses-gate-decision.md"/>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" name="serves" id="id-787ca747-2280-469e-8ade-e759e306635e" source="id-ef99255f-7fe1-4cd2-93f1-9785f2b6be95" target="id-3e89db7b-e33d-4dd5-9b97-a639f3d44303">
+      <property key="document" value="docs/architecture/application/discovery-runner-serves-discover-and-filter-news.md"/>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" name="serves" id="id-96716270-7428-4422-ac8f-fbee1e6bfc12" source="id-d4da1bf0-cd9c-486e-a7f5-be7d7316c036" target="id-3e89db7b-e33d-4dd5-9b97-a639f3d44303">
+      <property key="document" value="docs/architecture/application/eligibility-window-serves-discover-and-filter-news.md"/>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" name="serves" id="id-d45777ac-b4d0-4e6f-8ef2-cd319d40e002" source="id-4f48d4ea-80ff-4104-8fcd-6c05b35ec347" target="id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9">
+      <property key="document" value="docs/architecture/application/novelty-gate-serves-compose-and-gate-edition.md"/>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" name="serves" id="id-5031cf57-8aa7-492f-a71c-32c862def4f5" source="id-4eef2c91-af90-4baf-aead-2a5b07f2d4b9" target="id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9">
+      <property key="document" value="docs/architecture/application/edition-builder-serves-compose-and-gate-edition.md"/>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" name="serves" id="id-3b7b2d63-6e0e-482e-8b4a-24cd0629718f" source="id-085a163b-32fd-45c5-b2b0-4b6ee09db3d9" target="id-12070de3-1ec4-4911-9416-ec7f6c6f2e47">
+      <property key="document" value="docs/architecture/application/technical-audit-serves-review-and-approve-edition.md"/>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" name="realizes" id="id-7e88677b-5187-4d11-93ce-68cc1cfa2493" source="id-ef99255f-7fe1-4cd2-93f1-9785f2b6be95" target="id-151e7757-a1af-4270-9b45-054b5b2a7c53">
+      <property key="document" value="docs/architecture/application/discovery-runner-realizes-discovery-service.md"/>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" name="realizes" id="id-3ef9721f-a790-4ad1-b618-006480d71b6e" source="id-d4da1bf0-cd9c-486e-a7f5-be7d7316c036" target="id-cd0bcb62-8fdf-42d9-820e-0ab35c19d735">
+      <property key="document" value="docs/architecture/application/eligibility-window-realizes-eligibility-service.md"/>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" name="realizes" id="id-de41bad2-0fc8-4b76-a96a-13fa7721b1da" source="id-4f48d4ea-80ff-4104-8fcd-6c05b35ec347" target="id-5b7a75f7-ab8c-4cb8-91b8-f2c23d2f818a">
+      <property key="document" value="docs/architecture/application/novelty-gate-realizes-novelty-service.md"/>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" name="realizes" id="id-685b04a8-e402-43ab-be33-a6aed3b9307b" source="id-4eef2c91-af90-4baf-aead-2a5b07f2d4b9" target="id-7698e282-bd8f-4dba-a1d2-71c2425cd540">
+      <property key="document" value="docs/architecture/application/edition-builder-realizes-edition-service.md"/>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" name="realizes" id="id-f8727272-a12d-48ca-a652-305e7f1b733d" source="id-085a163b-32fd-45c5-b2b0-4b6ee09db3d9" target="id-6d5069c8-4bac-4b75-8bd6-a58661aaf35c">
+      <property key="document" value="docs/architecture/application/technical-audit-realizes-audit-service.md"/>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" name="serves" id="id-99997d28-89fb-494e-b1fc-32ad097ae241" source="id-7698e282-bd8f-4dba-a1d2-71c2425cd540" target="id-6d5ae30a-5a73-47a8-8ec7-1d45064ebac0">
+      <property key="document" value="docs/architecture/application/edition-service-serves-daily-edition.md"/>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" name="serves" id="id-3a0c511f-b60d-4bad-8584-f6d8e7907f58" source="id-6d5069c8-4bac-4b75-8bd6-a58661aaf35c" target="id-0eec909c-3f6c-4d22-866c-dd2e2ec619b7">
+      <property key="document" value="docs/architecture/application/audit-service-serves-evidence-audit.md"/>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" name="accesses" id="id-a6d467ac-a756-4003-8bc1-0e1aef42b3ae" source="id-4eef2c91-af90-4baf-aead-2a5b07f2d4b9" target="id-2ff8699b-1903-441f-a425-2f145e298b12">
+      <property key="document" value="docs/architecture/application/edition-builder-accesses-edition-draft.md"/>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" name="accesses" id="id-2520388a-dede-4172-b2f6-18961518bdf5" source="id-4f48d4ea-80ff-4104-8fcd-6c05b35ec347" target="id-2cf4ace2-8518-4fe1-a70d-3454473bfab9">
+      <property key="document" value="docs/architecture/application/novelty-gate-accesses-gate-record.md"/>
+    </element>
+    <element xsi:type="archimate:AccessRelationship" name="accesses" id="id-acc3879c-15b4-4f95-95f3-68d8404416fd" source="id-085a163b-32fd-45c5-b2b0-4b6ee09db3d9" target="id-2cf4ace2-8518-4fe1-a70d-3454473bfab9">
+      <property key="document" value="docs/architecture/application/technical-audit-accesses-gate-record.md"/>
+    </element>
+    <element xsi:type="archimate:InfluenceRelationship" name="influences" id="id-ab9dac14-f3ee-4786-be6c-b9a8e6282c2d" source="id-0275ca7a-b648-4846-b154-50b61ae56ad6" target="id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9">
+      <property key="document" value="docs/architecture/business/fixed-edition-time-influences-compose-and-gate-edition.md"/>
+    </element>
+    <element xsi:type="archimate:InfluenceRelationship" name="influences" id="id-f800f32d-98b3-44e0-a826-0d188a84faa5" source="id-cff21fc2-f27d-40ab-b0b3-15760ba34925" target="id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9">
+      <property key="document" value="docs/architecture/business/novelty-gate-influences-compose-and-gate-edition.md"/>
+    </element>
+    <element xsi:type="archimate:InfluenceRelationship" name="influences" id="id-7a5d2923-11d3-4284-8bdf-6f1eba939f94" source="id-d09d6746-d8c6-4753-99ba-1b0da89bd66f" target="id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9">
+      <property key="document" value="docs/architecture/business/three-products-only-influences-compose-and-gate-edition.md"/>
+    </element>
+    <element xsi:type="archimate:InfluenceRelationship" name="influences" id="id-245d7f49-ebb7-4ce1-90cf-aca3eb163461" source="id-4d961413-8da5-480f-82d3-c7bc7de60171" target="id-12070de3-1ec4-4911-9416-ec7f6c6f2e47">
+      <property key="document" value="docs/architecture/business/no-fabrication-or-unverified-pass-influences-review-and-approve-edition.md"/>
+    </element>
+    <element xsi:type="archimate:InfluenceRelationship" name="influences" id="id-8f180e78-3b6c-4fc8-af1f-21e23883b703" source="id-28f90739-3b1c-47bc-9db0-30d768fca2c2" target="id-085a163b-32fd-45c5-b2b0-4b6ee09db3d9">
+      <property key="document" value="docs/architecture/application/no-scheduled-task-or-system-changes-influences-technical-audit.md"/>
+    </element>
+    <element xsi:type="archimate:InfluenceRelationship" name="influences" id="id-da68461a-d8b8-4c3e-80ca-b15dd77f2139" source="id-734ddd30-390e-45eb-9196-b4a1fa68f3f4" target="id-0eec909c-3f6c-4d22-866c-dd2e2ec619b7">
+      <property key="document" value="docs/architecture/business/evidence-before-claims-influences-evidence-audit.md"/>
+    </element>
+    <element xsi:type="archimate:InfluenceRelationship" name="influences" id="id-f8ccba05-490f-420b-b25f-aa64efc645c8" source="id-3edf5c30-6a8a-45c4-b4fb-0f5a2a4aada1" target="id-6d5ae30a-5a73-47a8-8ec7-1d45064ebac0">
+      <property key="document" value="docs/architecture/business/readers-need-accessibility-and-standalone-clarity-influences-daily-edition.md"/>
+    </element>
+    <element xsi:type="archimate:InfluenceRelationship" name="influences" id="id-90c2179d-ed65-44a0-a448-f841755ac72d" source="id-fa04e974-ea2e-47dd-a777-4f70ec34f905" target="id-0eec909c-3f6c-4d22-866c-dd2e2ec619b7">
+      <property key="document" value="docs/architecture/business/evidence-and-traceability-influences-evidence-audit.md"/>
+    </element>
+    <element xsi:type="archimate:InfluenceRelationship" name="influences" id="id-1f249204-a8a2-40b5-821f-1eba14cd8454" source="id-42125392-3815-4c73-93ba-dbf788e57883" target="id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9">
+      <property key="document" value="docs/architecture/business/vendor-neutral-news-judgment-influences-compose-and-gate-edition.md"/>
+    </element>
+    <element xsi:type="archimate:InfluenceRelationship" name="influences" id="id-011fd7ec-3f0e-4b57-9a51-2c6c5767705c" source="id-bcf487bf-ddf5-4ffc-a635-9b11383c991e" target="id-12070de3-1ec4-4911-9416-ec7f6c6f2e47">
+      <property key="document" value="docs/architecture/business/accessible-and-honest-statuses-influences-review-and-approve-edition.md"/>
+    </element>
+    <element xsi:type="archimate:FlowRelationship" name="feeds" id="id-ff3ac96f-cec2-4c85-b4f4-99dc03c85acb" source="id-3e89db7b-e33d-4dd5-9b97-a639f3d44303" target="id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9">
+      <property key="document" value="docs/architecture/business/discover-and-filter-news-feeds-compose-and-gate-edition.md"/>
+    </element>
+    <element xsi:type="archimate:FlowRelationship" name="feeds" id="id-0be4967e-eb9d-4f80-81c8-b7a875f8f6d1" source="id-56469ce3-5489-472b-9589-248e32fca36a" target="id-3e89db7b-e33d-4dd5-9b97-a639f3d44303">
+      <property key="document" value="docs/architecture/business/source-ledger-feeds-discover-and-filter-news.md"/>
     </element>
   </folder>
   <folder name="Views" id="id-folder-views" type="diagrams">
@@ -308,6 +636,153 @@
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-9051b931-b4ce-4c8f-88d6-ca7fd833a6de" archimateElement="id-4d961413-8da5-480f-82d3-c7bc7de60171">
         <bounds x="900" y="190" width="220" height="70"/>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Business layer" id="id-66412ba6-84f0-4539-a7cf-2ef40261a825">
+      <child xsi:type="archimate:DiagramObject" id="id-e007acab-79d1-415d-a513-21d435862006" targetConnections="id-dc73fe0c-9a05-4251-91b1-1411dceafb41" archimateElement="id-52f39383-5bfd-4241-8af9-dd28637cc24d">
+        <bounds x="60" y="60" width="220" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-0072842f-3073-48e1-a029-62edead68ac8" targetConnections="id-28d6f6e4-3ac5-49f8-b05c-36732dec536b" archimateElement="id-2fd54be9-2da0-4fa9-a65f-a7aabaed1596">
+        <bounds x="304" y="60" width="220" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-4d6df3dc-dc87-48c3-b5ed-2b87aef5830a" archimateElement="id-90902402-eead-4333-8a5e-29dac308e464">
+        <bounds x="548" y="60" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-78229514-e730-4562-aa3d-6e064d88b7ce" source="id-4d6df3dc-dc87-48c3-b5ed-2b87aef5830a" target="id-28f3a6ff-7627-4879-bc73-392100af6f54" archimateRelationship="id-f53c60e8-b718-410e-b3d5-a261f211b9da"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-8ccc60b8-e11a-47f1-a1f0-00a238f53064" archimateElement="id-1b11f653-20f1-49d6-9829-dc1b8ee35a1e">
+        <bounds x="792" y="60" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-9af01134-eeb7-4570-9cc2-d74ba3f7cceb" source="id-8ccc60b8-e11a-47f1-a1f0-00a238f53064" target="id-9412859e-2299-4de8-83fc-d97f61a3c185" archimateRelationship="id-96830816-49e7-4548-80a7-56ba211b7bc7"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-fbef4816-6404-4466-9a09-e16e32c6feac" targetConnections="id-a3461cb6-d3f6-434f-a40d-9784e7b046d0" archimateElement="id-3e89db7b-e33d-4dd5-9b97-a639f3d44303">
+        <bounds x="1036" y="60" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-58baa6f0-a564-4628-a9a8-e7ab1dc45329" source="id-fbef4816-6404-4466-9a09-e16e32c6feac" target="id-45004505-9337-49ba-ab52-0e1a91accef3" archimateRelationship="id-30045b6c-00e2-462e-a47c-c1b8b7dd20aa"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-56184868-991c-48b9-8c64-2b46c49307ba" source="id-fbef4816-6404-4466-9a09-e16e32c6feac" target="id-28f3a6ff-7627-4879-bc73-392100af6f54" archimateRelationship="id-ff3ac96f-cec2-4c85-b4f4-99dc03c85acb"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-28f3a6ff-7627-4879-bc73-392100af6f54" targetConnections="id-78229514-e730-4562-aa3d-6e064d88b7ce id-56184868-991c-48b9-8c64-2b46c49307ba" archimateElement="id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9">
+        <bounds x="60" y="154" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-ed2daa71-80ee-4a09-8508-4fdaed3ae6b6" source="id-28f3a6ff-7627-4879-bc73-392100af6f54" target="id-042e9c1c-f8f2-4091-b619-5e2c303928e8" archimateRelationship="id-33c3996a-fbca-43a8-9e14-110558cfa770"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-9a1345e7-f733-4a6f-b07e-c20e7fdfd810" source="id-28f3a6ff-7627-4879-bc73-392100af6f54" target="id-080e1349-4f79-4d31-9272-2a6e33217441" archimateRelationship="id-d38d744e-1734-4874-bc73-f823ca22f49d"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-9412859e-2299-4de8-83fc-d97f61a3c185" targetConnections="id-9af01134-eeb7-4570-9cc2-d74ba3f7cceb" archimateElement="id-12070de3-1ec4-4911-9416-ec7f6c6f2e47">
+        <bounds x="304" y="154" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-0f651071-039a-4f4f-8f0c-2d5474af04ff" source="id-9412859e-2299-4de8-83fc-d97f61a3c185" target="id-e5435d1b-a438-417e-9d7c-9fa1a62129d1" archimateRelationship="id-942fa59a-cbd0-49d0-914d-4cdc6154f0a5"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-6ea3c633-22c1-415a-b602-a7d7801f6c47" source="id-9412859e-2299-4de8-83fc-d97f61a3c185" target="id-92fc8858-b784-45db-b486-3a25fd91a33b" archimateRelationship="id-aa10aee4-922d-42ec-84ee-a5549e0e6bca"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-042e9c1c-f8f2-4091-b619-5e2c303928e8" targetConnections="id-ed2daa71-80ee-4a09-8508-4fdaed3ae6b6" archimateElement="id-6d5ae30a-5a73-47a8-8ec7-1d45064ebac0">
+        <bounds x="548" y="154" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-dc73fe0c-9a05-4251-91b1-1411dceafb41" source="id-042e9c1c-f8f2-4091-b619-5e2c303928e8" target="id-e007acab-79d1-415d-a513-21d435862006" archimateRelationship="id-0fbb0d49-4309-47e6-a283-ec64b3184cdc"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-e5435d1b-a438-417e-9d7c-9fa1a62129d1" targetConnections="id-0f651071-039a-4f4f-8f0c-2d5474af04ff" archimateElement="id-0eec909c-3f6c-4d22-866c-dd2e2ec619b7">
+        <bounds x="792" y="154" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-28d6f6e4-3ac5-49f8-b05c-36732dec536b" source="id-e5435d1b-a438-417e-9d7c-9fa1a62129d1" target="id-0072842f-3073-48e1-a029-62edead68ac8" archimateRelationship="id-db01c010-e085-430a-9fe0-f866a1ce6ceb"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-080e1349-4f79-4d31-9272-2a6e33217441" targetConnections="id-9a1345e7-f733-4a6f-b07e-c20e7fdfd810" archimateElement="id-94db7b02-ac07-4e99-bed1-7b8568882be3">
+        <bounds x="1036" y="154" width="220" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-45004505-9337-49ba-ab52-0e1a91accef3" targetConnections="id-58baa6f0-a564-4628-a9a8-e7ab1dc45329" archimateElement="id-56469ce3-5489-472b-9589-248e32fca36a">
+        <bounds x="60" y="248" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-a3461cb6-d3f6-434f-a40d-9784e7b046d0" source="id-45004505-9337-49ba-ab52-0e1a91accef3" target="id-fbef4816-6404-4466-9a09-e16e32c6feac" archimateRelationship="id-0be4967e-eb9d-4f80-81c8-b7a875f8f6d1"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-92fc8858-b784-45db-b486-3a25fd91a33b" targetConnections="id-6ea3c633-22c1-415a-b602-a7d7801f6c47" archimateElement="id-1f56a5f4-f11d-468e-ad51-e2e6bf630cc7">
+        <bounds x="304" y="248" width="220" height="70"/>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Application layer" id="id-54d5a2ac-95c3-406b-a961-357364af52ad">
+      <child xsi:type="archimate:DiagramObject" id="id-2e8916db-682e-4c1f-966a-8aae8d1f4e18" archimateElement="id-ef99255f-7fe1-4cd2-93f1-9785f2b6be95">
+        <bounds x="60" y="60" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-86f32eb8-1105-4d75-8a06-46185837b29b" source="id-2e8916db-682e-4c1f-966a-8aae8d1f4e18" target="id-ace24b2e-262e-4d5a-ab0f-75b62780ba86" archimateRelationship="id-7e88677b-5187-4d11-93ce-68cc1cfa2493"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-c21efe3b-afd4-4435-82a4-126a647ab56b" archimateElement="id-d4da1bf0-cd9c-486e-a7f5-be7d7316c036">
+        <bounds x="304" y="60" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-bb9d3beb-85a1-4326-b828-1be9cdd22575" source="id-c21efe3b-afd4-4435-82a4-126a647ab56b" target="id-fe393e4a-ac51-4d85-bc1e-fb3b5064c0ad" archimateRelationship="id-3ef9721f-a790-4ad1-b618-006480d71b6e"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-dcf307bf-a33a-4377-8a38-b38179960162" archimateElement="id-4f48d4ea-80ff-4104-8fcd-6c05b35ec347">
+        <bounds x="548" y="60" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-bbbd7fbc-d0f0-40bf-b63d-17deb5676578" source="id-dcf307bf-a33a-4377-8a38-b38179960162" target="id-4876df99-8b66-4f12-9a80-4e18f85644b7" archimateRelationship="id-de41bad2-0fc8-4b76-a96a-13fa7721b1da"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-73d69f14-0ccd-4605-a359-2da6ec4776e5" source="id-dcf307bf-a33a-4377-8a38-b38179960162" target="id-8ff360e8-5915-4e21-9824-cfa4d1a793ba" archimateRelationship="id-2520388a-dede-4172-b2f6-18961518bdf5"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-f4c932d8-580b-450a-9734-3ecdbb57a419" archimateElement="id-4eef2c91-af90-4baf-aead-2a5b07f2d4b9">
+        <bounds x="792" y="60" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-39c9bc1c-066d-48fc-a8f1-4948919b06f5" source="id-f4c932d8-580b-450a-9734-3ecdbb57a419" target="id-3262fb31-a3c1-4147-897c-c812c11f038b" archimateRelationship="id-685b04a8-e402-43ab-be33-a6aed3b9307b"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-55f5ea23-6642-4463-b2bf-4306307d9f79" source="id-f4c932d8-580b-450a-9734-3ecdbb57a419" target="id-fa82a6c7-7848-42a2-9c98-1d0ef422a6a2" archimateRelationship="id-a6d467ac-a756-4003-8bc1-0e1aef42b3ae"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-7113eae9-bfd1-45e8-ac15-2c9b5aeb55de" archimateElement="id-085a163b-32fd-45c5-b2b0-4b6ee09db3d9">
+        <bounds x="1036" y="60" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-18d36890-0811-4eff-908d-6e307a2a0dd1" source="id-7113eae9-bfd1-45e8-ac15-2c9b5aeb55de" target="id-29197849-eba0-4b03-b251-9120a43e6e9d" archimateRelationship="id-f8727272-a12d-48ca-a652-305e7f1b733d"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-45089c2e-fce2-40da-a305-c1e77a6cb6c3" source="id-7113eae9-bfd1-45e8-ac15-2c9b5aeb55de" target="id-8ff360e8-5915-4e21-9824-cfa4d1a793ba" archimateRelationship="id-acc3879c-15b4-4f95-95f3-68d8404416fd"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-ace24b2e-262e-4d5a-ab0f-75b62780ba86" targetConnections="id-86f32eb8-1105-4d75-8a06-46185837b29b" archimateElement="id-151e7757-a1af-4270-9b45-054b5b2a7c53">
+        <bounds x="60" y="154" width="220" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-fe393e4a-ac51-4d85-bc1e-fb3b5064c0ad" targetConnections="id-bb9d3beb-85a1-4326-b828-1be9cdd22575" archimateElement="id-cd0bcb62-8fdf-42d9-820e-0ab35c19d735">
+        <bounds x="304" y="154" width="220" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-4876df99-8b66-4f12-9a80-4e18f85644b7" targetConnections="id-bbbd7fbc-d0f0-40bf-b63d-17deb5676578" archimateElement="id-5b7a75f7-ab8c-4cb8-91b8-f2c23d2f818a">
+        <bounds x="548" y="154" width="220" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-3262fb31-a3c1-4147-897c-c812c11f038b" targetConnections="id-39c9bc1c-066d-48fc-a8f1-4948919b06f5" archimateElement="id-7698e282-bd8f-4dba-a1d2-71c2425cd540">
+        <bounds x="792" y="154" width="220" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-29197849-eba0-4b03-b251-9120a43e6e9d" targetConnections="id-18d36890-0811-4eff-908d-6e307a2a0dd1" archimateElement="id-6d5069c8-4bac-4b75-8bd6-a58661aaf35c">
+        <bounds x="1036" y="154" width="220" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-fa82a6c7-7848-42a2-9c98-1d0ef422a6a2" targetConnections="id-55f5ea23-6642-4463-b2bf-4306307d9f79" archimateElement="id-2ff8699b-1903-441f-a425-2f145e298b12">
+        <bounds x="60" y="248" width="220" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-8ff360e8-5915-4e21-9824-cfa4d1a793ba" targetConnections="id-73d69f14-0ccd-4605-a359-2da6ec4776e5 id-45089c2e-fce2-40da-a305-c1e77a6cb6c3" archimateElement="id-2cf4ace2-8518-4fe1-a70d-3454473bfab9">
+        <bounds x="304" y="248" width="220" height="70"/>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Business Application requirements realization" id="id-ddcc3822-474f-4e47-8a7d-ee746cc56515">
+      <child xsi:type="archimate:DiagramObject" id="id-f362f929-869a-41f5-bb7d-2019ee502cba" targetConnections="id-c7ee5d19-5abb-4eea-b750-4b3753a48fe9 id-f7ec7d1d-84af-4001-8575-6c8e76979ba0" archimateElement="id-3e89db7b-e33d-4dd5-9b97-a639f3d44303">
+        <bounds x="60" y="60" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-1ff621a4-d132-4fcc-9bf6-5db8f754cece" source="id-f362f929-869a-41f5-bb7d-2019ee502cba" target="id-fb399be4-d722-4269-b119-522e50a5fd82" archimateRelationship="id-ff3ac96f-cec2-4c85-b4f4-99dc03c85acb"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-fb399be4-d722-4269-b119-522e50a5fd82" targetConnections="id-3db1410a-7a7a-49e1-8219-511c4500ae7f id-224187ed-8079-4ac5-bf3f-2f182129d329 id-7098ac31-fb9d-469c-baa6-3ab286164248 id-255a27a0-3eda-47b3-bbf2-6c9da18a2155 id-b28d967d-4855-4048-bbcd-108fcf4d5839 id-1ff621a4-d132-4fcc-9bf6-5db8f754cece" archimateElement="id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9">
+        <bounds x="304" y="60" width="220" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-d15ea072-7e90-4417-8896-bbe8af498831" targetConnections="id-6cbb343f-b455-4de4-8a0d-1060e6d559bf id-771589e6-cd9d-469b-a01e-8feaf584a1b9" archimateElement="id-12070de3-1ec4-4911-9416-ec7f6c6f2e47">
+        <bounds x="548" y="60" width="220" height="70"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-5a11f244-9ba2-4d91-b843-14ac68eb31f5" archimateElement="id-ef99255f-7fe1-4cd2-93f1-9785f2b6be95">
+        <bounds x="792" y="60" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c7ee5d19-5abb-4eea-b750-4b3753a48fe9" source="id-5a11f244-9ba2-4d91-b843-14ac68eb31f5" target="id-f362f929-869a-41f5-bb7d-2019ee502cba" archimateRelationship="id-787ca747-2280-469e-8ade-e759e306635e"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-9775a2c8-13ea-41f0-aada-7a01bc1d0aa0" archimateElement="id-d4da1bf0-cd9c-486e-a7f5-be7d7316c036">
+        <bounds x="1036" y="60" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-f7ec7d1d-84af-4001-8575-6c8e76979ba0" source="id-9775a2c8-13ea-41f0-aada-7a01bc1d0aa0" target="id-f362f929-869a-41f5-bb7d-2019ee502cba" archimateRelationship="id-96716270-7428-4422-ac8f-fbee1e6bfc12"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-34e86cda-f6fd-40fe-9748-b80298f3a92c" archimateElement="id-4f48d4ea-80ff-4104-8fcd-6c05b35ec347">
+        <bounds x="60" y="154" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-3db1410a-7a7a-49e1-8219-511c4500ae7f" source="id-34e86cda-f6fd-40fe-9748-b80298f3a92c" target="id-fb399be4-d722-4269-b119-522e50a5fd82" archimateRelationship="id-d45777ac-b4d0-4e6f-8ef2-cd319d40e002"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-5093c72e-8ae4-4b85-82ac-8524f3d756c1" archimateElement="id-4eef2c91-af90-4baf-aead-2a5b07f2d4b9">
+        <bounds x="304" y="154" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-224187ed-8079-4ac5-bf3f-2f182129d329" source="id-5093c72e-8ae4-4b85-82ac-8524f3d756c1" target="id-fb399be4-d722-4269-b119-522e50a5fd82" archimateRelationship="id-5031cf57-8aa7-492f-a71c-32c862def4f5"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-767ccf3b-c4ea-4c11-96e6-11997a803318" targetConnections="id-877cfefb-51b8-4d36-b0d4-f89826c5f750" archimateElement="id-085a163b-32fd-45c5-b2b0-4b6ee09db3d9">
+        <bounds x="548" y="154" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-6cbb343f-b455-4de4-8a0d-1060e6d559bf" source="id-767ccf3b-c4ea-4c11-96e6-11997a803318" target="id-d15ea072-7e90-4417-8896-bbe8af498831" archimateRelationship="id-3b7b2d63-6e0e-482e-8b4a-24cd0629718f"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-126f2187-2f9d-4913-a65f-bac394148aa1" archimateElement="id-0275ca7a-b648-4846-b154-50b61ae56ad6">
+        <bounds x="792" y="154" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-7098ac31-fb9d-469c-baa6-3ab286164248" source="id-126f2187-2f9d-4913-a65f-bac394148aa1" target="id-fb399be4-d722-4269-b119-522e50a5fd82" archimateRelationship="id-ab9dac14-f3ee-4786-be6c-b9a8e6282c2d"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-522ab9ab-caae-4127-8b64-6153eb5a12f1" archimateElement="id-cff21fc2-f27d-40ab-b0b3-15760ba34925">
+        <bounds x="1036" y="154" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-255a27a0-3eda-47b3-bbf2-6c9da18a2155" source="id-522ab9ab-caae-4127-8b64-6153eb5a12f1" target="id-fb399be4-d722-4269-b119-522e50a5fd82" archimateRelationship="id-f800f32d-98b3-44e0-a826-0d188a84faa5"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-4a03c270-7b72-4825-a569-957e5dae98ec" archimateElement="id-d09d6746-d8c6-4753-99ba-1b0da89bd66f">
+        <bounds x="60" y="248" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-b28d967d-4855-4048-bbcd-108fcf4d5839" source="id-4a03c270-7b72-4825-a569-957e5dae98ec" target="id-fb399be4-d722-4269-b119-522e50a5fd82" archimateRelationship="id-7a5d2923-11d3-4284-8bdf-6f1eba939f94"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-6733b221-2dca-4d31-8341-e73194c322dd" archimateElement="id-28f90739-3b1c-47bc-9db0-30d768fca2c2">
+        <bounds x="304" y="248" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-877cfefb-51b8-4d36-b0d4-f89826c5f750" source="id-6733b221-2dca-4d31-8341-e73194c322dd" target="id-767ccf3b-c4ea-4c11-96e6-11997a803318" archimateRelationship="id-8f180e78-3b6c-4fc8-af1f-21e23883b703"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-cbdf86ae-0adb-4134-911a-383d8fb5b35a" archimateElement="id-4d961413-8da5-480f-82d3-c7bc7de60171">
+        <bounds x="548" y="248" width="220" height="70"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-771589e6-cd9d-469b-a01e-8feaf584a1b9" source="id-cbdf86ae-0adb-4134-911a-383d8fb5b35a" target="id-d15ea072-7e90-4417-8896-bbe8af498831" archimateRelationship="id-245d7f49-ebb7-4ce1-90cf-aca3eb163461"/>
       </child>
     </element>
   </folder>
