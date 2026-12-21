@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Head issue #42 and sub-issues #43-#48 on Project #1 with execution dependencies; #43 In Progress, rest Todo.
 - ArchiMate Business layer, Application layer, and Business Application requirements realization views under `views/`.
 - Approved StrictDoc requirements baseline under `docs/requirements/strictdoc/`: source, traceability matrix, handoff contract, decisions, and README.
+- Architecture decision-making handoff and technology research/selection evaluation plan under `docs/architecture/`, linked from the architecture README.
+- Language gate in `software-factory-meta` (0.33.5) and `commit-and-pull-request` (0.8.5): user-facing text, issue bodies, PR bodies, and final responses must be English; generated views must pass `render_views_en.py --check`.
 - Head issue #23 and sub-issues #24-#39 for the approved 16-requirement baseline, closed with project Status Done.
 - Generated StrictDoc HTML under `docs/requirements/strictdoc/output/` is ignored by Git.
 - Strategic ArchiMate viewpoint views: Motivation overview, Stakeholder viewpoint, Goal Realization viewpoint, Principles viewpoint, Strategy viewpoint, Requirements Realization viewpoint.
