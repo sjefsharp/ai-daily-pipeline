@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- ADR revision release recorded in PR #54 (commit d9a3738).
 - Business and Application architecture slice under `docs/architecture/`: model elements/relationships, canonical docs, views, traceability matrix, handoff contract, and README.
 - Head issue #42 and sub-issues #43-#48 on Project #1 with execution dependencies; #43 In Progress, rest Todo.
 - ArchiMate Business layer, Application layer, and Business Application requirements realization views under `views/`.
