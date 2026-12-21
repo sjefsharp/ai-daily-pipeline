@@ -161,6 +161,47 @@ if changelog.exists():
 else:
     errors.append("CHANGELOG.md is missing; add it or explicitly decide the repository does not use one.")
 
+# ADR boundary contract: every ADR must carry the required traceability fields.
+adr_dir = Path("docs/architecture/adr")
+required_adr_labels = [
+    "Scope status:",
+    "Requirement refs:",
+    "Model refs:",
+    "Strategic refs:",
+    "Delivery boundary:",
+    "Publish boundary:",
+    "Data boundary:",
+    "Runner boundary:",
+    "Key handling:",
+    "Vendor-neutrality:",
+    "Confirmation:",
+]
+adr_files = sorted(adr_dir.glob("adr-*.md"))
+check(len(adr_files) >= 10, "Expected at least ten ADR files under docs/architecture/adr.")
+for adr in adr_files:
+    text = adr.read_text(encoding="utf-8")
+    check("## Boundary and traceability" in text, f"{adr.name} is missing the Boundary and traceability section.")
+    for label in required_adr_labels:
+        check(re.search(rf"^- {re.escape(label)}", text, re.MULTILINE) is not None, f"{adr.name} is missing {label}")
+
+audio_adr = adr_dir / "adr-010-audio-newsletter-multisurface.md"
+if audio_adr.exists():
+    text = audio_adr.read_text(encoding="utf-8")
+    check("deferred" in text.lower(), "ADR-010 does not mark audio as deferred.")
+    check(
+        "not delivered in the first slice" in text.lower() or "first slice does not generate audio" in text.lower(),
+        "ADR-010 does not state that audio is not delivered in the first slice.",
+    )
+
+runner_adr = adr_dir / "adr-008-self-hosted-runner-homelab-cicd.md"
+if runner_adr.exists():
+    text = runner_adr.read_text(encoding="utf-8")
+    check(
+        "GitHub-hosted standard runners are the primary" in text,
+        "ADR-008 does not state that GitHub-hosted runners are the primary runner.",
+    )
+    check("fallback" in text.lower(), "ADR-008 does not record the self-hosted fallback path.")
+
 if errors:
     print("Hygiene checks failed:")
     for error in errors:

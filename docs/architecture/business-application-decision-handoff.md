@@ -12,6 +12,7 @@ Give the next architecture decision-making phase a single handoff package from t
 - Traceability matrix: `docs/architecture/business-application-traceability.md`.
 - Handoff contract: `docs/requirements/strictdoc/handoff-contract.md`.
 - Business/Application handoff guidance: `docs/architecture/business-application-handoff-contract.md`.
+- Business/Application to ADR contract: `docs/architecture/business-application-to-adr-contract.md`.
 
 ## Decision record contract
 Every architecture decision must be a separate record with:
@@ -20,7 +21,7 @@ Every architecture decision must be a separate record with:
 - `alternatives`, `rationale`, `consequences`, `residual risks`, and `reversibility`.
 - `technology_scope` (in or out of the current decision record) and `approval`.
 
-Decision-making is in scope for this next phase. Technology research and selection are not; they belong to the following phase after decisions are recorded.
+Decision-making and technology research/selection are in scope for the current phase, but the owner controls the phase boundary. Decision records must remain proposed/blocked until owner approval, and research must precede selection. The Business/Application to ADR contract defines the scope statuses, boundary sections, and cascading checks for ADRs that may be accepted or proposed.
 
 ## Readiness
 The handoff is ready when:

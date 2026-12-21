@@ -1,6 +1,6 @@
 # Technology research and selection evaluation plan
 
-Status: plan and evaluation method. ADRs 001-010 under `docs/architecture/adr/` record the current decisions; this plan remains the method for evaluating candidates and recording residual risks. The plan does not itself select technology.
+Status: plan and evaluation method. ADRs 001-010 under `docs/architecture/adr/` record the current decisions; the [Business/Application to ADR contract](business-application-to-adr-contract.md) defines scope statuses and required ADR boundary sections. This plan remains the method for evaluating candidates and recording residual risks; it does not itself select technology.
 
 ## Goal
 Provide a traceable evaluation method for the technology research and selection phase after architecture decisions are recorded.
