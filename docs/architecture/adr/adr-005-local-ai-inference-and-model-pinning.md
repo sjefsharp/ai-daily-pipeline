@@ -1,4 +1,4 @@
-# ADR-005: Local AI inference and model pinning
+# ADR-005: Inference engine and model pinning
 
 - Status: accepted
 - Date: 2026-12-21
@@ -6,69 +6,77 @@
 - Consulted: Owner `sjefsharp` (review)
 - Informed: Repository readers
 - Type: Technology / AI
-- Tags: LLM, Ollama, llama.cpp, local inference, model pinning, hardware
+- Tags: LLM, Ollama, llama.cpp, local inference, model pinning, hardware, TTS, provider abstraction
 
 ## Context and Problem Statement
 
-The newsletter needs AI-assisted drafting, summarization, and editorial work, but facts, sources, gate results, and checks must remain traceable and honest. The current machine has 4 vCPU, 7.7 GiB RAM, and no assumed GPU. The stack must be open source or free to use, fit this machine, and avoid vendor quotas or hosted costs for the first slice. An LLM must not be the sole source of truth for facts, citations, or gate outcomes.
+The newsletter needs AI-assisted drafting, summarization, and editorial work, but facts, sources, gate results, and checks must remain traceable and honest. The current machine has 4 vCPU, 7.7 GiB RAM, and no assumed GPU. The machine must remain usable for development, so local LLM reasoning is not the default and local models must not compete with development work. The stack must be open source or free to use, fit this machine or an explicit hosted/self-hosted target, and avoid vendor quotas or hosted costs for the first slice where possible. An LLM must not be the sole source of truth for facts, citations, or gate outcomes. Multi-provider routing and reasoning effort are decided separately in ADR-007; this ADR fixes the inference interface, engine options, and pinning policy.
 
 ## Decision Drivers
 
 - ADIQ-FUNC-010: vendor-neutral news judgment; no vendor quotas or forced themes; independent treatment of cross-vendor agent primitives.
-- ADIQ-NFR-001: self-contained runnable output; work with limited endpoints/context.
+- ADIQ-NFR-001: self-contained runnable output; work with limited endpoints/context; local runs must not require a hosted database or LLM.
 - ADIQ-FUNC-007/008: inspectable evidence, explicit PASS/FAIL/UNVERIFIED/NOT_ASSESSABLE, no pass from absence of error.
-- Open source or free to use; supported runtime; fit 4-core/7.7 GiB CPU hardware; simple/stupid/extensible.
+- Open source or free to use; supported runtime; fit 4-core/7.7 GiB CPU hardware; keep the machine usable for development.
 - Determinism and honesty: no fabricated searches, sources, files, or actions.
+- Audio TTS is a separate inference/rendering path with its own model/engine and license considerations.
 
 ## Considered Options
 
-- Ollama 0.40.25 with a small open-weight model (default SmolLM3 3B Q4_K_M; fallback Qwen3.5 4B or Granite 4.2 3B).
-- Direct llama.cpp v1.2.0 with GGUF/quantization.
-- Hosted API with a free/paid tier.
-- Cloud GPU or a larger local model.
+- Provider-agnostic API interface with Ollama 0.40.25/llama.cpp v1.2.0 as optional local engines and no local default.
+- Direct Ollama with a small open-weight model as the default.
+- Direct llama.cpp with a GGUF/quantized model as the default.
+- Local GPU/cloud inference as the default.
+- Audio TTS via Pocket TTS/Piper with a provider-agnostic audio interface.
 
 ## Decision Outcome
 
-Chosen option: "Ollama 0.40.25 as a local inference server, with SmolLM3 3B Q4_K_M as the default model and Qwen3.5 4B/Granite 4.2 3B as benchmark fallbacks, pinned by runtime/model/revision/quant," because it is free/open source, fits the CPU/RAM budget, avoids vendor quotas, and can be evaluated against the repository's quality/format/evidence tests.
+Chosen option: "A provider-agnostic inference interface, with Ollama 0.40.25/llama.cpp v1.2.0 as optional local engines and no local LLM default; hosted models are selected in ADR-007, and audio TTS uses Pocket TTS 1.0 or Piper 1.9.1 through an audio-specific interface," because it keeps the current machine usable for development, avoids assuming local reasoning is better than the old CPU, and still permits a local fallback or offline test when a hosted provider is unavailable.
 
-Rejected options: hosted API because it adds vendor dependency/cost/terms for the first slice; cloud GPU because it is outside the free/local boundary; larger models because they do not fit the 7.7 GiB CPU budget.
+Rejected options: local LLM as the default because CPU generation is slower and competes with development work; cloud GPU as the default because it is outside the free/local boundary and adds cost/complexity; larger local models that do not fit the 7.7 GiB CPU budget; direct Ollama/llama.cpp as the only interface because provider swapping and fallback need an abstraction; audio via a cloud-only TTS because it adds a dependency/terms path when a local/offline option exists.
 
 ### Consequences
 
-- Good: local inference, no per-token quota for the first slice, model/runtime pinning, fallback candidates, and a clear boundary that the LLM drafts/summarizes while facts/citations come from the source ledger and verification.
-- Bad/risky: CPU generation is slower; model quality on Dutch editorial tasks is unproven; model licenses/revisions must be checked; no automatic model updates.
-- Neutral: Ollama and llama.cpp are alternatives; the pipeline should use an inference interface so the engine can be swapped.
+- Good: inference is portable; local engines remain available for tests/fallback; hosted providers can be routed in ADR-007; audio has a separate path; model/runtime/revision/quant/license are pinned and auditable; the machine stays usable for development.
+- Bad/risky: a provider abstraction can add indirection; local engines need setup/maintenance; model quality on Dutch editorial tasks is unproven; local CPU generation is slow; free/provider availability changes; audio TTS quality/license must be evaluated.
+- Neutral: Ollama and llama.cpp are alternatives; the pipeline should use an inference interface so the engine can be swapped; Pocket TTS and Piper are alternatives for audio.
 
 ### Confirmation
 
-Run a local benchmark and a quality/format/JSON/evidence evaluation set. Test the fallback model and the no-model/unavailable path. Record runtime/model/revision/quant and license. A pass means the evaluation set meets the recorded thresholds and the LLM is not used as the sole source of truth.
+Run a local benchmark and a quality/format/JSON/evidence evaluation set for any local model used. Test the provider abstraction with a hosted provider, a local engine, and an unavailable path. Record runtime/model/revision/quant/license. For audio, run a Dutch TTS quality/length/pronunciation check. A pass means the evaluation set meets the recorded thresholds, the LLM is not used as the sole source of truth, and no secrets appear in logs.
 
 ## Pros and Cons of the Options
 
-### Ollama + small open-weight model
+### Provider-agnostic interface + optional local engines
 
 | Pros | Cons |
 |---|---|
-| Free/local, easy server interface, fits hardware | CPU speed; quality/license evaluation needed |
+| Portable; local fallback; hosted routing possible; machine stays usable | Abstraction/maintenance; local setup; quality unproven |
 
-### Direct llama.cpp
-
-| Pros | Cons |
-|---|---|
-| Lower-level control, quantization, small binary | More operational setup; less convenient server interface |
-
-### Hosted API
+### Direct Ollama small model default
 
 | Pros | Cons |
 |---|---|
-| Faster/higher quality possible | Vendor/cost/terms dependency; quota/context limits |
+| Free/local; simple server interface | CPU speed; competes with development; quality/license evaluation |
 
-### Cloud GPU/larger model
+### Direct llama.cpp default
 
 | Pros | Cons |
 |---|---|
-| Stronger model/speed | Outside free/local boundary; cost/complexity |
+| Lower-level control/quantization/small binary | More operational setup; less convenient server interface; competes with development |
+
+### Local GPU/cloud default
+
+| Pros | Cons |
+|---|---|
+| Stronger model/speed | Outside free/local boundary; cost/complexity; hardware dependency |
+
+### Audio via Pocket TTS/Piper interface
+
+| Pros | Cons |
+|---|---|
+| Dutch support; local/offline; small models; separate from LLM reasoning | TTS quality/license evaluation; voice/license variation |
 
 ## More Information
 
-Research log: `docs/architecture/adr/research-log.md`. See `docs/architecture/business-application-technology-evaluation-plan.md` for the evaluation dimensions.
+Research log: `docs/architecture/adr/research-log.md`. See `docs/architecture/business-application-technology-evaluation-plan.md` for the evaluation dimensions. Related ADRs: ADR-007 (multi-provider/reasoning effort), ADR-010 (audio newsletter).

@@ -1,6 +1,6 @@
 # Technology research and selection evaluation plan
 
-Status: plan only. No candidate is selected, shortlisted as approved, or treated as a recommendation. No technology, vendor, runtime, or hosting choice is made here.
+Status: plan and evaluation method. ADRs 001-010 under `docs/architecture/adr/` record the current decisions; this plan remains the method for evaluating candidates and recording residual risks. The plan does not itself select technology.
 
 ## Goal
 Provide a traceable evaluation method for the technology research and selection phase after architecture decisions are recorded.
