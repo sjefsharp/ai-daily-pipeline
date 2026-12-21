@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Business and Application architecture slice under `docs/architecture/`: model elements/relationships, canonical docs, views, traceability matrix, handoff contract, and README.
+- Head issue #42 and sub-issues #43-#48 on Project #1 with execution dependencies; #43 In Progress, rest Todo.
+- ArchiMate Business layer, Application layer, and Business Application requirements realization views under `views/`.
 - Approved StrictDoc requirements baseline under `docs/requirements/strictdoc/`: source, traceability matrix, handoff contract, decisions, and README.
 - Head issue #23 and sub-issues #24-#39 for the approved 16-requirement baseline, closed with project Status Done.
 - Generated StrictDoc HTML under `docs/requirements/strictdoc/output/` is ignored by Git.
@@ -16,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Generated element-to-document links in `tools/links.toml`; `archi.toml` links configuration.
 - `scripts/render_views_en.py`: native `archi render` plus deterministic English localization of fixed archi-cli 0.4.0 output.
 - Views validation checks: `--check-views`, `--check-links`, `--check-generated views` in `scripts/validate_strategic_model.py`.
+- `strategic-architecture-motivation` to 0.6.3: Business/Application model types, docs, views, traceability, and SPEM 2.0 handoff contract; `BusinessObject` allowed; `references/business-application-modeling.md`.
+- `scripts/render_views_en.py`: translate `overige relatie`, `Bedrijf`, and `Applicatie`.
+- `software-factory-meta` to 0.33.4: Business/Application modeling and Step 6 scope.
 - Repository security enablement through `gh-secure`.
 - Reusable CI workflow with Conventional Branch, Conventional Commits, gitmoji, and pull request hygiene checks.
 - Commitlint with an allowed-gitmoji wrapper, commit-msg hook installer, and `commitlint` CI job.
