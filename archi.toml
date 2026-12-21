@@ -2,3 +2,4 @@
 model = "model/architecture.archimate"
 conventions = "docs/strategy/conventions.md"
 fonts = "system"
+links = "tools/links.toml"
