@@ -38,12 +38,11 @@ Rejected options:
 
 ### Consequences
 - Good: existing contracts, ArchiMate model, StrictDoc baseline, validators, and CI remain the enforcement points; no new dependency or runtime change.
-- Bad/risky: SPEM-specific language in skills/docs/models must be reconciled individually; historical references remain but are not normative; ADR-011 itself is proposed until owner approval.
+- Bad/risky: SPEM-specific language in skills/docs/models must be reconciled individually; active SPEM references remain in installed skills/docs and are tracked by #110; ADR-011 is accepted and adds no operational SPEM requirement.
 - Neutral: historical PRs, issues, changelog entries, and approvals are preserved; they are not rewritten.
 
 ### Confirmation
-- No operational SPEM requirement remains in active issue bodies, docs, model/CI, or installed dependent Hermes skills.
-- Historical SPEM references are clearly marked historical.
+- ADR-011 is accepted and adds no operational SPEM requirement. Active SPEM references remain in installed skills/docs (listed in inventory); #110 verifies and retires them. Historical SPEM references remain where marked historical; not every SPEM mention is historical.
 - Every prior useful handoff obligation is traced to its replacement in #69/#71/#76–#79.
 - #110 independently verifies migration completeness and retires active SPEM dependencies.
 
@@ -74,18 +73,24 @@ Rejected ArchiMate semantics (per #108 and ArchiMate 3.2):
 - A plateau represents architecture state, not an executable gate.
 - Contract data and executable validation are separately governed.
 
-Normative ArchiMate 3.2 evidence: ArchiMate 3.2 specification Appendix B and Archi's relationships matrix (`https://github.com/archimatetool/archi/blob/master/com.archimatetool.model/model/relationships.xml`) were referenced for relationship rules. Matrix checks are distinct from semantic review; any unavailable normative evidence is reported as `unverified`, not inferred as pass.
+Positive ArchiMate 3.2 derivation rules:
+- Work Package → Realization → Deliverable: the matrix row `WorkPackage` → `Deliverable` includes relation code `r` (Realization), with `a` (Access) and `o` (Association).
+- Implementation Event → Triggering → Work Package: the matrix row `ImplementationEvent` → `WorkPackage` includes relation code `t` (Triggering), with `f` (Flow) and `o` (Association).
+
+These are matrix-derivation rules, not model semantics; semantic review remains required for this ADR's use.
+
+Normative ArchiMate 3.2 evidence: ArchiMate 3.2 specification Appendix B and Archi's relationships matrix (`https://github.com/archimatetool/archi/blob/master/com.archimatetool.model/model/relationships.xml`, downloaded 2026-12-22, sha256 `82cc8d11b174f3edf700fc8d6e3e061d4d9d8e65e5ec0f3c323d94f98a2681e7`) contain the matrix rows checked above. Matrix checks are distinct from semantic review; semantic review for this ADR's model use is still required by #110, and unavailable evidence is reported as `unverified`, not inferred as pass.
 
 ## Inventory preserved by this ADR
 
 | Area | Preserved items | Status |
 |---|---|---|
-| Contracts | `docs/architecture/canonical-phase-contract.md` (#69), `docs/architecture/business-application-handoff-contract.md`, `docs/architecture/business-application-to-adr-contract.md`, `docs/architecture/business-application-decision-handoff.md`, `docs/architecture/release-and-scheduling-authority.md` (#65), `docs/architecture/delivery-release-handoff.md` (#71 draft) | Canonical; `HANDOFF-STRAT-REQ-001` IDs unchanged |
+| Contracts | `docs/requirements/strictdoc/handoff-contract.md` (defines `HANDOFF-STRAT-REQ-001`), `docs/architecture/canonical-phase-contract.md` (#69), `docs/architecture/business-application-handoff-contract.md`, `docs/architecture/business-application-to-adr-contract.md`, `docs/architecture/business-application-decision-handoff.md`, `docs/architecture/release-and-scheduling-authority.md` (#65), `docs/architecture/delivery-release-handoff.md` (#71 draft) | Canonical; `HANDOFF-STRAT-REQ-001` IDs unchanged |
 | Model | ArchiMate `model/architecture.archimate`: 42 elements, 45 relationships; motivation slice 18 elements, 9 relationships | No new element type/relation |
 | Requirements | StrictDoc baseline `docs/requirements/strictdoc/ai-daily-intelligence-requirements.md`; `ADIQ-NFR-003` remains proposed/blocked | Approved baseline unchanged |
-| Skills | `software-factory-meta`, `github-issue-interaction`, `github-project-board`, `adr-research-issue-graph`, `strategic-architecture-motivation`, `commit-and-pull-request`, `humanizer`, `secure-repo-hygiene` | SPEM references reconciled to generic phase-contract language |
+| Skills | `software-factory-meta`, `github-issue-interaction`, `github-project-board`, `adr-research-issue-graph`, `strategic-architecture-motivation`, `commit-and-pull-request`, `humanizer`, `secure-repo-hygiene` | SPEM references not reconciled yet; active SPEM references remain in `github-issue-interaction/SKILL.md` line 141, `strategic-architecture-motivation/SKILL.md` line 54, and `strategic-architecture-motivation/references/business-application-modeling.md` line 47; retirement tracked by #110 |
 | Pinned tools | StrictDoc 0.33.1, archi-cli 0.4.0 | Preserved unless separately authorized |
-| Issue graph | Programme #58; head #60; children #70/#71 blocked by #69 then #109 for semantics; #108 parent; #110 child of #109 | Native dependencies preserved |
+| Issue graph | Programme #58; head #60; children #70/#71 blocked by #69 only; #68 blocked by #109/#59 and closed; #108 parent; #109 child of #108; #110 child of #108 and blocked by #93/#79/#75/#104/#109; #96 blocked by #109 | Native dependencies preserved |
 
 ## Change control
 
