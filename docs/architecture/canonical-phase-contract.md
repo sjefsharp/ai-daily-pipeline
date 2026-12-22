@@ -180,9 +180,7 @@ A proposed handoff that would quietly deliver a catch-up/quiet-day edition by tr
 | `human_approval` | none | unauthorized/missing → blocked/fail |
 | `consumer_receipt` | none | missing receipt → blocked/unverified, never PASS |
 | `waiver_deferral` | `ADIQ-NFR-003` used without charter exception | unauthorized waiver → fail/blocked |
-| Gate result | `fail` | missing required approval and blocked item treated as ready; dependent execution not permitted |
-
-Each row is a check outcome; the single handoff gate is `fail`. Missing receipt/independent review are `unverified` check outcomes; missing approval, stale revision and blocked-item-ready are `fail` check outcomes. Do not list two handoff gate results.
+| Gate result | `fail` (missing approval, stale revision, blocked-item-ready; missing receipt/independent review are unverified check outcomes; dependent execution not permitted) |
 
 **APMX parallel rejections (#112 §4.1, §4.2):** a contract with an unknown key → `HALTED 22` `Unknown contract field: <key>`; `run` or `sandbox` → `UNPROVEN 21` `unsupported_control`; missing required `produces` → `HALTED 22`. None of these is PASS, and none permits dependent work (#112 §14.4: exit 0 is not final PASS; 21/22/23 → blocked/unverified).
 
