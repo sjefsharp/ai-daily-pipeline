@@ -267,8 +267,12 @@ def validate(elements, relationships, docs, root, strict, require_mission_vision
             errors.append(f"Relationship document {rel} references missing relationship {aid}")
 
     # Mission/Vision provenance.
-    if require_mission_vision and not mission_vision_docs:
-        errors.append("No Mission or Vision document found")
+    if require_mission_vision:
+        mv_types = {docs[rel]["meta"].get("document_type") for rel in mission_vision_docs}
+        if "Mission" not in mv_types:
+            errors.append("No Mission document found (--require-mission-vision)")
+        if "Vision" not in mv_types:
+            errors.append("No Vision document found (--require-mission-vision)")
     for eid in TRACEABLE_TYPES and {eid for eid, e in elements.items() if e["type"] in TRACEABLE_TYPES}:
         element = elements[eid]
         doc_rel = element["properties"].get("document")
@@ -355,22 +359,33 @@ def check_business_application_traceability(elements, relationships, docs, error
             derived = [derived]
         if not derived:
             errors.append(f"Business/Application element {eid!r} ({element['type']}) has no derived_from target")
+        for target in derived:
+            if target not in docs:
+                errors.append(f"Business/Application element {eid!r} ({element['type']}) derived_from target {target!r} does not exist")
         if not reaches(eid):
             errors.append(f"Business/Application element {eid!r} ({element['type']}) has no path to a Requirement, Constraint, Goal, Driver, or Principle")
 
 def check_view_references(model: Path, elements: dict, relationships: dict, errors: list[str], warnings: list[str]) -> None:
     """Verify every DiagramObject/Connection in a view references existing model content."""
     tree = ET.parse(model)
-    for view in tree.getroot().iter():
-        if view.get(XSI + "type") != "archimate:ArchimateDiagramModel":
-            continue
-        view_name = view.get("name") or view.get("id") or "view"
-        for child in view.findall("child"):
+
+    def check_diagram_objects(parent):
+        for child in parent.findall("child"):
             if child.get(XSI + "type") != "archimate:DiagramObject":
+                # Recurse into nested diagram objects
+                check_diagram_objects(child)
                 continue
             elem_id = child.get("archimateElement")
             if elem_id and elem_id not in elements:
                 errors.append(f"View {view_name!r} references missing element {elem_id!r}")
+            # Recurse into nested diagram objects
+            check_diagram_objects(child)
+
+    for view in tree.getroot().iter():
+        if view.get(XSI + "type") != "archimate:ArchimateDiagramModel":
+            continue
+        view_name = view.get("name") or view.get("id") or "view"
+        check_diagram_objects(view)
         for conn in view.iter("sourceConnection"):
             if conn.get(XSI + "type") != "archimate:Connection":
                 continue

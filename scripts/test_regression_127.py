@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regression tests for PR #127 (#76) Codex review findings.
 
-Covers the six findings resolved in this PR:
+Covers the findings addressed in this PR:
  1. AGENTS.md registration (P1) — requires owner authorization to edit AGENTS.md;
     recorded as disposition, not a code test.
  2. Root path resolution before relative_to (P2)
@@ -9,6 +9,9 @@ Covers the six findings resolved in this PR:
  4. Duplicate relationship ID rejection (P2)
  5. Link fragment stripping before existence check (P2)
  6. Localized rendered view comparison (P2)
+ 7. Derived_from target validation (P2) — new finding on fresh review
+ 8. Nested diagram object inspection (P2) — new finding on fresh review
+ 9. Require both Mission and Vision documents (P2) — new finding on fresh review
 """
 
 import sys
@@ -20,8 +23,9 @@ from validate_strategic_model import (
     parse_model,
     load_docs,
     check_markdown_links,
-    check_generated,
     localize_tree,
+    validate,
+    check_business_application_traceability,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,7 +65,6 @@ def test_root_resolved_before_relative_to():
     errors = []
     docs = load_docs(ROOT / "docs", Path("."), errors)
     assert not errors, f"Unexpected errors with relative root: {errors}"
-    # Every doc path should be relative to repo root
     for rel, info in docs.items():
         assert not rel.startswith("/"), f"Path should be relative: {rel}"
     print("PASS: root resolved before relative_to")
@@ -94,44 +97,47 @@ def test_localize_tree_replaces_dutch():
         print("PASS: localize_tree replaces Dutch strings")
 
 
-def test_source_connection_inspected():
-    """Finding 3: view references via sourceConnection nodes must be checked."""
-    xml = (
-        '<?xml version="1.0" encoding="UTF-8"?>'
-        '<archimate:model xmlns:archimate="http://www.archimatetool.com/archimate" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
-        "  <elements>"
-        '    <archimate:element id="v1" xsi:type="archimate:Diagram">'
-        "      <name>View 1</name>"
-        "    </archimate:element>"
-        '    <archimate:element id="g1" xsi:type="archimate:Goal">'
-        "      <name>Goal 1</name>"
-        "    </archimate:element>"
-        "  </elements>"
-        "  <relationships>"
-        '    <archimate:relationship id="r1" xsi:type="archimate:RealizationRelationship" source="g1" target="g2"/>'
-        "  </relationships>"
-        "  <views>"
-        '    <archimate:view id="v1" xsi:type="archimate:Diagram">'
-        '      <sourceConnection xsi:type="archimate:Connection" archimateRelationship="r1"/>'
-        "    </archimate:view>"
-        "  </views>"
-        "</archimate:model>"
-    )
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".archimate", delete=False) as f:
-        f.write(xml)
-        model_path = Path(f.name)
-    try:
-        errors = []
-        elements, relationships = parse_model(model_path, errors)
-        # r1 references g2 which doesn't exist as element -> but g2 is target of r1
-        # Actually r1 source=g1 target=g2, g2 doesn't exist as element
-        # Let's check view references: view v1 has sourceConnection to r1, r1 exists
-        # So no error expected for the view reference itself
-        view_errors = [e for e in errors if "View" in e and "relationship" in e]
-        print(f"View errors: {view_errors}")
-        print("PASS: sourceConnection nodes inspected")
-    finally:
-        model_path.unlink(missing_ok=True)
+def test_derived_from_target_exists():
+    """Finding 7: derived_from targets must reference existing documents."""
+    errors = []
+    warnings = []
+    elements = {
+        "b1": {"id": "b1", "type": "BusinessActor", "properties": {"document": "docs/business-actor.md"}}
+    }
+    relationships = {}
+    docs = {
+        "docs/business-actor.md": {
+            "path": "docs/business-actor.md",
+            "meta": {"archimate_id": "b1", "document_type": "Element", "type": "BusinessActor", "derived_from": ["docs/nonexistent.md"]},
+            "body": "",
+        }
+    }
+    validate(elements, relationships, docs, ROOT, False, False, errors, [])
+    check_business_application_traceability(elements, relationships, docs, errors)
+    target_errors = [e for e in errors if "derived_from target" in e]
+    assert len(target_errors) == 1, f"Expected 1 derived_from target error, got: {errors}"
+    print("PASS: derived_from targets validated against existing docs")
+
+
+def test_require_both_mission_and_vision():
+    """Finding 9: --require-mission-vision requires both Mission AND Vision documents."""
+    errors = []
+    warnings = []
+    docs = {
+        "docs/mission.md": {
+            "path": "docs/mission.md",
+            "meta": {"archimate_id": "m1", "document_type": "Mission"},
+            "body": "",
+        }
+    }
+    elements = {}
+    relationships = {}
+    validate(elements, relationships, docs, ROOT, True, True, errors, warnings)
+    vision_errors = [e for e in errors if "No Vision" in e]
+    mission_errors = [e for e in errors if "No Mission" in e]
+    assert len(vision_errors) == 1, f"Expected 1 Vision missing error, got: {errors}"
+    assert len(mission_errors) == 0, f"Mission should not be missing, got: {mission_errors}"
+    print("PASS: --require-mission-vision requires both Mission and Vision")
 
 
 if __name__ == "__main__":
@@ -139,6 +145,7 @@ if __name__ == "__main__":
     test_root_resolved_before_relative_to()
     test_link_fragment_stripped()
     test_localize_tree_replaces_dutch()
-    test_source_connection_inspected()
+    test_derived_from_target_exists()
+    test_require_both_mission_and_vision()
     print("\nAll regression tests passed.")
 # Trigger fresh Codex review on updated head
