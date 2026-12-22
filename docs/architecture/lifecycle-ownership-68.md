@@ -284,17 +284,17 @@ Handoff id: **HLR-68-001** (id required by #68; shaped on the `software-factory-
 
 ## 11. Verification evidence (actual commands)
 
-Run on branch `docs/lifecycle-ownership-68` against base `5c7df5e`. v1 checks were run on commit `5a1a2ba5a267dd911c70c9aa788221d56f07d7f4`; v2 checks were run on commit `c94dc78219ddb83f8624c53c02eaac8f2c9a1998`; v3 checks were run on commit `57e3e413329c0fa9db93452a5679a33cbb52278c`; v4 checks were run on commit `f987f1bf85efb47d9e274069f7250d7094affcef`; v5 checks are run after this text and are recorded in the #68 evidence comment. Results are recorded as observed; a skipped or unavailable check is not a pass.
+Run on branch `docs/lifecycle-ownership-68` against base `5c7df5e`. v1 checks were run on commit `5a1a2ba5a267dd911c70c9aa788221d56f07d7f4`; v2 checks were run on commit `c94dc78219ddb83f8624c53c02eaac8f2c9a1998`; v3 checks were run on commit `57e3e413329c0fa9db93452a5679a33cbb52278c`; v4 checks were run on commit `f987f1bf85efb47d9e274069f7250d7094affcef`; v5 checks were run on commit `55f7fe5d8c9e31a1fc0c442cd1533f2e0db0ce53`; the final commit's checks are run after this text and are recorded in the #68 evidence comment (a document cannot contain the results of the commit that adds it without a further commit). Results are recorded as observed; a skipped or unavailable check is not a pass.
 
-| Check | Command | v1 (5a1a2ba) | v2 (c94dc78) | v3 (57e3e41) | v4 |
+| Check | Command | v1 (5a1a2ba) | v2 (c94dc78) | v3 (57e3e41) | v4 (f987f1b) | v5 (55f7fe5) |
 |---|---|---|---|---|---|
-| Hygiene | `python3 scripts/validate_hygiene.py` | PASS — "Hygiene checks passed." (exit 0) | PASS — "Hygiene checks passed." (exit 0) | PASS — "Hygiene checks passed." (exit 0) | PASS — exit 0, on f987f1b |
-| Generated views current/English | `python3 scripts/render_views_en.py --model model/architecture.archimate --out views --check` | PASS — "OK: generated views are current and English." (exit 0; the tool prints a Dutch "Geschreven" line, which is tool output, not project content) | PASS — same output (exit 0) | PASS — same output (exit 0) | PASS — exit 0, on f987f1b |
-| Diff whitespace | `git diff --check` | Clean (exit 0) | Clean (exit 0) | Clean (exit 0) | Clean (exit 0), on f987f1b |
-| Commit lint (last commit) | `pnpm run lint:commits:last` | PASS (exit 0) | PASS (exit 0, on c94dc78) | PASS (exit 0, on 57e3e41) | PASS (exit 0, on f987f1b) |
-| Model inventory | XML parse of `model/architecture.archimate` | 42 non-diagram elements, 45 relationships, 9 diagram models; no dangling relationship endpoints | Same (model unchanged) | Same | Same |
-| Issue state/edges | `gh issue view` + GraphQL `blockedBy`/`blocking` for #68/#109/#59/#108/#67 | §2 read-back | §2 read-back | §2 read-back | §2 read-back; fresh read-back after v5 commit |
-| Fresh read-back | `gh issue view 68` and `gh issue view 109` after any change | n/a at v1 | n/a at v2 | n/a at v3 | Required after v5 commit; recorded in the #68 evidence comment |
+| Hygiene | `python3 scripts/validate_hygiene.py` | PASS — "Hygiene checks passed." (exit 0) | PASS — "Hygiene checks passed." (exit 0) | PASS — "Hygiene checks passed." (exit 0) | PASS — exit 0, on f987f1b | PASS — exit 0, on 55f7fe5 |
+| Generated views current/English | `python3 scripts/render_views_en.py --model model/architecture.archimate --out views --check` | PASS — "OK: generated views are current and English." (exit 0; the tool prints a Dutch "Geschreven" line, which is tool output, not project content) | PASS — same output (exit 0) | PASS — same output (exit 0) | PASS — exit 0, on f987f1b | PASS — same output, on 55f7fe5 |
+| Diff whitespace | `git diff --check` | Clean (exit 0) | Clean (exit 0) | Clean (exit 0) | Clean (exit 0), on f987f1b | Clean (exit 0), on 55f7fe5 |
+| Commit lint (last commit) | `pnpm run lint:commits:last` | PASS (exit 0) | PASS (exit 0, on c94dc78) | PASS (exit 0, on 57e3e41) | PASS (exit 0, on f987f1b) | PASS (exit 0, on 55f7fe5) |
+| Model inventory | XML parse of `model/architecture.archimate` | 42 non-diagram elements, 45 relationships, 9 diagram models; no dangling relationship endpoints | Same (model unchanged) | Same | Same | Same |
+| Issue state/edges | `gh issue view` + GraphQL `blockedBy`/`blocking` for #68/#109/#59/#108/#67 | §2 read-back | §2 read-back | §2 read-back | §2 read-back | §2 read-back; fresh read-back after the final commit |
+| Fresh read-back | `gh issue view 68` and `gh issue view 109` after any change | n/a at v1 | n/a at v2 | n/a at v3 | n/a at v4 | Required after the final commit; recorded in the #68 evidence comment |
 
 Failure codes used above: **B-68-2** = a boundary with two owners; **B-68-3** = a boundary with an unverifiable entry/exit; **B-68-4** = a cycle in the boundary or issue graph; **B-68-5** = reporting #109 as accepted; **B-68-6** = reporting a green build/check as implementation verification or publication.
 
