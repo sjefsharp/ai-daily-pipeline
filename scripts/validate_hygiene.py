@@ -8,6 +8,10 @@ from pathlib import Path
 
 # Gate results are explicit: PASS, FAIL, UNVERIFIED, or NOT_ASSESSABLE.
 # Do not infer PASS from the absence of an error.
+# A document acceptance result is not implementation verification;
+# keep artifact, implementation and publication states separate.
+# Closure receipts identify the verified revision and exact blocker;
+# a green check is not closure.
 errors = []
 
 
