@@ -189,6 +189,27 @@ for adr in adr_files:
     check("## Boundary and traceability" in text, f"{adr.name} is missing the Boundary and traceability section.")
     for label in required_adr_labels:
         check(re.search(rf"^- {re.escape(label)}", text, re.MULTILINE) is not None, f"{adr.name} is missing {label}")
+    # Scope status: parse primary status (before " for " or ";") and require exactly one.
+    scope_match = re.search(r"^- Scope status:\s*(.+)$", text, re.MULTILINE)
+    if scope_match:
+        scope_val = scope_match.group(1).strip()
+        # Primary status is the first portion before " for " or ";". Do NOT split on " and "
+        # because "and" can be a conjunction of multiple primary statuses.
+        primary = re.split(r"\s+(?:for|;)", scope_val, maxsplit=1)[0].strip()
+        check(" and " not in primary, f"{adr.name} Scope status contains conjunction in primary status: {primary!r}")
+    # Reference traceability: at least one real reference across Requirement/Model/Strategic refs.
+    def _real_ref(field_label):
+        m = re.search(rf"^- {re.escape(field_label)}\s*(.+)$", text, re.MULTILINE)
+        if not m:
+            return False
+        val = m.group(1).strip()
+        # Strip backticks and explanations after "; " to check for real IDs.
+        val = val.split(";")[0].strip()
+        val = re.sub(r"`", "", val).strip().rstrip(".")
+        first_token = val.split()[0] if val.split() else ""
+        return bool(first_token) and first_token.lower() not in {"none", "none/deferred", "not modeled/deferred", "not modeled", "deferred", ""}
+    has_real = _real_ref("Requirement refs") or _real_ref("Model refs") or _real_ref("Strategic refs")
+    check(has_real, f"{adr.name} has no real requirement/model/strategic trace (all None/deferred or empty)")
 
 audio_adr = adr_dir / "adr-010-audio-newsletter-multisurface.md"
 if audio_adr.exists():
