@@ -43,6 +43,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `commitlint` to the main-branch ruleset required checks.
 - Add CodeQL and GitGuardian Security Checks to the main-branch ruleset required checks.
 
+### Fixed
+- GitHub Pages now publishes the generated ArchiMate views at the site root, so `/` and direct view URLs return the generated pages instead of the 404 page.
+
 ## [1.0.0] - 2026-12-20
 
 ### Added
