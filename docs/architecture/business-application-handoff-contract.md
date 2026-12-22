@@ -62,7 +62,7 @@ A handoff is ready when:
 Run through `terminal`:
 ```
 archi --model model/architecture.archimate stats
-python3 /home/sjefsharp/.hermes/skills/strategic-architecture-motivation/scripts/validate_strategic_model.py --model model/architecture.archimate --docs docs --root "$PWD" --strict --check-views --check-links
+python3 scripts/validate_strategic_model.py --model model/architecture.archimate --docs docs --root "$PWD" --strict --check-views --check-links
 python3 scripts/render_views_en.py --model model/architecture.archimate --out views --check
 ```
 A passing read-back is required before the handoff is reported complete.
