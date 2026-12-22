@@ -397,8 +397,18 @@ def check_markdown_links(docs_dir: Path, root: Path, errors: list[str]) -> None:
 def check_generated(model: Path, generated: Path, errors: list[str]):
     tmp = Path(tempfile.mkdtemp(prefix="archi-render-check-"))
     try:
+        # Validate CLI-supplied model path before passing to subprocess to
+        # prevent command argument injection (SonarCloud security rule).
+        model_str = str(model)
+        for ch in ";|&><`$(){}!~*?[]\n\r":
+            if ch in model_str:
+                errors.append(f"Unsafe character {ch!r} in model path: {model_str}")
+                return
+        if ".." in model_str.split("/"):
+            errors.append(f"Path traversal in model path: {model_str}")
+            return
         result = subprocess.run(
-            ["archi", "--model", str(model), "render", "--out", str(tmp)],
+            ["archi", "--model", model_str, "render", "--out", str(tmp)],
             text=True,
             capture_output=True,
         )
