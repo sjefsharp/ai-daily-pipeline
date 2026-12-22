@@ -146,7 +146,7 @@ This is the existing approved handoff from the ArchiMate motivation/strategy mod
 |---|---|
 | `contract_id` | `HANDOFF-STRAT-REQ-001` |
 | `contract_type` | strategy→requirements phase handoff |
-| `version` / `status` | `1` / `approved` (owner `sjefsharp`, 2026-12-21; `ADIQ-NFR-003` proposed and blocked, not waived) |
+| `version` / `status` | `1` / `proposed` (baseline owner-approved 2026-12-21; canonical consumer receipt pending — the baseline approval is not the handoff receipt gate) |
 | `producer` | ArchiMate motivation/strategy model (`model/architecture.archimate`) + canonical `docs/strategy` documents; 18 motivation elements (3 Goals, 3 Drivers, 2 Assessments, 3 Principles, 2 Outcomes, 3 Requirements, 2 Constraints), 9 relationships, approved Mission/Vision |
 | `consumer` | StrictDoc requirements baseline `docs/requirements/strictdoc/ai-daily-intelligence-requirements.md` + `traceability.md` |
 | `ports.needs` | `docs/strategy/{mission,vision,goals,drivers,principles,requirements,constraints,outcomes,assessments,relationships}.md`; `model/architecture.archimate` motivation slice — each by path + source digest |
