@@ -68,7 +68,7 @@ These are different states and must not be substituted for one another.
 | ADR decision recorded (#109) | #109 scope | A decision record exists and is approved by the owner/acting architect per the ADR. | Migration completeness. | **unverified** — no decision record or owner approval yet. Migration verification: **not assessable** until #109 and its blockers close. |
 | Migration verified and SPEM retired (#110) | #110 scope | Independent verification of active references, replacements and graph health. | Anything before #109 and its blockers close. | **not assessable** until migration evidence exists. |
 
-**Rule applied here:** a document acceptance result is never reported as implementation verification, and a spec approval is never reported as a publication or live check. Publication states remain Generated → Validated → Published → Verified; spec approval is a change-control state, not a publication state.
+**Rule applied here:** a document acceptance result is never reported as implementation verification, and a spec approval is never reported as a publication or live check. Publication states remain Generated → Preview → Validated → Published → Verified; Preview is a non-live pre-release step and is not a published or verified release. Spec approval is a change-control state, not a publication state.
 
 ## 3. Supersession and closure evidence
 
