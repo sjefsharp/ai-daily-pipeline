@@ -58,13 +58,14 @@ Per-port fields and stable identity: every `ports.needs` and `ports.produces` en
 | Field | Required/optional | Rules |
 |---|---|---|
 | `port_id` | Required | Stable string unique within the contract; never inferred from path, name or mtime; used for consumer matching and later revocation/change tracking. |
+| `port_ref` | Optional, default `null` | Cross-contract reference `<contract_id>#<port_id>` or explicit mapping; never inferred from equal `port_id` alone. |
 | `path` | Required | Repository-relative regular-file path; no globs, duplicates or case collisions. Present needs must resolve at admission; planned produces need not exist until completion. |
 | `required` | Required | `true` or `false` for every port; optional needs may be absent only when declared; optional produces need waiver/deferral. |
 | `absent` | Optional, default `false` | `true` only for an explicitly absent optional need; requires `absent_reason`; no digest. A required need with `absent: true` is invalid/blocked. |
 | `absent_reason` | Required when `absent: true` | Free-text reason; absence is declared, never silent. |
 | `source_digest` / `output_digest` | Conditional | `source_digest` required for present needs at admission; optional absent needs omit it and use `absent`/`absent_reason`. `output_digest` required for produces at completion; planned outputs may omit it before completion; a missing required output digest at completion is `unverified`/`fail`, never PASS. Baseline/stale rules in §3.4 apply; path replacement changes identity. |
 
-Matching is by `port_id` when both sides carry it; a record without a `port_id` is invalid/blocked, not silently matched by path. A missing required port is `blocked`/`unverified`; an optional absent port must be declared and cannot be treated as required.
+Matching is by `port_id` when both sides carry it; a record without a `port_id` is invalid/blocked, not silently matched by path. `port_id` is contract-local; for cross-contract links use `port_ref` (or an explicit mapping table), and equal `port_id` alone does not establish identity. A cross-contract match must verify the referenced port's path and digest. A missing required port is `blocked`/`unverified`; an optional absent port must be declared and cannot be treated as required.
 
 Admission vs completion: admission checks present needs, optional-absent declarations, and port IDs; it does not require future outputs to exist or produce digests. Completion checks required produces, output digests, and declarations. A new output may be planned at admission; its digest is required when the handoff reaches completion. A missing required output at completion is `unverified`/`fail`, not PASS.
 
