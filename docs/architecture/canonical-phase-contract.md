@@ -58,11 +58,15 @@ Per-port fields and stable identity: every `ports.needs` and `ports.produces` en
 | Field | Required/optional | Rules |
 |---|---|---|
 | `port_id` | Required | Stable string unique within the contract; never inferred from path, name or mtime; used for consumer matching and later revocation/change tracking. |
-| `path` | Required | Repository-relative regular-file path; no globs, duplicates or case collisions; must resolve at admission. |
+| `path` | Required | Repository-relative regular-file path; no globs, duplicates or case collisions. Present needs must resolve at admission; planned produces need not exist until completion. |
 | `required` | Required | `true` or `false` for every port; optional needs may be absent only when declared; optional produces need waiver/deferral. |
-| `source_digest` / `output_digest` | Required | sha256 of exact bytes; baseline/stale rules in §3.4 apply; path replacement changes identity. |
+| `absent` | Optional, default `false` | `true` only for an explicitly absent optional need; requires `absent_reason`; no digest. A required need with `absent: true` is invalid/blocked. |
+| `absent_reason` | Required when `absent: true` | Free-text reason; absence is declared, never silent. |
+| `source_digest` / `output_digest` | Conditional | `source_digest` required for present needs at admission; optional absent needs omit it and use `absent`/`absent_reason`. `output_digest` required for produces at completion; planned outputs may omit it before completion; a missing required output digest at completion is `unverified`/`fail`, never PASS. Baseline/stale rules in §3.4 apply; path replacement changes identity. |
 
 Matching is by `port_id` when both sides carry it; a record without a `port_id` is invalid/blocked, not silently matched by path. A missing required port is `blocked`/`unverified`; an optional absent port must be declared and cannot be treated as required.
+
+Admission vs completion: admission checks present needs, optional-absent declarations, and port IDs; it does not require future outputs to exist or produce digests. Completion checks required produces, output digests, and declarations. A new output may be planned at admission; its digest is required when the handoff reaches completion. A missing required output at completion is `unverified`/`fail`, not PASS.
 
 Exception for contract artifacts: an approved handoff may list a contract artifact as both input and output only when it records the prior and new revisions and the consumer receipt checks both; otherwise overlap with inputs/contracts is prohibited. This exception is limited to contract artifacts, not arbitrary outputs.
 
@@ -74,6 +78,8 @@ Exception for contract artifacts: an approved handoff may list a contract artifa
 | `revision_baseline` | Required where a baseline exists | Project/baseline digest; stale baseline → blocked/unverified, never pass. |
 
 Path timestamp drift does not change identity; path replacement does (#112 §6.1). Stale or changed source after baseline is `plan_changed`/`record_changed`/`artifact_changed` and refuses admission (#112 §4.2).
+
+Non-self-referential contract digest: `revision_contract` is the sha256 of the canonical JSON record with the `revision_contract` field excluded, keys sorted, fixed separators, UTF-8, and no trailing whitespace. The digest is computed over the normalized record without that field; the field is a pointer to record identity, not part of the hashed bytes. If an external envelope is used, it contains the digest and the hash of the record with the envelope field excluded.
 
 ### 3.5 Readiness (DoR) and completion (DoD)
 | Field | Required/optional | Notes |
