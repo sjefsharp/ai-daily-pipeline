@@ -215,9 +215,11 @@ If the review result is not `PASS`, the record returns to the producer for corre
 
 ## 10. Learning disposition
 
-Mechanism: `<new skill / skill refinement / skipped with reason>`
-Skill path and diff/check results: `<...>`
-Rationale: `<...>`
+Mechanism: skill refinement of the existing `github-issue-interaction` skill, not a new skill.
+
+Skill path and diff/check results: `/home/sjefsharp/.hermes/skills/github-issue-interaction/SKILL.md` — 3 lines added: a pitfall against treating a closed issue's Status/Verification wording as authoritative, a pitfall against embedding a required review result only inside the artifact under review, and a Verification step reconciling closure claims with canonical documents and citing an external review transcript. File is 135 lines with all 11 sections intact; regression re-read confirmed the additions and unchanged sections.
+
+Rationale: the reconciliation produced a durable procedure — closure claims must be reconciled with canonical documents, corrections to closed issues are proposed rather than rewrites, and required review transcripts must live outside the artifact under review. This changes how issue closures and review records are checked, not just this document.
 
 ## 11. Change control
 
