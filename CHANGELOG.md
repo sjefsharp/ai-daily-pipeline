@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Canonical phase-contract format and matching work-product ports under `docs/architecture/canonical-phase-contract.md`: required/optional ports, stable contract IDs, producer/consumer, exact revision/digest identity, DoR/DoD, verification rules and results, independent review, human approval, consumer receipt, waiver/deferral, change control, and replacement; APMX v0.8.0 comparison from issue #112 research evidence (static, not adopted); reconciliation of existing handoffs (`HANDOFF-STRAT-REQ-001`, Business/Application handoff, decision-record contract, Business/Application to ADR contract); one compatible representative handoff and one rejection case.
+- Owner decision record (APMX adapter vs continued existing validation) under `docs/architecture/owner-decision-record-apmx-adapter.md`: decision recorded 2026-12-22 — APMX not adopted now, existing validation remains canonical, future thin adapter pilot only with separate authorization.
 - ADR revision release recorded in PR #54 (commit d9a3738).
 - Business and Application architecture slice under `docs/architecture/`: model elements/relationships, canonical docs, views, traceability matrix, handoff contract, and README.
 - Head issue #42 and sub-issues #43-#48 on Project #1 with execution dependencies; #43 In Progress, rest Todo.
