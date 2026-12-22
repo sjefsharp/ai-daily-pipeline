@@ -5,6 +5,7 @@
 - Status: proposed canonical format for coordinator verification and owner decision. #69 remains OPEN per the #58 coordinator/closure protocol; this document is evidence, not a closure record.
 - Source evidence: issue #112 research artifact at `/home/sjefsharp/.hermes/cache/scratch/apmx-research-112.md` (sha256 `ee10221c6d42c1742812ea09b0f04c11bc6701423e8223ca47caaf512e8bbc0a`, 537 lines / 94,782 bytes per issue context; read-only, outside the repository, uncommitted). APMX pins from #112: source `33f1a5e92e40ecae81aafcd697bbd7127731f811` ≡ v0.8.0 release `fae2067a0dc6ff07beda714015ff9e648f41ce63` for `src/` and `tests/`; docs pin `3b52dff220ee61fe391d81407ce0fc1511ab6d3b`; APMX v0.8.0.
 - Repository baseline: `main` = `932cf7460d367e94849f460f50b94df8ddc14c50`, working tree clean at branch point. Changes live only on branch `chore/canonical-phase-contracts-69`, committed locally; not pushed, not merged to main.
+- Dependency scope: static research dependency #112 is satisfied; downstream APMX adapter scope remains blocked pending a separate owner decision. #69 finalizes only the canonical format decision; existing contracts remain canonical.
 - Owner boundary: APMX is NOT adopted and NOT authorized for installation, runtime PoC, new dependency, or repo changes on main. This document defines the format decision only; the APMX adapter question is recorded in the owner decision record (`docs/architecture/owner-decision-record-apmx-adapter.md`) and remains open.
 
 ## 1. Purpose
@@ -22,7 +23,7 @@ Parse/plan/COMPLETE/command exit 0 is not PASS. APMX exit codes 20 (REJECTED), 2
 
 **Blocker scope.** A blocker blocks this handoff only when it affects a required port, required evidence, required review/approval, the consumer receipt, or the exact revision for this handoff. A downstream scope item that is blocked for a different consumer or a later stage is a recorded blocker/deferral, not a blocker for this handoff; dependent work that requires that item is separately blocked. This prevents an unrelated blocked item from making an otherwise complete handoff fail, and prevents a downstream blocked item from being used to proceed.
 
-**Check results versus gate.** Each `verification_results` entry is a check outcome. The handoff gate is the aggregate: `pass` only when every required port/check/review/approval/receipt is satisfied and no blocker affects this handoff; `fail` when a required item is missing, stale, unauthorized or rejected; `unverified` when a required item cannot be confirmed; `not assessable` only when the property is not yet applicable. Optional checks or deferred items do not block if the contract declares them optional and no unauthorized waiver/deferral applies. Missing verification for a required check is `unverified`/`fail`, not PASS.
+**Check results versus gate.** Each `verification_results` entry is a check outcome. The handoff gate is the aggregate: `pass` only when every required port/check/review/approval/receipt is satisfied and no blocker affects this handoff; `fail` when a required item is missing, stale, unauthorized or rejected; `unverified` when a required item cannot be confirmed; `not assessable` only when the property is not yet applicable. Optional checks or deferred items do not block if the contract declares them optional and no unauthorized waiver/deferral applies. Missing verification for a required check is `unverified`/`fail`, not PASS. The gate aggregate is defined once in §2; per-check results use the same vocabulary.
 
 ## 3. Canonical contract record (single authoritative record)
 The record is flat and technology-independent. It references ArchiMate element/relationship IDs, StrictDoc UIDs, and APMX fields; it does not duplicate them and it is not a second contract metamodel. One normative owner per property (#112 §5.1).
@@ -49,7 +50,7 @@ The record is flat and technology-independent. It references ArchiMate element/r
 
 Ports are matched between consumer needs and producer produces by exact path and digest, not by name or mtime (#112 §6.1 exact-byte lineage).
 
-Each port entry carries `required: true|false`; `needs` defaults to no entries, but each listed need is required or optional as declared. Optional needs are not required for `pass`, but their absence must be declared and cannot be treated as required. `produces` must contain at least one required produce; optional produces may be deferred only with an authorized waiver/deferral and never waive required ports, checks, approval or receipt. A handoff cannot have only optional produces.
+The `ports` object itself is mandatory; `needs` may be empty (default none); each listed need carries `required: true|false`; optional needs are not required for `pass`, but their absence must be declared and cannot be treated as required. `produces` must contain at least one required produce; optional produces may be deferred only with an authorized waiver/deferral and never waive required ports, checks, approval or receipt. A handoff cannot have only optional produces.
 
 ### 3.4 Revision identity
 | Field | Required/optional | Notes |
@@ -93,6 +94,7 @@ Check results are per-check; the handoff gate is the aggregate defined in §2. A
 |---|---|---|
 | `consumer_receipt` | Required at handoff | Producer ID, consumer ID, ports (needs/produces), exact revisions/digests, readiness/completion statement, evidence IDs, verification results, independent review, human approval where required, blockers, waiver/deferral, receipt ID/digest, consumer acknowledgment. |
 | Receipt integrity | — | Missing/23/definition-mismatch/incomplete-evidence → blocked/unverified, never PASS (#112 §4.2, §14.4). Local receipts are unsigned and content-bound only; authentication requires `require_signed` + allowed signer + online audit (#112 §7.1). |
+| Receipt content scope | Required | This definition is the required receipt content; until a receipt with this content exists, any handoff gate is unverified for receipt and dependent work requiring it is blocked |
 
 ### 3.10 Waiver and deferral
 | Field | Required/optional | Notes |
@@ -159,6 +161,7 @@ This is the existing approved handoff from the ArchiMate motivation/strategy mod
 | `waiver_deferral` | `ADIQ-NFR-003` blocked (not waived); `ADIQ-FUNC-011` deferred (spoken edition, decisions.md DQ-007) — not design/verification input, not PASS |
 | `blockers` | `ADIQ-NFR-003`: downstream blocked scope item, not a handoff blocker; dependent work requiring it is blocked. No blocker affects this handoff's required ports, evidence, approval or receipt |
 | Gate result | `unverified` for the missing consumer receipt; required ports, evidence, approval and baseline checks are pass-compatible. Dependent work requiring the receipt is not permitted until it is recorded. Once recorded, re-evaluate; `ADIQ-NFR-003` remains downstream blocked and does not block this handoff |
+| Review note | No `pass` is implied while the consumer receipt is pending; dependent work requiring this handoff is blocked until receipt evidence exists |
 
 ### 6.2 Rejection case — `PC-REJ-001` (quiet-day catch-up relying on a blocked item)
 A proposed handoff that would quietly deliver a catch-up/quiet-day edition by treating `ADIQ-NFR-003` (proposed/blocked) as approved.
