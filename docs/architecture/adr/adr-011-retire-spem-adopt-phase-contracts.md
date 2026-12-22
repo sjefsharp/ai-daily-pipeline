@@ -50,9 +50,9 @@ Rejected options:
 ## Boundary and traceability
 
 - Scope status: `operational/CI` — internal delivery/validation process change; no product, external publishing, or scheduled-task action.
-- Requirement refs: None/change control; no approved requirement is changed by this ADR.
-- Model refs: Not modeled/deferred; no ArchiMate element or relationship is added, changed, or removed.
-- Strategic refs: Approved ArchiMate motivation/strategic intent and StrictDoc baseline are not changed.
+- Requirement refs: None changed; no approved requirement is changed by this ADR. Existing requirements and constraints remain approved and are preserved by migration verification.
+- Model refs: Not modeled/deferred; no ArchiMate element or relationship is added, changed, or removed. The model remains 42 elements and 45 relationships; motivation remains 18 elements and 9 relationships.
+- Strategic refs: Mission `docs/strategy/mission.md` (one trustworthy edition; depth, original sources, traceability, accessibility; no scheduled-task/external publishing changes); Vision `docs/strategy/vision.md` (trusted edition, inspectable claims, separate technical publication/research audit, edition as product); Goal `Make AI developments understandable without losing depth` (`docs/strategy/goals/make-ai-developments-understandable.md`, ArchiMate `id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc`); Goal `Publish one edition per scheduled day` (`docs/strategy/goals/publish-one-edition-per-scheduled-day.md`, ArchiMate `id-f4fae70f-fb1e-470e-9f62-073343ec713a`); Driver `Evidence and traceability are required for trust` (`docs/strategy/drivers/evidence-and-traceability-required.md`, ArchiMate `id-fa04e974-ea2e-47dd-a777-4f70ec34f905`); Principles `Evidence before claims` (`id-734ddd30-390e-45eb-9196-b4a1fa68f3f4`), `Accessible and honest statuses` (`id-bcf487bf-ddf5-4ffc-a635-9b11383c991e`), and `Vendor-neutral news judgment` (`id-42125392-3815-4c73-93ba-dbf788e57883`). These sources support the decision; the decision does not change them.
 - Delivery boundary: produces an ADR document and process guidance only; no edition, website, content, or audio artifact.
 - Publish boundary: `none for the scheduled task`; no external publication.
 - Data boundary: Git canonical; no hosted data, Neon/Supabase, or new state.
