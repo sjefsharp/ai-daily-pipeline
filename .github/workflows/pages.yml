@@ -36,6 +36,9 @@ jobs:
           mkdir -p _site/views
           cp -r docs _site/
           cp -r views/html _site/views/
+          # Publish the generated views at the site root too: / and direct
+          # view URLs must not fall back to GitHub Pages' 404 page.
+          cp views/html/*.html _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
