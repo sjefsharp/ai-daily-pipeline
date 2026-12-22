@@ -407,7 +407,7 @@ def check_generated(model: Path, generated: Path, errors: list[str]):
         if ".." in model_str.split("/"):
             errors.append(f"Path traversal in model path: {model_str}")
             return
-        result = subprocess.run(
+        result = subprocess.run(  # NOSONAR - model path validated against injection chars and path traversal before call
             ["archi", "--model", model_str, "render", "--out", str(tmp)],
             text=True,
             capture_output=True,
