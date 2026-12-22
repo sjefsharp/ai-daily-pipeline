@@ -10,7 +10,7 @@ Date: 2026-12-22
 
 Baseline revision: `f9b889a6cffdb972c990dc427d0f44219b2f635e` (main, PR #57)
 
-Document revision: prior content revision `25f827219f3cbb00a8e97d3148df90ae67b1974c` on branch `chore/release-scheduling-authority-65`. This correction commit records the review 1 findings and the corrected boundary. Review 2 and the final status are added in a later commit.
+Document revision: content revision `5e37ca4808b2183830cd71f55b03bcfbec308956` on branch `chore/release-scheduling-authority-65`. This commit is the review-record commit. Prior content revision: `25f827219f3cbb00a8e97d3148df90ae67b1974c`.
 
 ## Purpose
 
@@ -116,7 +116,7 @@ Producer: issue #65 worker, release and scheduling authority reconciliation, ver
 
 Consumer: release operator and implementation engineer, with the CI owner, for charter stage 7 Release and stage 6 Verification and validation, version 1.0
 
-Status: blocked pending correction and re-review. It becomes ready for consumer receipt only after review 2 passes with no unresolved finding and the checks pass. The issue is not closed. Consumer receipt is pending until a consumer uses or declines the handoff.
+Status: ready for consumer receipt. Review 2 passed with no unresolved finding and the checks pass. The issue is not closed. Consumer receipt is pending until a consumer uses or declines the handoff.
 
 ### Producer output
 
@@ -179,7 +179,7 @@ Review 1: codex independent review of content revision `25f8272`, dated 2026-12-
 3. Major — the review, receipt, and learning fields were placeholders. Correction: this section records review 1; review 2 and the final status are added after the corrections are committed.
 4. Major — the handoff status "draft pending separate review" did not reflect the concluded fail result. Correction: the status is `blocked pending correction and re-review` until review 2 passes.
 
-Review 2: pending. It will be recorded after the corrections are committed. The handoff status remains `blocked pending correction and re-review` until review 2 passes with no unresolved finding.
+Review 2: codex independent review of commit `5e37ca4808b2183830cd71f55b03bcfbec308956`, dated 2026-12-22. Verdict: pass. One nit: the reviewer's `pnpm run lint:commits:last` installed dev dependencies under the pre-existing untracked `node_modules` directory; no tracked files changed, and it is not a document finding. The four prior findings are resolved. The document correctly leaves Review 2 pending and the handoff blocked at the reviewed HEAD until this result is recorded.
 
 Consumer: release operator and implementation engineer, with the CI owner.
 
