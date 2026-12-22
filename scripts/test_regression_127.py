@@ -140,6 +140,55 @@ def test_require_both_mission_and_vision():
     print("PASS: --require-mission-vision requires both Mission and Vision")
 
 
+def test_approved_strategic_documents_required():
+    """Finding 10: unapproved strategic documents must produce approval errors."""
+    errors = []
+    warnings = []
+    docs = {
+        "docs/mission.md": {
+            "path": "docs/mission.md",
+            "meta": {"archimate_id": "m1", "document_type": "Mission", "approved": "no", "status": "proposed"},
+            "body": "",
+        },
+        "docs/vision.md": {
+            "path": "docs/vision.md",
+            "meta": {"archimate_id": "v1", "document_type": "Vision", "approved": "yes", "status": "approved"},
+            "body": "",
+        },
+    }
+    elements = {}
+    relationships = {}
+    validate(elements, relationships, docs, ROOT, False, False, errors, warnings)
+    approval_errors = [e for e in errors if "not approved" in e]
+    assert len(approval_errors) == 1, f"Expected 1 approval error, got: {errors}"
+    assert "docs/mission.md" in approval_errors[0]
+    print("PASS: unapproved strategic documents rejected")
+
+
+def test_approval_gap_when_none_approved():
+    """Finding 10b: approval gap error when no Mission/Vision is approved."""
+    errors = []
+    warnings = []
+    docs = {
+        "docs/mission.md": {
+            "path": "docs/mission.md",
+            "meta": {"archimate_id": "m1", "document_type": "Mission", "approved": "no", "status": "proposed"},
+            "body": "",
+        },
+        "docs/vision.md": {
+            "path": "docs/vision.md",
+            "meta": {"archimate_id": "v1", "document_type": "Vision", "approved": "no", "status": "proposed"},
+            "body": "",
+        },
+    }
+    elements = {}
+    relationships = {}
+    validate(elements, relationships, docs, ROOT, False, False, errors, warnings)
+    gap_errors = [e for e in errors if "Approval gap" in e]
+    assert len(gap_errors) == 1, f"Expected 1 approval gap error, got: {errors}"
+    print("PASS: approval gap reported when none approved")
+
+
 if __name__ == "__main__":
     test_duplicate_relationship_id_rejected()
     test_root_resolved_before_relative_to()
@@ -147,5 +196,7 @@ if __name__ == "__main__":
     test_localize_tree_replaces_dutch()
     test_derived_from_target_exists()
     test_require_both_mission_and_vision()
+    test_approved_strategic_documents_required()
+    test_approval_gap_when_none_approved()
     print("\nAll regression tests passed.")
 # Trigger fresh Codex review on updated head

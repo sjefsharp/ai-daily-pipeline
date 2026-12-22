@@ -273,6 +273,36 @@ def validate(elements, relationships, docs, root, strict, require_mission_vision
             errors.append("No Mission document found (--require-mission-vision)")
         if "Vision" not in mv_types:
             errors.append("No Vision document found (--require-mission-vision)")
+    # Require approved strategic provenance: Mission/Vision and traceable element documents.
+    approved_mv = 0
+    for rel in mission_vision_docs:
+        meta = docs[rel]["meta"]
+        approved = str(meta.get("approved", "")).lower()
+        status = str(meta.get("status", "")).lower()
+        if approved == "yes" and status == "approved":
+            approved_mv += 1
+        else:
+            errors.append(
+                f"Mission/Vision document {rel!r} is not approved "
+                f"(approved={meta.get('approved')!r}, status={meta.get('status')!r})"
+            )
+    for eid, element in elements.items():
+        if element["type"] not in TRACEABLE_TYPES:
+            continue
+        doc_rel = element["properties"].get("document")
+        if not doc_rel or doc_rel not in docs:
+            continue
+        meta = docs[doc_rel]["meta"]
+        approved = str(meta.get("approved", "")).lower()
+        status = str(meta.get("status", "")).lower()
+        if approved == "yes" and status == "approved":
+            continue
+        errors.append(
+            f"Element {eid!r} ({element['type']}) document {doc_rel!r} is not approved "
+            f"(approved={meta.get('approved')!r}, status={meta.get('status')!r})"
+        )
+    if not mission_vision_docs or approved_mv == 0:
+        errors.append("Approval gap: no approved Mission/Vision document exists for strategic traceability")
     for eid in TRACEABLE_TYPES and {eid for eid, e in elements.items() if e["type"] in TRACEABLE_TYPES}:
         element = elements[eid]
         doc_rel = element["properties"].get("document")
