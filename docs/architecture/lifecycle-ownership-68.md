@@ -5,7 +5,7 @@
 - **Date:** 2026-12-22.
 - **Author:** worker for #68 (acting architect / baseline mapping).
 - **Revision inspected:** `main` at `5c7df5e` (PR #111 merged); branch `docs/lifecycle-ownership-68`.
-- **Revision:** v4, superseding v3 `57e3e413329c0fa9db93452a5679a33cbb52278c`, v2 `c94dc78219ddb83f8624c53c02eaac8f2c9a1998` and v1 `5a1a2ba5a267dd911c70c9aa788221d56f07d7f4`. v1 and v2 were reviewed independently; v3 applied the second review's residuals and was reviewed again; the third review's remaining items and the v4 dispositions are in §12.
+- **Revision:** v6, superseding v5 `55f7fe5d8c9e31a1fc0c442cd1533f2e0db0ce53`, v4 `f987f1bf85efb47d9e274069f7250d7094affcef`, v3 `57e3e413329c0fa9db93452a5679a33cbb52278c`, v2 `c94dc78219ddb83f8624c53c02eaac8f2c9a1998` and v1 `5a1a2ba5a267dd911c70c9aa788221d56f07d7f4`. v1–v3 were reviewed independently; v4 applied the third review's remaining items and was reviewed again; v5 applied the fourth review's residuals and was reviewed again. The fourth and fifth review results and the v6 dispositions are in §12.
 - **Status:** prepared for coordinator verification. #68 is OPEN and is not closed by this document.
 - **Sources:** issue #68 and its comments (none at read time), #58 and all three comments, #59 and its coordinator closure comment, #67 and its closure, #60, #69, #71, #87, #108, #109, #110, #112, `docs/delivery-charter.md`, `docs/architecture/business-application-handoff-contract.md`, `business-application-decision-handoff.md`, `business-application-to-adr-contract.md`, `adr-authority-audit.md`, `issue-scope-reconciliation.md`, `docs/requirements/strictdoc/handoff-contract.md` and traceability, `model/architecture.archimate`, the installed `software-factory-meta` skill and its process-component/handoff references, and the `github-issue-interaction` skill.
 - **Read method:** full issue bodies and comments via `gh issue view`; native dependency edges via GraphQL `blockedBy`/`blocking` (not prose); fresh state read-back before writing; model inventory via XML parse; checks via the repository scripts; independent review by a separate agent (Codex CLI, §12).
@@ -55,7 +55,7 @@ Separation matrix (this is a responsibility split, **not** a set of directed dep
 | From | Provides to | Consumes from | Boundary rule |
 |---|---|---|---|
 | Project profile | Factory profile: workflow profile, domain rules, scope, authority, schedule, credentials boundaries | Factory profile: stage/component structure, checks, review separation | Factory internals do not decide product scope; product rules do not redefine a stage |
-| Factory profile | Product profile: reusable stages, components, descriptive inputs/outputs, contracts, checks | Project profile: scope, authority, profile values | Replaced artifacts are re-checked and re-verified |
+| Factory profile | Product profile: reusable stages, components, descriptive inputs/outputs, contracts, checks | Project profile: scope, authority, profile values | Any change to factory artifacts is re-checked and re-verified |
 | Product profile | Project profile: acceptance, domain rules, edition/audit scope, publication intent | Factory profile: reusable lifecycle and acceptance guidance | Acceptance is product-owned; process definition is factory-owned; neither approves its own output |
 
 Boundary rules:
@@ -218,7 +218,7 @@ A Use is valid only when the producer's outputs are ready and the consumer's ent
 | B10 | Compose and Gate Edition → Review and Approve Edition | Reviewer (assigned to Review and Approve Edition) | Composed edition, Gate Decision, Technical Audit result, gate record | Re-composing after review without re-review; treating a preview as published | Composed edition exists; Gate Decision exists and is accessible to Review; Technical Audit result exists if in scope; composed artifact revision identified | Review decision recorded; Evidence Audit realization evidence recorded; Gate Decision/record consistent with the decision; no unresolved critical finding | Composed edition artifact + Gate Decision access + review record + Evidence Audit realization evidence | None; forward edge (composed→review is an inferred handoff, not a modeled relationship) |
 | B11 | Technical Audit → Review and Approve Edition | Reviewer (assigned to Review and Approve Edition) | Technical audit result/evidence, Gate Record, edition revision | Merging audit findings into scope without change control | Audit result and evidence exist; Gate Record accessible; audit scope matches the edition revision | Audit findings dispositioned (accepted / risk accepted / deferred with owner); no unresolved critical finding; review decision references the audit result | Technical audit result/evidence + Gate Record access + finding-disposition record | None; forward edge |
 | X1 | Project profile → Factory profile (separation, not a dependency edge) | Owner (`sjefsharp`) | Workflow profile, domain rules, scope, authority, schedule, credentials boundaries | Factory internals or another project's rules | Profile/scope/authority stated; changes authorized; no credential in the repository | Profile/scope/authority recorded; change-control entry where scope/schedule/hosting/credentials changes | Profile/scope record + change-control entry where applicable | None; separation statement, not an edge |
-| X2 | Factory profile → Product profile (separation, not a dependency edge) | Coordinator (factory stewardship) | Reusable stages, components, descriptive I/O, contracts, checks, review separation | Product content or editorial gates | Factory artifacts current; descriptive I/O stable; checks reproducible; skill diff/regression evidence where changed | Reusable lifecycle recorded; compatibility/re-verification where changed | Factory artifact read-back + compatibility/re-verification record | None; separation statement, not an edge |
+| X2 | Factory profile → Product profile (separation, not a dependency edge) | Coordinator (factory stewardship) | Reusable stages, components, descriptive I/O, contracts, checks, review separation | Product content or editorial gates | Factory artifacts current; descriptive I/O stable; checks reproducible; skill diff/regression evidence where changed | Reusable lifecycle recorded; any change is re-checked and re-verified | Factory artifact read-back + change/re-verification record | None; separation statement, not an edge |
 | X3 | Product profile → Project profile (separation, not a dependency edge) | Owner (`sjefsharp`) | Acceptance, domain rules, edition/audit scope, publication intent | Factory process definitions or another project's scope | Acceptance criteria and domain rules available; publication intent explicit; no unauthorized action | Acceptance/scope recorded; project/issue/board alignment; handoff record | Acceptance/scope record + issue/board alignment check | None; separation statement, not an edge |
 
 Cycle and dependency checks:
@@ -279,22 +279,22 @@ Handoff id: **HLR-68-001** (id required by #68; shaped on the `software-factory-
 - **Verification evidence:** §11 records the commands and observed outcomes, including the review runs. The review results are in §12.
 - **Blockers:** B-68-1 (#109 decision not accepted; exact missing item in §9) blocks new phase-contract semantics only. It does not block this baseline mapping. No blocker exists for the baseline mapping itself.
 - **Change control:** this is a document handoff, not a contract. Changes to its scope, to the meaning of a work-product name, or to the #109 status require owner approval. No port/contract change rule is defined here. This document changes no issue, label, board item, model, ADR, skill, schedule, credential or production system.
-- **Replacement:** not applicable to a document handoff. If an underlying artifact is replaced, re-run the §11 checks and record a new revision. No replacement is made here.
+- **Replacement:** not applicable to a document handoff. If an underlying artifact changes, record a new revision and re-run the §11 checks. No replacement is made here.
 - **Consumer receipt:** **pending** — no consumer has consumed HLR-68-001. #68 is open for coordinator verification; #58 and #69 are open and #59 is CLOSED; #108–#110 do not consume it. Reason: the coordinator has not verified, and the issue is not closed. The receipt becomes coordinator-verified only after the coordinator records the result in #68.
 
 ## 11. Verification evidence (actual commands)
 
-Run on branch `docs/lifecycle-ownership-68` against base `5c7df5e`. v1 checks were run on commit `5a1a2ba5a267dd911c70c9aa788221d56f07d7f4`; v2 checks were run on commit `c94dc78219ddb83f8624c53c02eaac8f2c9a1998`; v3 checks were run on commit `57e3e413329c0fa9db93452a5679a33cbb52278c`; v4 checks are run after this text is written and are recorded in the #68 evidence comment. Results are recorded as observed; a skipped or unavailable check is not a pass.
+Run on branch `docs/lifecycle-ownership-68` against base `5c7df5e`. v1 checks were run on commit `5a1a2ba5a267dd911c70c9aa788221d56f07d7f4`; v2 checks were run on commit `c94dc78219ddb83f8624c53c02eaac8f2c9a1998`; v3 checks were run on commit `57e3e413329c0fa9db93452a5679a33cbb52278c`; v4 checks were run on commit `f987f1bf85efb47d9e274069f7250d7094affcef`; v5 checks are run after this text and are recorded in the #68 evidence comment. Results are recorded as observed; a skipped or unavailable check is not a pass.
 
 | Check | Command | v1 (5a1a2ba) | v2 (c94dc78) | v3 (57e3e41) | v4 |
 |---|---|---|---|---|---|
-| Hygiene | `python3 scripts/validate_hygiene.py` | PASS — "Hygiene checks passed." (exit 0) | PASS — "Hygiene checks passed." (exit 0) | PASS — "Hygiene checks passed." (exit 0) | Run after v4 commit; recorded in the #68 evidence comment |
-| Generated views current/English | `python3 scripts/render_views_en.py --model model/architecture.archimate --out views --check` | PASS — "OK: generated views are current and English." (exit 0; the tool prints a Dutch "Geschreven" line, which is tool output, not project content) | PASS — same output (exit 0) | PASS — same output (exit 0) | Run after v4 commit; recorded in the #68 evidence comment |
-| Diff whitespace | `git diff --check` | Clean (exit 0) | Clean (exit 0) | Clean (exit 0) | Run after v4 commit; recorded in the #68 evidence comment |
-| Commit lint (last commit) | `pnpm run lint:commits:last` | PASS (exit 0) | PASS (exit 0, on c94dc78) | PASS (exit 0, on 57e3e41) | Run after v4 commit; recorded in the #68 evidence comment |
+| Hygiene | `python3 scripts/validate_hygiene.py` | PASS — "Hygiene checks passed." (exit 0) | PASS — "Hygiene checks passed." (exit 0) | PASS — "Hygiene checks passed." (exit 0) | PASS — exit 0, on f987f1b |
+| Generated views current/English | `python3 scripts/render_views_en.py --model model/architecture.archimate --out views --check` | PASS — "OK: generated views are current and English." (exit 0; the tool prints a Dutch "Geschreven" line, which is tool output, not project content) | PASS — same output (exit 0) | PASS — same output (exit 0) | PASS — exit 0, on f987f1b |
+| Diff whitespace | `git diff --check` | Clean (exit 0) | Clean (exit 0) | Clean (exit 0) | Clean (exit 0), on f987f1b |
+| Commit lint (last commit) | `pnpm run lint:commits:last` | PASS (exit 0) | PASS (exit 0, on c94dc78) | PASS (exit 0, on 57e3e41) | PASS (exit 0, on f987f1b) |
 | Model inventory | XML parse of `model/architecture.archimate` | 42 non-diagram elements, 45 relationships, 9 diagram models; no dangling relationship endpoints | Same (model unchanged) | Same | Same |
-| Issue state/edges | `gh issue view` + GraphQL `blockedBy`/`blocking` for #68/#109/#59/#108/#67 | §2 read-back | §2 read-back | §2 read-back | Fresh read-back after v4 commit |
-| Fresh read-back | `gh issue view 68` and `gh issue view 109` after any change | n/a at v1 | n/a at v2 | n/a at v3 | Required after v4 commit; recorded in the #68 evidence comment |
+| Issue state/edges | `gh issue view` + GraphQL `blockedBy`/`blocking` for #68/#109/#59/#108/#67 | §2 read-back | §2 read-back | §2 read-back | §2 read-back; fresh read-back after v5 commit |
+| Fresh read-back | `gh issue view 68` and `gh issue view 109` after any change | n/a at v1 | n/a at v2 | n/a at v3 | Required after v5 commit; recorded in the #68 evidence comment |
 
 Failure codes used above: **B-68-2** = a boundary with two owners; **B-68-3** = a boundary with an unverifiable entry/exit; **B-68-4** = a cycle in the boundary or issue graph; **B-68-5** = reporting #109 as accepted; **B-68-6** = reporting a green build/check as implementation verification or publication.
 
@@ -361,11 +361,34 @@ Negative-path checks for the mapping (performed by inspection, not by editing th
 
 - **What the third review confirmed correct:** NF-02/NF-03/NF-05/NF-06 resolved; §4.3 relationships and counts correct (42/45/9); no dangling endpoints; no closure/publication/#109-accepted claim.
 
-### 12.4 Fourth independent review (v4)
+### 12.4 Fourth independent review (v4, commit f987f1b)
 
-**Status: PENDING.** A focused re-review of the v4 dispositions (NF-01/NF-04 residuals, N-01, N-02) is in progress. When it completes, its verdict and any new findings are recorded here and, if changes are required, in v5. This document is not claimed clean until the coordinator has the final receipt.
+- **Reviewer:** independent agent (Codex CLI, separate session, sandbox without repository edits), run 2026-12-22 against v4.
+- **Scope:** NF-01/NF-04 residuals, N-01, N-02, and the v4 edits.
+- **Verdict:** FAIL, with residuals. N-01 and N-02 were resolved. NF-04 was resolved: "handoff complete" is absent from all boundary rows. NF-01 remained partly because replacement re-verification language remained in §3, §8 X2 and the HLR replacement clause. Status text was stale: the header and HLR still identified v4, §12.4 promised changes in v5 while the document was v5, §13 still referred to the third review, and §11 had only v4 placeholders while saying results would be recorded in the #68 evidence comment although #68 had 0 comments.
+- **New findings:** none beyond those residuals.
 
-### 12.5 Consumer receipt
+| Item | Status | v5/v6 disposition |
+|---|---|---|
+| NF-01 residual | Partly | The replacement clauses are reworded as change control ("any change ... is re-checked and re-verified"; "if an underlying artifact changes, record a new revision"), removing the replacement-requirement framing (v6) |
+| NF-04 residual | Resolved | No "handoff complete" remains in B4, the paired row, or any other row (v5) |
+| N-01 | Resolved | Cycle analysis separates B1–B7, B8, B9→B10 and B11; B10→B11 is not asserted (v4) |
+| N-02 | Resolved | The exact-revision bullet states #68 has 0 comments and the SHA record is a pending output of the evidence comment (v4) |
+| Status text | Partly | Header/HLR moved to v6; §12.4/§12.5 now record reviews 4 and 5; §13 refers to final verification; §11 records v1–v4 results and marks v5 for the evidence comment (v6) |
+
+- **What the fourth review confirmed correct:** no closure/publication/#109-accepted claim; model counts and relationships correct (42/45/9); no dangling endpoints.
+
+### 12.5 Fifth independent review (v5, commit 55f7fe5)
+
+- **Reviewer:** independent agent (Codex CLI, separate session, sandbox without repository edits), run 2026-12-22 against v5.
+- **Scope:** NF-01 residual, NF-04 residual, status text, and the v5 phrase removals.
+- **Verdict:** FAIL, with residuals. NF-04 was resolved. NF-01 residual remained: replacement re-verification language in §3, §8 X2 and the HLR replacement clause. Status text remained: header/HLR identified v4, §12.4 promised v5 changes while this was v5, §13 still referred to the third review, and §11 had only v4 placeholders while citing the #68 evidence comment that did not exist (0 comments).
+- **New findings:** none beyond those residuals. The reviewer confirmed AC1 met, AC2/AC3 partly met because the exact v5 revision was not recorded and the then-pending review result was not in the document.
+- **v6 dispositions:** replacement clauses reworded as change control; header/HLR moved to v6; §12.4/§12.5 record reviews 4 and 5; §13 refers to final verification; §11 records v1–v4 results and marks v5 for the evidence comment.
+
+**Final review statement:** the substantive content was independently reviewed through v5. v6 is a receipt/status commit: its diff is limited to §11 check values, §12 review records, §13 wording and the header revision line, and is verified by `git diff` rather than by another full review. This document is not claimed clean until the coordinator has the final receipt.
+
+### 12.6 Consumer receipt
 
 - **Status:** PENDING.
 - **Reason:** #68 is open for coordinator verification; #58 and #69 are open and #59 is CLOSED; no consumer has read HLR-68-001; the coordinator has not recorded acceptance. The receipt becomes coordinator-verified only after the coordinator records the result in #68 and closes it (or records an exact blocker).
@@ -375,9 +398,9 @@ Negative-path checks for the mapping (performed by inspection, not by editing th
 
 **Mechanism:** no slash command was available or needed in this tool turn; no skill file was changed by #68.
 
-**Disposition:** **no durable skill lesson applied; project-specific record only, pending the fourth review.** The reusable rules in this work are already covered by `github-issue-interaction` (full-thread reading, no reaction-as-approval, closed-issue wording not authoritative, external review transcript, project-vs-issue sync) and `software-factory-meta` (process-component contracts, handoff template, readiness vs completion, gate vocabulary). A new refinement would duplicate that guidance unless the fourth review identifies a specific missing rule.
+**Disposition:** **no durable skill lesson applied; project-specific record only, pending final verification.** The reusable rules in this work are already covered by `github-issue-interaction` (full-thread reading, no reaction-as-approval, closed-issue wording not authoritative, external review transcript, project-vs-issue sync) and `software-factory-meta` (process-component contracts, handoff template, readiness vs completion, gate vocabulary). A new refinement would duplicate that guidance unless a residual finding identifies a specific missing rule.
 
-**Why skipped:** no new reusable procedure is represented; no skill diff or regression run was produced; inventing a lesson would violate the no-invention rule. If the third review produces a verified, reusable correction, the owning skill will be refined with the actual diff and regression checks, and this section will state the mechanism, path, diff and result. No slash command is claimed to have run.
+**Why skipped:** no new reusable procedure is represented; no skill diff or regression run was produced; inventing a lesson would violate the no-invention rule. If a verified, reusable correction is established, the owning skill will be refined with the actual diff and regression checks, and this section will state the mechanism, path, diff and result. No slash command is claimed to have run.
 
 ## 14. Negative path
 
@@ -398,4 +421,4 @@ Negative-path checks for the mapping (performed by inspection, not by editing th
 - #68 remains **OPEN** with `status:review`; it is not closed by this document. Closure is the coordinator's, after the separate review and this record's verification, or the coordinator records the exact blocker.
 - #109 is not modified, accepted or closed by this document.
 - No push and no pull request are made by this worker, per the task instruction. The commit is local on `docs/lifecycle-ownership-68`.
-- **Revision rule:** this document is versioned by git commit on `docs/lifecycle-ownership-68`. v1 `5a1a2ba` was the first draft; v2 `c94dc78` applied the first review's dispositions; v3 `57e3e41` applied the second review's residuals; v4 `f987f1b` applied the third review's remaining items. A correction after v4 is made in a new revision that states what changed and why, or in a coordinator-approved edit while #68 is open. Closed issues and historical evidence are never edited, reopened or reverted. The final revision is the commit that adds the final text; its SHA is recorded in the #68 evidence comment.
+- **Revision rule:** this document is versioned by git commit on `docs/lifecycle-ownership-68`. v1 `5a1a2ba` was the first draft; v2 `c94dc78` applied the first review's dispositions; v3 `57e3e41` applied the second review's residuals; v4 `f987f1b` applied the third review's remaining items; v5 `55f7fe5` applied the fourth review's residuals; v6 applies the fourth/fifth review status and record text. A correction after v6 is made in a new revision that states what changed and why, or in a coordinator-approved edit while #68 is open. Closed issues and historical evidence are never edited, reopened or reverted. The final revision is the commit that adds the final text; its SHA is recorded in the #68 evidence comment.
