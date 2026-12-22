@@ -3,7 +3,7 @@
 This directory contains the canonical Business and Application architecture slice. The ArchiMate model and these Markdown documents are authoritative; `views/` is generated.
 
 ## Handoff and traceability
-- [Handoff contract](business-application-handoff-contract.md): technology-independent, SPEM 2.0-aligned output for architecture decision-making, technology research, and selection.
+- [Handoff contract](business-application-handoff-contract.md): technology-independent, phase-contract aligned output for architecture decision-making, technology research, and selection (#69 canonical phase contracts).
 - [Traceability matrix](business-application-traceability.md): StrictDoc UID to element/relationship mapping, including deferred and blocked items.
 - [Architecture decision-making handoff](business-application-decision-handoff.md): decision-record contract and readiness/completion criteria for the next phase.
 - [Technology research and selection evaluation plan](business-application-technology-evaluation-plan.md): evaluation dimensions and process for the following phase.

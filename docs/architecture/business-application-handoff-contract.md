@@ -16,12 +16,14 @@ Out of scope:
 - Any product, vendor, runtime, repository, or hosting choice.
 - The deferred spoken edition and the blocked quiet-day/catch-up scenario.
 
-## SPEM 2.0 alignment
-This contract follows the SPEM 2.0 distinction between specifications, processes, methods, and artifacts. It is:
-- A specification of the handoff work product and its completion criteria.
-- A process handoff from requirements and strategic intent to architecture decision-making.
-- A method for translating requirements into Business and Application elements with traceability.
-- A set of artifacts: the ArchiMate model, canonical element/relationship documents, views, and this traceability matrix.
+## Phase contract alignment (#69)
+
+This contract follows the technology-independent phase-contract format defined in `docs/architecture/canonical-phase-contract.md` (#69). It is:
+
+- A specification of the handoff work product and its completion criteria, using canonical phase-contract ports, `port_id`, `port_ref`, readiness (DoR), and completion (DoD).
+- A process handoff from requirements and strategic intent to architecture decision-making, producer-to-consumer with matching work-product ports.
+- A method for translating requirements into Business and Application elements with traceability to Stable IDs and contract revisions.
+- A set of artifacts: the ArchiMate model, canonical element/relationship documents, views, and the traceability matrix.
 
 The Archi CLI is a tooling convenience, not a technology selection. Its supported model types and view rendering are used only to maintain the model.
 
