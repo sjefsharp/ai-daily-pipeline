@@ -75,7 +75,7 @@ Completion: implementer acknowledges receipt of all required ports and exact rev
 | build report | Required | Isolated workspace build outcome, exact revision, artifacts. |
 | test results | Required | Deterministic check outputs; exit codes explicit. |
 | edition artifacts | Required | Readable edition and index; no unverified claims. |
-| isolated workspace state | Optional | Clean checkout before build; used for reproducibility. |
+| internal technical audit | Required | First-slice internal technical audit for the edition; separate from public content; contains traceable sources, limitations, uncertainty, and unresolved items per `ADIQ-FUNC-007`. |
 
 Readiness: required ports present; required checks ran; results are explicit (`pass`/`fail`/`unverified`/`not assessable`).
 Completion: separate review record exists; gate verdict recorded; no missing required port.
@@ -87,10 +87,10 @@ Completion: separate review record exists; gate verdict recorded; no missing req
 | separate review note | Required | Independent review result and scope; same-model self-review is not independent validation. |
 | gate results record | Required | One gate result per gate: `pass`/`fail`/`unverified`/`not assessable`. |
 | verdict | Required | Release go/no-go with rationale; a critical known defect or unverifiable live URL blocks release. |
-| consumer receipt | Required at release | Consumer ID, ports, exact revisions/digests, readiness/completion statement, evidence IDs, verification results, independent review, human approval where required, blockers, waiver/deferral, receipt ID/digest, consumer acknowledgment. |
+| consumer receipt status | Required | Consumer ID and status: actual consumer receipt if acknowledged, or an explicit pending reason if the consumer has not yet consumed the handoff. Pending reason is status information only; it is not release approval and not a substitute for the receipt at completion. |
 
 Readiness: review result pass; no unresolved finding; required approvals recorded.
-Completion: deployment record and live check exist; previous version and tested rollback path preserved.
+Completion: review verdict and consumer receipt status are recorded; deployment record and live check are Release → Operate evidence, not prerequisites for completing Review → Release.
 
 ### Release → Operate
 
@@ -115,8 +115,8 @@ A handoff is ready when:
 
 A handoff is complete when:
 - required outputs are produced and digest-verified;
-- the consumer receipt or an explicit pending reason is recorded;
-- dependent work requiring this handoff is permitted only after completion.
+- the consumer receipt is recorded; a pending reason is status information only for an open handoff awaiting the consumer, not a substitute for receipt at completion;
+- dependent work requiring this handoff is blocked until the consumer receipt exists.
 
 A missing required output or check at completion is `unverified`/`fail`, not PASS. An optional absent port must be declared and cannot be treated as required.
 
