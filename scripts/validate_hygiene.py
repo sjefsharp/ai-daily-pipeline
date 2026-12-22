@@ -188,27 +188,36 @@ for adr in adr_files:
     text = adr.read_text(encoding="utf-8")
     check("## Boundary and traceability" in text, f"{adr.name} is missing the Boundary and traceability section.")
     for label in required_adr_labels:
-        check(re.search(rf"^- {re.escape(label)}\s", text, re.MULTILINE) is not None, f"{adr.name} is missing {label}")
+        prefix = f"- {label}"
+        found = any(line.startswith(prefix) for line in text.splitlines())
+        check(found, f"{adr.name} is missing {label}")
 
     # ADR boundary validation: combined status, missing trace, unauthorized publishing
-    scope_match = re.search(r"^- Scope status:\s*(.+)$", text, re.MULTILINE)
-    if scope_match:
-        scope_val = scope_match.group(1).strip()
-        if " and " in scope_val and ";" not in scope_val:
-            n = len([s for s in re.split(r"\s+and\s+", scope_val) if s.strip()])
-            if n > 1:
-                check(False, f"{adr.name} has combined scope status ({scope_val}); exactly one required.")
-    req_match = re.search(r"^- Requirement refs:\s*(.+)$", text, re.MULTILINE)
-    model_match = re.search(r"^- Model refs:\s*(.+)$", text, re.MULTILINE)
-    strat_match = re.search(r"^- Strategic refs:\s*(.+)$", text, re.MULTILINE)
-    if req_match and model_match and strat_match:
-        vals = {req_match.group(1).strip().lower(), model_match.group(1).strip().lower(), strat_match.group(1).strip().lower()}
+    def find_adr_line(text, label):
+        prefix = f"- {label}:"
+        for line in text.splitlines():
+            if line.startswith(prefix):
+                return line[len(prefix):].strip()
+        return None
+
+    scope_val = find_adr_line(text, "Scope status")
+    if scope_val and " and " in scope_val and ";" not in scope_val:
+        n = len([s for s in scope_val.split(" and ") if s.strip()])
+        if n > 1:
+            check(False, f"{adr.name} has combined scope status ({scope_val}); exactly one required.")
+
+    req_val = find_adr_line(text, "Requirement refs")
+    model_val = find_adr_line(text, "Model refs")
+    strat_val = find_adr_line(text, "Strategic refs")
+    if req_val is not None and model_val is not None and strat_val is not None:
+        vals = {req_val.lower(), model_val.lower(), strat_val.lower()}
         none_vals = {"none", "none/deferred", "not modeled/deferred", "not modeled", "deferred"}
         if vals <= none_vals:
             check(False, f"{adr.name} has no requirement/model/strategic trace (all None/deferred).")
-    pub_match = re.search(r"^- Publish boundary:\s*(.+)$", text, re.MULTILINE)
-    if pub_match and "none for the scheduled" not in pub_match.group(1).strip().lower():
-        check(False, f"{adr.name} declares external publishing ({pub_match.group(1).strip()}); must be 'none for the scheduled table' unless separately authorized.")
+
+    pub_val = find_adr_line(text, "Publish boundary")
+    if pub_val is not None and "none for the scheduled" not in pub_val.lower():
+        check(False, f"{adr.name} declares external publishing ({pub_val}); must be 'none for the scheduled table' unless separately authorized.")
 
 audio_adr = adr_dir / "adr-010-audio-newsletter-multisurface.md"
 if audio_adr.exists():
