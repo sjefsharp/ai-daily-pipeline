@@ -181,7 +181,7 @@ Findings and dispositions:
 
 1. **Blocking — §9 contained placeholders** for reviewer, date, scope, result, and findings, so WP-64-C was not satisfied. Disposition: this section is completed with the review results; the record was not treated as complete while placeholders remained.
 2. **Major — P6 emitted "recording: complete"**, which is not a permitted gate result under ADIQ-FUNC-008 (exactly one of PASS, FAIL, UNVERIFIED, NOT_ASSESSABLE per gate). Disposition: P6 now emits `PASS` only for the conflict-recording work and `NOT_ASSESSABLE` for the quiet-day design/verification gate.
-3. **Major — §8 claimed the post-change tree contained only this record and omitted the commit SHA.** Disposition: §8 now records the concurrent #65 changes, excludes them from this record's change set, and moves the final commit SHA to the issue #64 evidence comment so the document is not self-referential.
+3. **Major — §8 claimed the post-change tree contained only this record and omitted the commit SHA.** Disposition: §8 now records the concurrent #65 changes, excludes them from this record's change set, and reports the commit SHA in the coordinator return rather than embedding it, so the document is not self-referential.
 4. **Major — issue-specific claims** (#39 body/state/timestamps/comments, #23 sub-issues) were not backed by a cited source. Disposition: §8 item 8 records the `gh`/GraphQL read-backs and their outputs.
 5. **Minor — P2 omitted DQ-002's "no catch-up in the first slice" and "later only if separately authorized".** Disposition: P2 now states both conditions.
 
