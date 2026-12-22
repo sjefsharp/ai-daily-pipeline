@@ -10,7 +10,7 @@ Date: 2026-12-22
 
 Baseline revision: `f9b889a6cffdb972c990dc427d0f44219b2f635e` (main, PR #57)
 
-Document revision: introduced by the producer commit. The commit SHA is recorded in the handoff record and in the issue #65 evidence comment.
+Document revision: prior content revision `25f827219f3cbb00a8e97d3148df90ae67b1974c` on branch `chore/release-scheduling-authority-65`. This correction commit records the review 1 findings and the corrected boundary. Review 2 and the final status are added in a later commit.
 
 ## Purpose
 
@@ -43,7 +43,7 @@ A gate result is exactly one of `pass`, `fail`, `unverified`, or `not assessable
 | Path or state | May do | Must not do | External publication | Live verification | Authorization and evidence |
 |---|---|---|---|---|---|
 | Scheduled generation at the fixed 05:00 Europe/Amsterdam boundary | Run the fixed schedule; generate the approved existing three UTF-8 Markdown products and `index.md` for the full product state; record run, stage, and gate outcomes; inventory files. | Create new daily file types or extra daily artifacts beyond the approved product set; publish externally; change the schedule, enabled state, or notification/email settings; fabricate content or gate results; claim Published or Verified. | None. | None by itself. A separate live check is required. | `ADIQ-NFR-001`, `ADIQ-FUNC-006`, `ADIQ-CON-001`. The schedule remains as configured. Any future task change needs a full snapshot, change only authorized fields, read back, and report discrepancies. |
-| CI or GitHub-hosted validation | Clean checkout; build; deterministic checks for build, structure, links, accessibility basics, hygiene, and commit conventions; preview build or deployment to a non-live preview as part of the release path when a preview target exists; produce evidence and artifacts. | Publish to live; use the scheduled generation as a substitute for release; change schedules or systems; print secrets; run untrusted code on a persistent self-hosted runner. | None to live. Preview only when a preview target exists and the preview step is in the release path. | CI may check a preview URL. That is preview verification, not live verification. | `ADIQ-NFR-001`, `ADIQ-NFR-002`, `ADIQ-CON-001`, `ADIQ-CON-002`; ADR-006 and ADR-008. GitHub-hosted runners are primary. |
+| CI or GitHub-hosted validation | Clean checkout; build; deterministic checks for build, structure, links, accessibility basics, hygiene, and commit conventions; preview build or deployment to a non-live preview as part of the release path; produce evidence and artifacts. | Publish to live; use the scheduled generation as a substitute for release; change schedules or systems; print secrets; run untrusted code on a persistent self-hosted runner. | None to live. Preview only as part of the release path; if no preview target exists, the release is blocked without a recorded waiver. | CI may check a preview URL. That is preview verification, not live verification. | `ADIQ-NFR-001`, `ADIQ-NFR-002`, `ADIQ-CON-001`, `ADIQ-CON-002`; ADR-006 and ADR-008. GitHub-hosted runners are primary. |
 | Authorized release | Deploy to preview, verify the preview, then deploy the validated artifact to the live target unless a written owner waiver replaces the preview step; record the deployment; keep the previous version and a tested rollback path. | Release without validation and review; let the scheduled task or CI publish autonomously; skip authorization; hide changes. | Yes, only here. | Release record plus a separate live check. | Explicit owner authorization, manual or separately scheduled, with approver, date, and scope. Release runbook and deployment record. |
 | Live verification | Read the live URL or feed after publication; record HTTP status, content or hash, timestamp, and revision; check rollback when needed. | Infer verification from generation, CI, or deploy success; claim Verified without a live check; change production without authorization. | No. | This is the check. | The release record for context. Read-only check; no production change. |
 | Rollback | Restore the previous version or a documented rollback path; record before and after; verify live. | Roll back without authorization; leave the rollback unrecorded; claim Verified before the post-rollback check. | Yes, it restores the live target. | Required after rollback. | Separate incident or rollback authorization and runbook. |
@@ -52,7 +52,7 @@ A gate result is exactly one of `pass`, `fail`, `unverified`, or `not assessable
 
 Interpretation status: the scheduled-generation row is active only for the reading that combines `ADIQ-NFR-001` with `ADIQ-FUNC-006`. `ADIQ-FUNC-006` requires exactly the existing three daily UTF-8 Markdown products and `index.md` for the full product state. On that reading, the scheduled task may generate the approved existing product set but must not create new daily file types or extra daily artifacts. A stricter reading, under which "no new daily files" means no file creation at all, is not approved. It conflicts with `ADIQ-FUNC-001` and `ADIQ-FUNC-006`, so it is blocked pending owner clarification. The row must not be cited as proof that file creation is prohibited in every case.
 
-Preview is a required pre-release step for a live release under charter stage 7. It may be waived only by a written owner waiver that records the reason and scope. A waiver does not make live release autonomous and does not replace the live verification.
+Preview is a required pre-release step for a live release under charter stage 7. It may be waived only by a written owner waiver that records the reason and scope. If no preview target exists, a live release is blocked unless the owner records that waiver. A waiver does not make live release autonomous and does not replace the live verification.
 
 ## Requirement references
 
@@ -116,7 +116,7 @@ Producer: issue #65 worker, release and scheduling authority reconciliation, ver
 
 Consumer: release operator and implementation engineer, with the CI owner, for charter stage 7 Release and stage 6 Verification and validation, version 1.0
 
-Status: draft pending separate review and recorded checks. It becomes ready for consumer receipt only when the checks pass and the review result is pass with no unresolved finding. The issue is not closed. Consumer receipt is pending until a consumer uses or declines the handoff.
+Status: blocked pending correction and re-review. It becomes ready for consumer receipt only after review 2 passes with no unresolved finding and the checks pass. The issue is not closed. Consumer receipt is pending until a consumer uses or declines the handoff.
 
 ### Producer output
 
@@ -172,26 +172,23 @@ Negative-path test: remove the review record or mark `ADIQ-NFR-003` approved. Th
 
 ## Review and consumer receipt
 
-Reviewer: `<reviewer name or agent>`
+Review 1: codex independent review of content revision `25f8272`, dated 2026-12-22. Verdict: fail.
 
-Review date: `<date>`
+1. Major — line 46 made CI preview conditional on a preview target existing, which left an exception beyond the written owner waiver required by lines 47 and 55 and the charter's preview requirement. Correction: preview is mandatory for a live release; a written owner waiver is the only exception; if no preview target exists, the release is blocked without a recorded waiver.
+2. Major — the header did not record the exact content commit SHA. Correction: content revision `25f827219f3cbb00a8e97d3148df90ae67b1974c` is recorded in the header; this section and the status below are review metadata added in a later commit.
+3. Major — the review, receipt, and learning fields were placeholders. Correction: this section records review 1; review 2 and the final status are added after the corrections are committed.
+4. Major — the handoff status "draft pending separate review" did not reflect the concluded fail result. Correction: the status is `blocked pending correction and re-review` until review 2 passes.
 
-Review scope: read-only review of this document against the charter, the ADR contract, ADR-002, ADR-006, ADR-008, the requirements baseline, and `decisions.md`. The reviewer did not edit the document.
-
-Review result: `<pass, fail, unverified, or not assessable>`
-
-Findings: `<none, or list each finding with severity and resolution>`
+Review 2: pending. It will be recorded after the corrections are committed. The handoff status remains `blocked pending correction and re-review` until review 2 passes with no unresolved finding.
 
 Consumer: release operator and implementation engineer, with the CI owner.
 
-Consumer receipt: `<receipt name, date, scope, and any accepted deviation>` or `<reason pending>`.
+Consumer receipt: pending. Reason: no consumer has consumed this artifact yet. The first consumer is the release runbook or CI owner when the runner slice is implemented. This is a documentation and authority record, not an executable release.
 
-If the review result is not pass, the document returns to the producer for correction. No consumer receipt is issued, and issue #65 remains open.
+If the final review result is not pass, the document returns to the producer for correction. No consumer receipt is issued, and issue #65 remains open.
 
 ## Learning disposition
 
 Durable lesson: when a requirement says "no new daily files" while another requires daily generation, reconcile both against the approved product set and record the interpretation. Check each UID's status before citing it; a proposed or blocked UID is not approved for design or verification. This issue produced both lessons and applied them in the reference audit, the boundary table, and the negative path.
 
-Mechanism: `<skill update or no skill change, with the skill path and diff/check results>`
-
-If no durable lesson exists, record why. Here the lesson is durable because it changes how requirement citations and boundary claims are checked, not just how this document was written.
+Mechanism: no skill change. The lesson is project-specific to the release and scheduling boundary and to the `ADIQ-NFR-001`/`ADIQ-FUNC-006` reconciliation. A generic skill update would duplicate existing guidance in `strategic-architecture-motivation` and `software-factory-meta`. No skill diff was produced. The durable lesson is recorded here for the coordinator's learning disposition.
