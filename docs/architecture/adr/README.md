@@ -18,6 +18,7 @@ Research current options first, compare them against explicit criteria, then rec
 - [ADR-008: Self-hosted runner, homelab automation, and CI/CD orchestration](adr-008-self-hosted-runner-homelab-cicd.md)
 - [ADR-009: Managed data platform: Neon vs Supabase](adr-009-managed-data-neon-supabase.md)
 - [ADR-010: Audio newsletter and multi-surface delivery](adr-010-audio-newsletter-multisurface.md)
+- [ADR-011: Retire SPEM as normative dependency; adopt existing technology-independent phase contracts](adr-011-retire-spem-adopt-phase-contracts.md)
 - [Research log](research-log.md)
 - [MADR/ADR template](template.md)
 - [Business/Application to ADR contract](../business-application-to-adr-contract.md): scope statuses, required ADR boundary section, publish/runner/key rules, and cascading verification.
@@ -36,6 +37,7 @@ Research current options first, compare them against explicit criteria, then rec
 | ADR-008 | `operational/CI` GitHub-hosted primary | Self-hosted `optional/future` fallback/exception |
 | ADR-009 | `first-slice` Git + SQLite; Neon/Supabase `optional/future` | Local mode must not require hosted services |
 | ADR-010 | `deferred` audio | No audio generation or external publish by the scheduled task |
+| ADR-011 | `operational/CI` internal process/method | SPEM retired as normative; phase contracts canonical; #110 migration verification |
 
 ## Status rule
 

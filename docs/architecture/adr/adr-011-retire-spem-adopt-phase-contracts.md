@@ -1,8 +1,8 @@
 # ADR-011: Retire SPEM as normative dependency; adopt existing technology-independent phase contracts
 
-- Status: proposed — exact ADR and scope changes await owner approval; the retirement direction was owner-approved in #108 on 2026-12-22.
+- Status: accepted — owner approval recorded in issue #109 on 2026-12-22; the retirement direction was owner-approved in #108 on 2026-12-22.
 - Date: 2026-12-22
-- Decision-makers: `sjefsharp` (owner/decider); direction approved in #108, exact ADR text pending owner approval.
+- Decision-makers: `sjefsharp` (owner/decider); direction approved in #108 and exact ADR approved in #109 on 2026-12-22.
 - Consulted: issue #58 coordinator correction, issue #108, issue #109, issue #68, issue #69, issue #112 research evidence, `docs/architecture/adr/research-log.md`.
 - Informed: programme #58, heads #60–#71, #76–#79, #85–#94, #95–#106.
 - Type: process/method, architecture dependency retirement
@@ -89,7 +89,7 @@ Normative ArchiMate 3.2 evidence: ArchiMate 3.2 specification Appendix B and Arc
 
 ## Change control
 
-Changing approved requirements, strategic intent, model content, contract ports, required/optional status, completion criteria, or evidence rules requires owner approval and re-verification. This ADR is proposed; it becomes accepted only with explicit owner approval and a change-control record. Historical references and approvals remain intact.
+Changing approved requirements, strategic intent, model content, contract ports, required/optional status, completion criteria, or evidence rules requires owner approval and re-verification. This ADR is accepted; future changes require owner approval and a change-control record. Historical references and approvals remain intact.
 
 ## Related
 
