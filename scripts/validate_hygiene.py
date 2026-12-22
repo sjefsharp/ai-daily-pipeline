@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Gate results are explicit: PASS, FAIL, UNVERIFIED, or NOT_ASSESSABLE.
+# Do not infer PASS from the absence of an error.
 errors = []
 
 
