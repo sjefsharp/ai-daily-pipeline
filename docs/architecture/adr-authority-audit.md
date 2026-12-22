@@ -162,3 +162,25 @@ No skill was created or changed. The issue is left open, so learning is deferred
 - D2: Add an ADR-008 revision-history note (v1 hosted-default with optional self-hosted at `062ac12`/`d9a3738`; v2 clarification/tightening to hosted-primary/fallback-only at `81a21f6`/`dbe52f4`) and correct the ADR index title. This resolves F2 without changing the decision or status.
 - D3: Decide whether to add a hygiene/change-control check for status/authority/approval evidence (F3). Do not change the validator as part of this issue without owner approval.
 - D4: Leave merged PR #54/#56 summaries as historical; use this audit and the current ADR/index text for current truth (F5). If an annotation is wanted, record it in #66 rather than rewriting merged history.
+
+## 13. Coordinator closure receipt
+
+Coordinator: `sjefsharp` (coordinator for programme #58)
+Receipt date: 2026-12-22
+Closure: issue #66 closed with evidence. The audit records explicit unresolved owner decisions F1-F4; it does not claim per-ADR owner approval that does not exist.
+
+Verification:
+- Merged `chore/programme-58-records` contains this record and the #64/#65 records.
+- `python3 scripts/validate_hygiene.py`: PASS.
+- `python3 scripts/render_views_en.py --model model/architecture.archimate --out views --check`: PASS.
+- `git diff --check`: clean.
+- `pnpm run lint:commits:last`: PASS.
+- Independent review: Codex review rounds corrected v1/v2 runner facts, ADR-002 secrets boundary, and cross-ADR runner scope; final review was clean. Worker and Codex passes are recorded in §10; the coordinator consumes the handoff here.
+
+Acceptance and handoff:
+- Acceptance evidence: §1–§12. AC1 is partial but satisfies the issue's allowance for an explicit unresolved decision and confirmation plan: 10/10 ADRs have asserted authority and a confirmation path; 0/10 have independent per-ADR owner approval evidence. AC2 met (H1-H4 ports/readiness/completion/evidence/blockers). AC3 pass with consumer receipt coordinator-verified 2026-12-22.
+- Handoff H1-H4: producers ADR authors/PR metadata/worker/hygiene validator; consumers this audit, the coordinator, and the repository hygiene/contract. Coordinator consumed the handoff and verified matching ports, exact revisions, blockers, negative paths, and review records. Consumer receipt: coordinator-verified 2026-12-22.
+- Learning disposition: no skill change. Durable lessons recorded here. No `/learn` or `/refine` was needed for closure.
+- Pending owner decisions: D1 ratify ADR authority or amend; D2 add ADR-008 revision history and correct the index title; D3 decide on an authority/change-control hygiene check; D4 leave merged PR summaries historical. These remain recorded; the closure does not resolve them.
+
+Issue closure: #66 closed 2026-12-22 with `status:done` after this receipt.

@@ -224,3 +224,25 @@ Rationale: the reconciliation produced a durable procedure — closure claims mu
 ## 11. Change control
 
 This record changes no requirement, status, source trace, acceptance criterion, scope, or deferral. It is an evidence/reconciliation record. If the owner adopts the §4 correction or approves a charter exception/amendment, that is a change-control event with approver, date, rationale, and a re-run of the handoff and StrictDoc audit.
+
+## 12. Coordinator closure receipt
+
+Coordinator: `sjefsharp` (coordinator for programme #58)
+Receipt date: 2026-12-22
+Closure: issue #64 closed with evidence; the quiet-day design/verification gate remains `NOT_ASSESSABLE` because the charter exception/amendment does not exist. No quiet-day result is invented.
+
+Verification:
+- Merged `chore/programme-58-records` contains this record and the #65/#66 records.
+- `python3 scripts/validate_hygiene.py`: PASS.
+- `python3 scripts/render_views_en.py --model model/architecture.archimate --out views --check`: PASS.
+- `git diff --check`: clean.
+- `pnpm run lint:commits:last`: PASS.
+- Independent review: Codex Review 7 PASS, no findings, recorded in §9.
+
+Acceptance and handoff:
+- Acceptance evidence: §1–§11; exact pending decision in §2; #39 correction proposed, not applied; #39 remains closed and historical.
+- Handoff `HLR-64-001`: producer DQ-005/DQ-002 + requirements artifact at `b9ee075`; consumer this record, then #67/downstream. Coordinator consumed the handoff and verified the port/status/blocker/readiness/completion/evidence fields. Consumer receipt: coordinator-verified 2026-12-22.
+- Learning disposition: skill refinement of `github-issue-interaction` (3 lines added; 135 lines; all 11 sections intact; regression re-read clean).
+- Pending owner decisions: owner-approved charter exception/amendment for quiet-day design/implementation/verification; owner decision on the #39 correction. Both remain recorded; neither is treated as approved.
+
+Issue closure: #64 closed 2026-12-22 with `status:done` after this receipt.

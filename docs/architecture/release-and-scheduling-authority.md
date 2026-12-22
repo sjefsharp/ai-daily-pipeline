@@ -192,3 +192,25 @@ If the final review result is not pass, the document returns to the producer for
 Durable lesson: when a requirement says "no new daily files" while another requires daily generation, reconcile both against the approved product set and record the interpretation. Check each UID's status before citing it; a proposed or blocked UID is not approved for design or verification. This issue produced both lessons and applied them in the reference audit, the boundary table, and the negative path.
 
 Mechanism: no skill change. The lesson is project-specific to the release and scheduling boundary and to the `ADIQ-NFR-001`/`ADIQ-FUNC-006` reconciliation. A generic skill update would duplicate existing guidance in `strategic-architecture-motivation` and `software-factory-meta`. No skill diff was produced. The durable lesson is recorded here for the coordinator's learning disposition.
+
+## 11. Coordinator closure receipt
+
+Coordinator: `sjefsharp` (coordinator for programme #58)
+Receipt date: 2026-12-22
+Closure: issue #65 closed with evidence; the release remains unperformed and no publication claim is made.
+
+Verification:
+- Merged `chore/programme-58-records` contains this record and the #64/#66 records.
+- `python3 scripts/validate_hygiene.py`: PASS.
+- `python3 scripts/render_views_en.py --model model/architecture.archimate --out views --check`: PASS.
+- `git diff --check`: clean.
+- `pnpm run lint:commits:last`: PASS.
+- Independent review: Codex Review 2 PASS with no unresolved finding (one reviewer-side `node_modules` nit, not a document finding).
+
+Acceptance and handoff:
+- Acceptance evidence: §1–§10; AC-1/2/3 pass; AC-3's consumer receipt is recorded here as coordinator-consumed 2026-12-22, with the pending reason preserved for any later actual release-runbook or CI-owner use.
+- Handoff `HLR-65-001`: producer issue #65 worker; consumer release operator/implementation engineer/CI owner, with the CI owner. Coordinator consumed the handoff and verified the states, boundary table, requirement references, readiness/completion, blockers, and negative path. Consumer receipt: coordinator-verified 2026-12-22.
+- Learning disposition: no skill change; durable lessons recorded here. No project-specific skill update was produced.
+- Pending owner decisions: none for closure. Release, schedule, credential, production, and external-publication actions remain separately authorized; `ADIQ-NFR-003` remains blocked.
+
+Issue closure: #65 closed 2026-12-22 with `status:done` after this receipt.
