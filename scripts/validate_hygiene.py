@@ -188,7 +188,33 @@ for adr in adr_files:
     text = adr.read_text(encoding="utf-8")
     check("## Boundary and traceability" in text, f"{adr.name} is missing the Boundary and traceability section.")
     for label in required_adr_labels:
-        check(re.search(rf"^- {re.escape(label)}", text, re.MULTILINE) is not None, f"{adr.name} is missing {label}")
+        check(re.search(rf"^- {re.escape(label)}\s", text, re.MULTILINE) is not None, f"{adr.name} is missing {label}")
+
+    # ADR boundary validation: combined status, missing trace, unauthorized publishing
+    scope_match = re.search(r"^- Scope status:\s*(.+)$", text, re.MULTILINE)
+    if scope_match:
+        scope_val = scope_match.group(1).strip()
+        # Combined status: multiple co-equal statuses joined by " and " (not "; " which separates
+        # primary status from qualifiers). Example: "first-slice and deferred and operational/CI".
+        if " and " in scope_val and ";" not in scope_val:
+            status_count = len([s for s in re.split(r"\s+and\s+", scope_val) if s.strip()])
+            if status_count > 1:
+                check(False, f"{adr.name} has combined scope status ({scope_val}); exactly one required.")
+    req_match = re.search(r"^- Requirement refs:\s*(.+)$", text, re.MULTILINE)
+    model_match = re.search(r"^- Model refs:\s*(.+)$", text, re.MULTILINE)
+    strat_match = re.search(r"^- Strategic refs:\s*(.+)$", text, re.MULTILINE)
+    if req_match and model_match and strat_match:
+        req_val = req_match.group(1).strip().lower()
+        model_val = model_match.group(1).strip().lower()
+        strat_val = strat_match.group(1).strip().lower()
+        none_vals = {"none", "none/deferred", "not modeled/deferred", "not modeled", "deferred"}
+        if req_val in none_vals and model_val in none_vals and strat_val in none_vals:
+            check(False, f"{adr.name} has no requirement/model/strategic trace (all None/deferred).")
+    pub_match = re.search(r"^- Publish boundary:\s*(.+)$", text, re.MULTILINE)
+    if pub_match:
+        pub_val = pub_match.group(1).strip().lower()
+        if "none for the scheduled" not in pub_val:
+            check(False, f"{adr.name} declares external publishing ({pub_val}); must be 'none for the scheduled table' unless separately authorized.")
 
 audio_adr = adr_dir / "adr-010-audio-newsletter-multisurface.md"
 if audio_adr.exists():
