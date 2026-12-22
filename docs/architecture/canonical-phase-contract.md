@@ -47,11 +47,24 @@ The record is flat and technology-independent. It references ArchiMate element/r
 | Field | Required/optional | Owner | Revision/digest | Rules |
 |---|---|---|---|---|
 | `ports.needs` | Required (default none) | Contract owner | Exact relative paths + source digest | Every need must exist as a regular input or be produced by an admitted predecessor. No globs, no duplicates or case collisions, no `.git`/`.apm`/package directories (#112 §4.1). |
-| `ports.produces` | Required | Contract owner | Exact relative paths + output digest | Required. Every produce unique, non-overlapping, no overlap with inputs/contracts; size and file limits per tooling (APMX: each output ≤ 4 MiB, total ≤ 16 MiB, ≤ 16 files). |
+| `ports.produces` | Required | Contract owner | Exact relative paths + output digest | Required. Every produce unique and non-overlapping with other produces; no overlap with inputs/contracts except the revision-qualified contract-artifact exception below; size and file limits per tooling (APMX: each output ≤ 4 MiB, total ≤ 16 MiB, ≤ 16 files). |
 
 Ports are matched between consumer needs and producer produces by exact path and digest, not by name or mtime (#112 §6.1 exact-byte lineage).
 
 The `ports` object itself is mandatory; `needs` may be empty (default none); each listed need carries `required: true|false`; optional needs are not required for `pass`, but their absence must be declared and cannot be treated as required. `produces` must contain at least one required produce; optional produces may be deferred only with an authorized waiver/deferral and never waive required ports, checks, approval or receipt. A handoff cannot have only optional produces.
+
+Per-port fields and stable identity: every `ports.needs` and `ports.produces` entry is a port object with:
+
+| Field | Required/optional | Rules |
+|---|---|---|
+| `port_id` | Required | Stable string unique within the contract; never inferred from path, name or mtime; used for consumer matching and later revocation/change tracking. |
+| `path` | Required | Repository-relative regular-file path; no globs, duplicates or case collisions; must resolve at admission. |
+| `required` | Required | `true` or `false` for every port; optional needs may be absent only when declared; optional produces need waiver/deferral. |
+| `source_digest` / `output_digest` | Required | sha256 of exact bytes; baseline/stale rules in §3.4 apply; path replacement changes identity. |
+
+Matching is by `port_id` when both sides carry it; a record without a `port_id` is invalid/blocked, not silently matched by path. A missing required port is `blocked`/`unverified`; an optional absent port must be declared and cannot be treated as required.
+
+Exception for contract artifacts: an approved handoff may list a contract artifact as both input and output only when it records the prior and new revisions and the consumer receipt checks both; otherwise overlap with inputs/contracts is prohibited. This exception is limited to contract artifacts, not arbitrary outputs.
 
 ### 3.4 Revision identity
 | Field | Required/optional | Notes |
@@ -129,19 +142,23 @@ APMX v0.8.0 is compared as evidence; it is not adopted, installed, or executed h
 ## 5. Reconciliation of existing handoffs
 Existing handoffs are reconciled to the canonical record without invalidating IDs, without duplicating StrictDoc requirements or ArchiMate semantics, and without new ArchiMate element types or invented relations (#109: no new model element type; current model 42 elements / 45 relationships; motivation 18 elements / 9 relationships).
 
+B-68-1 remains an architecture blocker: #109's architecture decision is not recorded/approved. This document may be drafted as a proposal; finalizing or consuming new phase-contract semantics requires #109 approval. The APMX adapter decision does not resolve B-68-1 and is not an architecture approval.
+
 | Existing handoff | ID | Ports preserved | Canonical mapping | Action |
 |---|---|---|---|---|
 | Strategic model → StrictDoc baseline | `HANDOFF-STRAT-REQ-001` | needs: `docs/strategy/*`, model motivation slice; produces: `ai-daily-intelligence-requirements.md`, `traceability.md` | §3 identity/ports/verification; owner `sjefsharp`, approved 2026-12-21 | Carry as-is; ADIQ-NFR-003 carried as blocker (proposed/blocked); ADIQ-FUNC-011 as deferred |
 | Business/Application model → architecture decision-making | `docs/architecture/business-application-handoff-contract.md` | model, canonical docs, views, traceability matrix as outputs | producer/consumer/readiness/completion map to §3 | Reconcile field names; IDs unchanged |
 | Decision record contract | `docs/architecture/business-application-decision-handoff.md` | `decision_id`, `date`, `status`, `owner`, `approver`, `scope` | `human_approval` + `independent_review` mapping | Keep decision record format; add consumer receipt requirement |
-| Business/Application → ADR contract | `docs/architecture/business-application-to-adr-contract.md` | scope statuses (`first-slice`, `deferred`, `optional/future`, `operational/CI`, `out-of-scope`) + boundary section | `verification` rules + `blockers` + `deferred` | Keep; scope statuses become contract status vocabulary |
+| Business/Application → ADR contract | `docs/architecture/business-application-to-adr-contract.md` | scope statuses (`first-slice`, `deferred`, `optional/future`, `operational/CI`, `out-of-scope`) + boundary section | `verification` rules + `blockers` + `deferred` | Keep; scope statuses remain a separate field/extension, not contract status vocabulary; contract status remains `proposed`/`approved`/`blocked`/`superseded` |
 
 Rules observed: no IDs invalidated; no StrictDoc UID duplicated; no ArchiMate relationship added (proposed Work Package/Deliverable/Contract additions remain proposed only, #112 §5.4, not applied); generated views are derived artifacts, not sources of truth; links from model IDs to contract records only (#69 architecture correction).
 
 ## 6. Demonstration
 
 ### 6.1 Compatible representative handoff — `HANDOFF-STRAT-REQ-001` as a canonical record
-This is the existing approved handoff from the ArchiMate motivation/strategy model to the StrictDoc requirements baseline, restated as one canonical record. No IDs or approvals are changed.
+This is the existing approved handoff from the ArchiMate motivation/strategy model to the StrictDoc requirements baseline, restated as one canonical record. No IDs or approvals are changed. This is a schematic structure example, not a complete handoff record; exact paths, digests, receipts and revision values must be supplied before admission, and dependent work is not permitted from this example alone.
+
+Needs inventory (no globs): `docs/strategy/mission.md`; `docs/strategy/vision.md`; `docs/strategy/goals/readable-and-spoken-independence.md`; `docs/strategy/goals/make-ai-developments-understandable.md`; `docs/strategy/goals/publish-one-edition-per-scheduled-day.md`; `docs/strategy/drivers/reader-needs-accessibility-and-standalone-clarity.md`; `docs/strategy/drivers/publication-timing-governs-news-eligibility.md`; `docs/strategy/drivers/evidence-and-traceability-required.md`; `docs/strategy/principles/vendor-neutral-news-judgment.md`; `docs/strategy/principles/evidence-before-claims.md`; `docs/strategy/principles/accessible-and-honest-statuses.md`; `docs/strategy/requirements/three-products-only.md`; `docs/strategy/requirements/novelty-gate-before-publication.md`; `docs/strategy/requirements/fixed-edition-time-and-eligibility-window.md`; `docs/strategy/constraints/no-scheduled-task-or-system-changes.md`; `docs/strategy/constraints/no-fabrication-or-unverified-pass.md`; `docs/strategy/outcomes/readers-understand-and-use-ai.md`; `docs/strategy/outcomes/engineers-can-inspect-evidence.md`; `docs/strategy/assessments/source-coverage-and-discovery-ledger-gap.md`; `docs/strategy/assessments/operational-contract-draft-status.md`; `docs/strategy/relationships/principle-vendor-neutral-judgment-influences-goal-understandable.md`; `docs/strategy/relationships/principle-evidence-before-claims-influences-requirement-novelty-gate.md`; `docs/strategy/relationships/principle-accessible-honest-statuses-bounds-constraint-no-system-changes.md`; `docs/strategy/relationships/principle-accessible-honest-statuses-bounds-constraint-no-fabrication.md`; `docs/strategy/relationships/goal-publish-one-edition-shapes-requirement-three-products.md`; `docs/strategy/relationships/driver-reader-needs-accessibility-influences-goal-readable-spoken.md`; `docs/strategy/relationships/driver-publication-timing-influences-goal-publish-one-edition.md`; `docs/strategy/relationships/driver-publication-timing-determines-requirement-fixed-edition-time.md`; `docs/strategy/relationships/driver-evidence-and-traceability-influences-goal-understandable.md`; plus `model/architecture.archimate` motivation slice.
 
 | Field | Value |
 |---|---|
@@ -149,10 +166,10 @@ This is the existing approved handoff from the ArchiMate motivation/strategy mod
 | `contract_type` | strategy→requirements phase handoff |
 | `version` / `status` | `1` / `proposed` (baseline owner-approved 2026-12-21; canonical consumer receipt pending — the baseline approval is not the handoff receipt gate) |
 | `producer` | ArchiMate motivation/strategy model (`model/architecture.archimate`) + canonical `docs/strategy` documents; 18 motivation elements (3 Goals, 3 Drivers, 2 Assessments, 3 Principles, 2 Outcomes, 3 Requirements, 2 Constraints), 9 relationships, approved Mission/Vision |
-| `consumer` | StrictDoc requirements baseline `docs/requirements/strictdoc/ai-daily-intelligence-requirements.md` + `traceability.md` |
-| `ports.needs` | `docs/strategy/{mission,vision,goals,drivers,principles,requirements,constraints,outcomes,assessments,relationships}.md`; `model/architecture.archimate` motivation slice — each by path + source digest |
-| `ports.produces` | `docs/requirements/strictdoc/ai-daily-intelligence-requirements.md`; `traceability.md` — each unique, non-overlapping, by path + output digest |
-| `revision_contract` / `revision_artifact` | sha256 of record; sha256 of produced StrictDoc sources (exact-byte, not mtime) |
+| `consumer` | StrictDoc requirements baseline `docs/requirements/strictdoc/ai-daily-intelligence-requirements.md` + `docs/requirements/strictdoc/traceability.md` |
+| `ports.needs` | explicit needs inventory in §6.1 (no globs); `model/architecture.archimate` motivation slice — each by path + source digest |
+| `ports.produces` | `docs/requirements/strictdoc/ai-daily-intelligence-requirements.md`; `docs/requirements/strictdoc/traceability.md` — each unique, non-overlapping, by path + output digest |
+| `revision_contract` / `revision_artifact` | sha256 of record; sha256 of produced StrictDoc sources (schematic; exact values to be supplied at handoff; exact-byte, not mtime) |
 | `DoR` | all source IDs/documents resolve; approved elements not relabeled/reworded; operational contract draft not treated as approved intent; all baseline requirements approved as written except `ADIQ-NFR-003`, which is a downstream blocked scope item, not a required input to this handoff |
 | `DoD` | every UID has Type, source trace, rationale, acceptance criteria, verification method, status, scope note; no duplicate UIDs; no orphan/ambiguous statements; `strictdoc export .` exits 0; model audit passes |
 | `verification` | `strictdoc export .` exit 0; source-trace audit; model audit; negative path: remove a required source trace/acceptance criterion → audit fails or unverified |
@@ -161,7 +178,7 @@ This is the existing approved handoff from the ArchiMate motivation/strategy mod
 | `consumer_receipt` | pending: the existing decision record records owner approval, not a consumer receipt; receipt ID/digest to be recorded at handoff. Until recorded, the gate is `unverified` for receipt |
 | `waiver_deferral` | `ADIQ-NFR-003` blocked (not waived); `ADIQ-FUNC-011` deferred (spoken edition, decisions.md DQ-007) — not design/verification input, not PASS |
 | `blockers` | `ADIQ-NFR-003`: downstream blocked scope item, not a handoff blocker; dependent work requiring it is blocked. No blocker affects this handoff's required ports, evidence, approval or receipt |
-| Gate result | `unverified` for the missing consumer receipt; required ports, evidence, approval and baseline checks are pass-compatible. Dependent work requiring the receipt is not permitted until it is recorded. Once recorded, re-evaluate; `ADIQ-NFR-003` remains downstream blocked and does not block this handoff |
+| Gate result | `unverified` (single gate result: missing consumer receipt). Required ports, evidence, approval and baseline checks are pass-compatible, but are not the gate result. Dependent work requiring the receipt is not permitted until it is recorded. Once recorded, re-evaluate; `ADIQ-NFR-003` remains downstream blocked and does not block this handoff |
 | Review note | No `pass` is implied while the consumer receipt is pending; dependent work requiring this handoff is blocked until receipt evidence exists |
 
 ### 6.2 Rejection case — `PC-REJ-001` (quiet-day catch-up relying on a blocked item)
@@ -186,19 +203,19 @@ A proposed handoff that would quietly deliver a catch-up/quiet-day edition by tr
 **APMX parallel rejections (#112 §4.1, §4.2):** a contract with an unknown key → `HALTED 22` `Unknown contract field: <key>`; `run` or `sandbox` → `UNPROVEN 21` `unsupported_control`; missing required `produces` → `HALTED 22`. None of these is PASS, and none permits dependent work (#112 §14.4: exit 0 is not final PASS; 21/22/23 → blocked/unverified).
 
 ## 7. Owner decision record — APMX adapter vs continued existing validation
-Full decision record: `docs/architecture/owner-decision-record-apmx-adapter.md` (standalone, for owner sign-off). Summary:
+Full decision record: `docs/architecture/owner-decision-record-apmx-adapter.md` (standalone; owner decision recorded 2026-12-22). Summary:
 
-- **Recommended position (#112 §1, not an adoption decision):** keep existing canonical phase contracts, ArchiMate model, StrictDoc baseline, validators, and CI as the default. Treat APMX v0.8.0 as a promising but incomplete contract/evidence runner prototype. If a pilot is later authorized: thin, replaceable adapter/profile behind the canonical record; optional static plan/check/replay/audit evidence only; existing contract validator remains the semantic gate; pin APMX `33f1a5e` / v0.8.0 `fae2067`; isolated read-only disposable fixture outside the repository; no model calls, no paid usage, no upstream contact, no repository mutation; existing CI trust anchor and independent reviewer retained; APMX `COMPLETE/0`, `VALID/0`, or check exit 0 is not final handoff PASS.
-- **Exact blocker:** owner `sjefsharp` has not adopted APMX and has not authorized APMX installation, runtime PoC, new dependency, or repo changes on main. #69 therefore finalizes only the canonical format decision; the APMX adapter question remains open and blocked pending a separate owner decision.
-- **Unresolved gaps recorded:** no native Hermes adapter (registry: Copilot/OpenCode/replay; Codex refused); no isolation or spend certification (`isolation: unavailable`, `spend_cap: unavailable`); harness/model recorded, not enforced; upstream #30 (package identity in receipts) and #39 (harness/model policy) open; #60 (APM 1.0.0 backend) open; repo CI has no attestation job and no `factories.signers`; unsigned local receipts are content-bound, not authenticated.
+- **Recorded position (#112 §1, not an adoption decision):** keep existing canonical phase contracts, ArchiMate model, StrictDoc baseline, validators, and CI as the default. Treat APMX v0.8.0 as a promising but incomplete contract/evidence runner prototype. If a pilot is later authorized: thin, replaceable adapter/profile behind the canonical record; optional static plan/check/replay/audit evidence only; existing contract validator remains the semantic gate; pin APMX `33f1a5e` / v0.8.0 `fae2067`; isolated read-only disposable fixture outside the repository; no model calls, no paid usage, no upstream contact, no repository mutation; existing CI trust anchor and independent reviewer retained; APMX `COMPLETE/0`, `VALID/0`, or check exit 0 is not final handoff PASS.
+- **Exact blocker:** APMX adoption is not approved; no installation, runtime PoC, new dependency, or repo changes on main; a future pilot requires separate authorization. This does not resolve B-68-1: finalizing/consuming new phase-contract semantics still requires #109 approval. #69 may close after PR #114 merge/verification; no runtime PASS or adoption is claimed.
+- **Unresolved gaps recorded:** no native Hermes adapter (registry: Copilot/OpenCode/replay; Codex refused); no isolation or spend certification (`isolation: unavailable`, `spend_cap: unavailable`); harness/model recorded, not enforced; upstream #30 (package identity in receipts) and #39 (harness/model policy) open; #60 (APM 1.0.0 backend) open; repo CI has no attestation job and no `factories.signers`; unsigned local receipts are content-bound, not authenticated; B-68-1 remains separate and pending #109.
 
 ## 8. Checks performed (static, read-only)
 - Read #69, #68 (closed), #112 body and research artifact; existing handoffs `HANDOFF-STRAT-REQ-001`, business-application-handoff-contract, business-application-decision-handoff, business-application-to-adr-contract; delivery charter; AGENTS.md; gitmoji/Conventional Commits hygiene (`scripts/validate_hygiene.py`, `commitlint.config.mjs`, CI).
-- Branch `chore/canonical-phase-contracts-69` created from `main` 932cf74; `main` unmodified; no push, no PR, no merge, no #69 closure.
+- Branch `chore/canonical-phase-contracts-69` created from `main` 932cf74; `main` unmodified; branch pushed to PR #114; no merge or #69 closure yet.
 - No install, no runtime PoC, no APMX execution, no new dependency, no repo changes on main. All runtime/APMX results in #112 remain `planned/not run` or `unverified`; none are reported as PASS.
 
 ## 9. Separate review
-Per the delivery charter, the same model reviewing its own draft is not independent validation. Codex independently reviewed the diff (`f0d9190` through `3da6df7`) and returned PASS against all eight review conditions: canonical coverage, one aggregate gate with pass requiring approved gate, APMX loss/extensions and no second metamodel, ID-preserving reconciliation, representative handoff `unverified` while receipt pending with no PASS implied, rejection case single `fail` gate, unsigned owner decision draft with no APMX adoption or runtime PASS, static read-only checks only. Separate review is complete; the #69 consumer receipt remains pending owner sign-off and coordinator verification; results recorded here.
+Per the delivery charter, the same model reviewing its own draft is not independent validation. Codex initially reviewed `f0d9190` through `3da6df7` and returned PASS against all eight review conditions. The subsequent review-thread fixes (`f8ac661` and later commits) require a fresh review; that result is recorded here. The #69 consumer receipt remains pending owner sign-off and coordinator verification; results recorded here.
 
 ## 10. Learning disposition
 No `/learn` or `/refine` was invoked; no skill file was created, patched, or deleted; no skill diff or regression was produced; no skill management mechanism ran. Reason: this is a project-specific record. No new verified reusable procedure with actual diff/check results exists in this static pass — there was no runtime execution to derive a lesson from, and claiming a slash command or inventing a lesson would violate the no-invention/no-self-approval rules (#69 execution prompt; AGENTS.md). A candidate `/refine` to `software-factory-meta` for the "COMPLETE/0 vs plan/0 vs final PASS" and "artifact DAG vs issue DAG" distinctions (#112 §6.3) is noted for coordinator decision but is not applied without a verified runtime procedure, diff, regression, and separate review.
