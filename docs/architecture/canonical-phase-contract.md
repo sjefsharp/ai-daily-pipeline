@@ -20,6 +20,10 @@ Every handoff carries exactly one gate result: `pass`, `fail`, `unverified`, or 
 
 Parse/plan/COMPLETE/command exit 0 is not PASS. APMX exit codes 20 (REJECTED), 21 (UNPROVEN), 22 (HALTED), 23 (receipt-export failure after COMPLETE) must not silently permit dependent work; missing receipt or definition mismatch is blocked/unverified, never PASS (#112 §4.2, §14.4).
 
+**Blocker scope.** A blocker blocks this handoff only when it affects a required port, required evidence, required review/approval, the consumer receipt, or the exact revision for this handoff. A downstream scope item that is blocked for a different consumer or a later stage is a recorded blocker/deferral, not a blocker for this handoff; dependent work that requires that item is separately blocked. This prevents an unrelated blocked item from making an otherwise complete handoff fail, and prevents a downstream blocked item from being used to proceed.
+
+**Check results versus gate.** Each `verification_results` entry is a check outcome. The handoff gate is the aggregate: `pass` only when every required port/check/review/approval/receipt is satisfied and no blocker affects this handoff; `fail` when a required item is missing, stale, unauthorized or rejected; `unverified` when a required item cannot be confirmed; `not assessable` only when the property is not yet applicable. Optional checks or deferred items do not block if the contract declares them optional and no unauthorized waiver/deferral applies. Missing verification for a required check is `unverified`/`fail`, not PASS.
+
 ## 3. Canonical contract record (single authoritative record)
 The record is flat and technology-independent. It references ArchiMate element/relationship IDs, StrictDoc UIDs, and APMX fields; it does not duplicate them and it is not a second contract metamodel. One normative owner per property (#112 §5.1).
 
@@ -45,6 +49,8 @@ The record is flat and technology-independent. It references ArchiMate element/r
 
 Ports are matched between consumer needs and producer produces by exact path and digest, not by name or mtime (#112 §6.1 exact-byte lineage).
 
+Each port entry carries `required: true|false`; `needs` defaults to no entries, but each listed need is required or optional as declared. Optional needs are not required for `pass`, but their absence must be declared and cannot be treated as required. `produces` must contain at least one required produce; optional produces may be deferred only with an authorized waiver/deferral and never waive required ports, checks, approval or receipt. A handoff cannot have only optional produces.
+
 ### 3.4 Revision identity
 | Field | Required/optional | Notes |
 |---|---|---|
@@ -69,6 +75,8 @@ DoR/DoD are contract-record fields, not re-stated in ArchiMate; model IDs are li
 | `verification_results` | Required at completion | One gate result per check: `pass`/`fail`/`unverified`/`not assessable`. |
 
 Negative paths must fail explicitly (e.g. remove a required source trace → audit fails or is unverified; existing HANDOFF-STRAT-REQ-001 negative path).
+
+Check results are per-check; the handoff gate is the aggregate defined in §2. A required check that is `unverified` or `fail` blocks `pass`; optional checks may be deferred with a reason and do not block if the contract declares them optional. Missing verification for a required check is `unverified`/`fail`, not PASS.
 
 ### 3.7 Independent review
 | Field | Required/optional | Notes |
@@ -142,15 +150,15 @@ This is the existing approved handoff from the ArchiMate motivation/strategy mod
 | `ports.needs` | `docs/strategy/{mission,vision,goals,drivers,principles,requirements,constraints,outcomes,assessments,relationships}.md`; `model/architecture.archimate` motivation slice — each by path + source digest |
 | `ports.produces` | `docs/requirements/strictdoc/ai-daily-intelligence-requirements.md`; `traceability.md` — each unique, non-overlapping, by path + output digest |
 | `revision_contract` / `revision_artifact` | sha256 of record; sha256 of produced StrictDoc sources (exact-byte, not mtime) |
-| `DoR` | all source IDs/documents resolve; approved elements not relabeled/reworded; operational contract draft not treated as approved intent; all baseline requirements approved as written except `ADIQ-NFR-003` |
+| `DoR` | all source IDs/documents resolve; approved elements not relabeled/reworded; operational contract draft not treated as approved intent; all baseline requirements approved as written except `ADIQ-NFR-003`, which is a downstream blocked scope item, not a required input to this handoff |
 | `DoD` | every UID has Type, source trace, rationale, acceptance criteria, verification method, status, scope note; no duplicate UIDs; no orphan/ambiguous statements; `strictdoc export .` exits 0; model audit passes |
 | `verification` | `strictdoc export .` exit 0; source-trace audit; model audit; negative path: remove a required source trace/acceptance criterion → audit fails or unverified |
 | `independent_review` | separate review of baseline at approval (2026-12-21) |
 | `human_approval` | owner `sjefsharp`, 2026-12-21, scope StrictDoc baseline as written except `ADIQ-NFR-003` |
-| `consumer_receipt` | recorded at owner approval; `ADIQ-NFR-003` blocked pending approved charter exception/amendment |
+| `consumer_receipt` | pending: the existing decision record records owner approval, not a consumer receipt; receipt ID/digest to be recorded at handoff. Until recorded, the gate is `unverified` for receipt |
 | `waiver_deferral` | `ADIQ-NFR-003` blocked (not waived); `ADIQ-FUNC-011` deferred (spoken edition, decisions.md DQ-007) — not design/verification input, not PASS |
-| `blockers` | `ADIQ-NFR-003`: quiet-day/no-qualifying-news vs at-least-two-items charter conflict; unblocked only by approved charter exception/amendment |
-| Gate result | `pass`-compatible: all required ports, evidence, approval, and receipt present; no unauthorized waiver or blocker on required items; dependent work (StrictDoc baseline) permitted |
+| `blockers` | `ADIQ-NFR-003`: downstream blocked scope item, not a handoff blocker; dependent work requiring it is blocked. No blocker affects this handoff's required ports, evidence, approval or receipt |
+| Gate result | `unverified` for the missing consumer receipt; required ports, evidence, approval and baseline checks are pass-compatible. Dependent work requiring the receipt is not permitted until it is recorded. Once recorded, re-evaluate; `ADIQ-NFR-003` remains downstream blocked and does not block this handoff |
 
 ### 6.2 Rejection case — `PC-REJ-001` (quiet-day catch-up relying on a blocked item)
 A proposed handoff that would quietly deliver a catch-up/quiet-day edition by treating `ADIQ-NFR-003` (proposed/blocked) as approved.
@@ -169,7 +177,9 @@ A proposed handoff that would quietly deliver a catch-up/quiet-day edition by tr
 | `human_approval` | none | unauthorized/missing → blocked/fail |
 | `consumer_receipt` | none | missing receipt → blocked/unverified, never PASS |
 | `waiver_deferral` | `ADIQ-NFR-003` used without charter exception | unauthorized waiver → fail/blocked |
-| Gate result | `fail` / `unverified` | missing approval, stale revision, missing receipt, missing independent review, blocked item treated as ready; dependent execution not permitted |
+| Gate result | `fail` | missing required approval and blocked item treated as ready; dependent execution not permitted |
+
+Each row is a check outcome; the single handoff gate is `fail`. Missing receipt/independent review are `unverified` check outcomes; missing approval, stale revision and blocked-item-ready are `fail` check outcomes. Do not list two handoff gate results.
 
 **APMX parallel rejections (#112 §4.1, §4.2):** a contract with an unknown key → `HALTED 22` `Unknown contract field: <key>`; `run` or `sandbox` → `UNPROVEN 21` `unsupported_control`; missing required `produces` → `HALTED 22`. None of these is PASS, and none permits dependent work (#112 §14.4: exit 0 is not final PASS; 21/22/23 → blocked/unverified).
 
