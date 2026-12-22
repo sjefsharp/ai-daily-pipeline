@@ -5,7 +5,7 @@
 - **Date:** 2026-12-22.
 - **Author:** worker for #68 (acting architect / baseline mapping).
 - **Revision inspected:** `main` at `5c7df5e` (PR #111 merged); branch `docs/lifecycle-ownership-68`.
-- **Revision:** v2, superseding v1 `5a1a2ba5a267dd911c70c9aa788221d56f07d7f4`. v1 was reviewed by an independent agent; the findings and the dispositions applied here are in §12.
+- **Revision:** v3, superseding v2 `c94dc78219ddb83f8624c53c02eaac8f2c9a1998` and v1 `5a1a2ba5a267dd911c70c9aa788221d56f07d7f4`. v1 was reviewed by an independent agent; v2 applied those findings and was reviewed again; the second review's residuals and the v3 dispositions are in §12.
 - **Status:** prepared for coordinator verification. #68 is OPEN and is not closed by this document.
 - **Sources:** issue #68 and its comments (none at read time), #58 and all three comments, #59 and its coordinator closure comment, #67 and its closure, #60, #69, #71, #87, #108, #109, #110, #112, `docs/delivery-charter.md`, `docs/architecture/business-application-handoff-contract.md`, `business-application-decision-handoff.md`, `business-application-to-adr-contract.md`, `adr-authority-audit.md`, `issue-scope-reconciliation.md`, `docs/requirements/strictdoc/handoff-contract.md` and traceability, `model/architecture.archimate`, the installed `software-factory-meta` skill and its process-component/handoff references, and the `github-issue-interaction` skill.
 - **Read method:** full issue bodies and comments via `gh issue view`; native dependency edges via GraphQL `blockedBy`/`blocking` (not prose); fresh state read-back before writing; model inventory via XML parse; checks via the repository scripts; independent review by a separate agent (Codex CLI, §12).
@@ -18,8 +18,7 @@ The owner-authorized correction on #68 (2026-12-22) says to use #109's accepted 
 Identifiers in this document are deliberately split:
 
 - `DOC-68-xx` — a document inventory index for a work product described here. It is **not** a contract port and has no normative status.
-- `P1`–`P8` — handoff review scopes for HLR-68-001. They are **not** contract ports.
-- No port ID, required/optional flag, DoR/DoD or gate rule is created by this document. Those belong to the canonical contract owner (#69) and await the accepted #109 decision.
+- No handoff scope IDs, port IDs, required/optional flags, DoR/DoD or gate rules are created by this document. Those belong to the canonical contract owner (#69) and await the accepted #109 decision. HLR-68-001 uses work-product names and the blockers listed there.
 
 The exact blocker is recorded in §9 and in HLR-68-001's blockers.
 
@@ -92,7 +91,7 @@ Publication states remain distinct from gate results: Generated → Preview → 
 - **Use:** a composition reference: a component or activity is applied inside a larger process. It is not a duplicate definition. The skill's `Process Component Use` pattern applies.
 - **Boundary:** a point where accountable ownership changes or a work product crosses between activities, and where readiness/completion could be mistaken for done. An influence relationship is not a boundary: it is a model relation, not an ownership change or a handoff with readiness/completion.
 - **Role:** a responsibility holder, not a tool. A role card states goal, inputs, tools, constraints, output schema, done condition and escalation.
-- **Work product:** a port value: something with an ID, type, producer, consumer, readiness/completion criteria and evidence. In this baseline, work products are named from existing artifacts; no new port IDs are assigned.
+- **Work product:** a named artifact with a type, a producer, a consumer, and readiness/completion criteria and evidence. In this baseline, work products are named from existing artifacts; no new port IDs or required/optional flags are assigned.
 - **Process component:** a black-box, replaceable unit with exactly one internal process and explicit required/optional work-product ports. This baseline describes existing components; it does not define new ones.
 
 ### 4.3 Product-level activities (existing model)
@@ -168,20 +167,20 @@ Replacement rule for a real component replacement (not applied here): preserve t
 
 Existing components are used, not redefined. The skill's pragmatic rule applies: contract only components with non-obvious boundaries, and keep each contract to the existing artifacts. The tables below are descriptive inventories drawn from existing canonical documents; they are not new normative contracts.
 
-| Component | Profile | Internal process | Inputs (readiness, per existing docs) | Outputs (completion, per existing docs) | Replacement |
+| Component | Profile | Internal process | Inputs (readiness, per existing docs) | Outputs (completion, per existing docs) | Re-verification |
 |---|---|---|---|---|---|
-| Intake | Factory | Turn a brief/idea into a scoped brief with acceptance criteria | Brief or news brief, audience, purpose, channel, constraints, success criteria, risks, non-goals | Brief and acceptance criteria, testable and non-goals stated | Same ports; re-verify |
-| Specification | Factory | Turn the brief into testable requirements | Brief/acceptance criteria, scope profile | Requirements baseline, traceability, DoD | Same ports; re-verify |
-| Architecture and design | Factory/Product | Structure, delivery target, data/content model, build path, UX, trade-offs | Approved requirements, constraints, strategic intent, scope | Architecture/design notes, model/docs/views, traceability | Same ports; re-verify |
-| Work breakdown | Factory | Split work into scoped, estimable, assignable, verifiable packages | Architecture/design, constraints, acceptance criteria | Work packages with inputs/outputs/dependencies/checks | Same ports; re-verify |
-| Implementation | Factory/Product | Build the minimum viable product in isolation | Approved work packages, requirements, constraints, credentials policy | Working software, build report | Same ports; re-verify |
-| Verification and validation | Factory | Deterministic checks plus separate review | Build artifact, checks, requirements/acceptance, scope | Check results, review note, gate results | Same ports; re-verify |
-| Release | Factory/Project | Preview/verify, deploy when authorized, live check, rollback | Validated artifact, target, authorization, rollback path | Deployment record, live check, rollback record | Same ports; re-verify |
-| Operate | Factory/Project | Monitor, record issues, feed lessons | Live/edition result, issues, prior run record | Operations note, next actions, feedback | Same ports; re-verify |
-| Discover and Filter News | Product | Discovery, filtering, source ledger, eligibility | Sources, rules, eligibility window, ledger | Filtered candidate set, ledger entries | Same ports; re-verify |
-| Compose and Gate Edition | Product | Compose content, apply gates, build edition | Candidates, Fact Dossier, influencing requirements (per model) | Composed/gated edition, Daily Edition realization | Same ports; re-verify |
-| Review and Approve Edition | Product | Review, audit, approve/reject with evidence | Gate Decision, Technical Audit result, composed edition (inferred) | Approval/rejection result, Evidence Audit realization | Same ports; re-verify |
-| Discovery Runner / Edition Builder / Eligibility Window / Novelty Gate / Technical Audit | Product/Application | Execute the application component behavior | Component inputs as specified in their canonical docs | Component results/services | Same ports; re-verify |
+| Intake | Factory | Turn a brief/idea into a scoped brief with acceptance criteria | Brief or news brief, audience, purpose, channel, constraints, success criteria, risks, non-goals | Brief and acceptance criteria, testable and non-goals stated | Same artifacts; re-verify |
+| Specification | Factory | Turn the brief into testable requirements | Brief/acceptance criteria, scope profile | Requirements baseline, traceability, DoD | Same artifacts; re-verify |
+| Architecture and design | Factory/Product | Structure, delivery target, data/content model, build path, UX, trade-offs | Approved requirements, constraints, strategic intent, scope | Architecture/design notes, model/docs/views, traceability | Same artifacts; re-verify |
+| Work breakdown | Factory | Split work into scoped, estimable, assignable, verifiable packages | Architecture/design, constraints, acceptance criteria | Work packages with inputs/outputs/dependencies/checks | Same artifacts; re-verify |
+| Implementation | Factory/Product | Build the minimum viable product in isolation | Approved work packages, requirements, constraints, credentials policy | Working software, build report | Same artifacts; re-verify |
+| Verification and validation | Factory | Deterministic checks plus separate review | Build artifact, checks, requirements/acceptance, scope | Check results, review note, gate results | Same artifacts; re-verify |
+| Release | Factory/Project | Preview/verify, deploy when authorized, live check, rollback | Validated artifact, target, authorization, rollback path | Deployment record, live check, rollback record | Same artifacts; re-verify |
+| Operate | Factory/Project | Monitor, record issues, feed lessons | Live/edition result, issues, prior run record | Operations note, next actions, feedback | Same artifacts; re-verify |
+| Discover and Filter News | Product | Discovery, filtering, source ledger, eligibility | Sources, rules, eligibility window, ledger | Filtered candidate set, ledger entries | Same artifacts; re-verify |
+| Compose and Gate Edition | Product | Compose content, apply gates, build edition | Candidates, Fact Dossier, influencing requirements (per model) | Composed/gated edition, Daily Edition realization | Same artifacts; re-verify |
+| Review and Approve Edition | Product | Review, audit, approve/reject with evidence | Gate Decision, Technical Audit result, composed edition (inferred) | Approval/rejection result, Evidence Audit realization | Same artifacts; re-verify |
+| Discovery Runner / Edition Builder / Eligibility Window / Novelty Gate / Technical Audit | Product/Application | Execute the application component behavior | Component inputs as specified in their canonical docs | Component results/services | Same artifacts; re-verify |
 
 Uses (composition, not duplication). `U-09`–`U-11` are runtime handoffs; the last is **inferred/unmodeled** per §4.3.
 
@@ -210,7 +209,7 @@ A Use is valid only when the producer's required outputs are ready and the consu
 | B1 | Intake → Specification | Intake editor | Brief, audience, purpose, channel, constraints, success criteria, risks, non-goals; testable acceptance criteria | Scope expansion beyond the brief; domain-rule changes | Brief exists; acceptance criteria are atomic/testable; non-goals and scope explicit; no open scope question that would change the brief | Criteria verified testable; sources/constraints recorded; brief handoff complete; no orphan items | Brief + acceptance-criteria check (atomic/testable/non-goals); intake record | None; forward edge |
 | B2 | Specification → Architecture and design | Requirements editor | Requirements baseline, statuses, source traces, acceptance criteria, verification methods, constraints, deferred/blocked items | Requirement wording changes after approval without change control | Baseline exports; every in-scope UID has type/status/trace/acceptance/verification; deferred/blocked items explicit; no approved scope question unresolved | Baseline audit passes or blocked items explicitly listed; traceability current; handoff complete | StrictDoc export exit 0 + traceability audit (per-UID fields, no duplicates/orphans); blocked list | None; forward edge |
 | B3 | Architecture and design → Work breakdown | Architect | Architecture/design notes, model, canonical docs, views, traceability, ADR boundary status where decisions arise | Technology selection outside an accepted ADR; scope expansion | Requirements/constraints stable; model validates or gaps explicit; traceability current; proposed ADRs not treated as accepted | Model/docs/views current; traceability complete for in-scope items; ADR boundary checks pass where applicable; handoff complete | Strategic-model validator strict + link/view checks + render --check + traceability current; ADR boundary check where applicable | None; forward edge |
-| B4 | Work breakdown → Implementation | Architect | Work packages with inputs, outputs, dependencies, checks, estimates/assignments, acceptance | Scope expansion; new requirements; unauthorized technology | Packages scoped and non-overlapping enough to execute; each has inputs/outputs/checks; dependencies ordered; no package needs an unapproved decision | Packages meet acceptance; no orphan work; handoff complete; implementation entry conditions met | Work-package register check (fields present, dependency order, no orphan) | None; forward edge |
+| B4 | Work breakdown → Implementation | Architect | Work packages with inputs, outputs, dependencies, checks, and acceptance | Scope expansion; new requirements; unauthorized technology | Packages are scoped enough to execute; each has inputs/outputs/checks/dependencies; dependencies ordered; no orphan package; no package needs an unapproved decision | Packages meet their stated acceptance; no orphan work; handoff complete; implementation entry conditions met | Work-package register check (fields present, dependency order, no orphan) plus per-package acceptance | None; forward edge |
 | B5 | Implementation → Verification and validation | Implementer | Working software, build report, tests/checks, change evidence, no secrets, no unauthorized changes | Claiming verification from a green build alone | Build succeeds or the failure is the result being reported; artifact is the exact revision; checks are the agreed set; no secrets/unauthorized changes | Build/test results recorded; artifact identity/revision recorded; no unrecorded external actions; handoff complete | Build log + test output + artifact revision/hash + inventory/external-action check | None; forward edge |
 | B6 | Verification and validation → Release | Reviewer | Deterministic check results, separate review, gate results, evidence gaps, blockers | Changing the artifact after review without re-review; treating a preview as published | Required checks ran with results; independent review recorded or its absence explicit; each gate has one of the four values; blockers/gaps listed | Every required gate has a result; review findings/dispositions recorded; no known critical defect unless explicitly accepted; handoff complete | Check results per gate + independent review note with findings/dispositions + defect-status check | None; forward edge |
 | B7 | Release → Operate | Release operator | Deployment/preview record, live check when authorized, rollback state, publication state | Unauthorized publishing; treating a check as a live verification | Artifact validated; target and rollback path known; authorization recorded where required; live check capability available | Deployment record matches artifact revision; live check result recorded when claimed; rollback path documented/tested; honest state (Generated/Preview/Validated/Published/Verified) | Deployment record with artifact revision + live check output + rollback test/documentation | None; forward edge |
@@ -239,7 +238,7 @@ What #109 requires before it can be accepted (from its body and acceptance crite
 
 What is deliberately not done:
 - No SPEM metamodel, no new control plane, no second normative process definition.
-- No new normative port IDs, required/optional flags, DoR/DoD or gate-result vocabulary. `DOC-68-xx` and `P1`–`P8` are document indices/review scopes only.
+- No new normative port IDs, required/optional flags, DoR/DoD or gate-result vocabulary. `DOC-68-xx` are document indices only.
 - No change to #69, #70, #71 or #87, which own or specialize contract formats. #69 is additionally blocked by #112 (APMX research, not an adoption decision).
 - No reintroduction of SPEM as a normative dependency, and no claim that the existing handoff contracts are SPEM-normative.
 - No APMX adoption, installation or runtime execution. #112 is research and explicitly not an adoption decision.
@@ -250,9 +249,9 @@ Trigger to resume the new-semantics work: the owner-approved #109 decision is re
 
 Handoff id: **HLR-68-001** (id required by #68; shaped on the `software-factory-meta` handoff template). It is a document handoff record, not a normative SPEM metamodel and not a phase contract. See §9 for why.
 
-- **Status:** draft v2, prepared for coordinator verification. It becomes `ready` only after the coordinator verifies the evidence and records the result; it is not closed by this document.
-- **Producer:** #68 worker (this record), acting architect/baseline mapping, v2. **Consumer:** #68 coordinator verification and closure, then #58 programme closure. Downstream readers (not consumers): #108/#109/#110 and #69 may reference this mapping; they do not consume it as a completed handoff. #69 is a downstream issue in the graph and is separately blocked by #112.
-- **Exact revision:** branch `docs/lifecycle-ownership-68`, base `main` `5c7df5e`; content revision is the commit that adds this v2 text. Its SHA is recorded in the #68 evidence comment after that commit. The SHA is not embedded here to avoid a self-reference paradox: a document cannot contain the SHA of the commit that adds it without a second commit that would itself change the revision. This follows the #67 convention (pin the adding commit, record the SHA in the closure/evidence receipt).
+- **Status:** draft v3, prepared for coordinator verification. It becomes `ready` only after the coordinator verifies the evidence and records the result; it is not closed by this document.
+- **Producer:** #68 worker (this record), acting architect/baseline mapping, v3. **Consumer:** #68 coordinator verification and closure, then #58 programme closure. Downstream readers (not consumers): #108/#109/#110 and #69 may reference this mapping; they do not consume it as a completed handoff. #69 is a downstream issue in the graph and is separately blocked by #112.
+- **Exact revision:** branch `docs/lifecycle-ownership-68`, base `main` `5c7df5e`; content revision is the commit that adds this v3 text. Its SHA is recorded in the #68 evidence comment after that commit. The SHA is not embedded here to avoid a self-reference paradox: a document cannot contain the SHA of the commit that adds it without a second commit that would itself change the revision. This follows the #67 convention (pin the adding commit, record the SHA in the closure/evidence receipt).
 - **Work products:**
   - `WP-68-A` profile separation (§3) — document index, not a port
   - `WP-68-B` lifecycle/activity/task/use/role/work-product/process-component mapping (§4–§7) — document index
@@ -261,40 +260,43 @@ Handoff id: **HLR-68-001** (id required by #68; shaped on the `software-factory-
   - `WP-68-E` verification evidence (§11) — document index
   - `WP-68-F` review record, consumer receipt and learning disposition (§12–§13, §15) — document index
   - `WP-68-G` negative path (§14) — document index
-- **Matching handoff records (paired producer output / consumer input).** These use the existing work-product names and types; no new port ID is assigned. A normative port ID is reserved for #69/#109.
+- **Matching handoff records (paired producer output / consumer input).** These use the existing work-product names and types; no IDs or required/optional flags are asserted. A normative port ID is reserved for #69/#109.
 
-| Producer output (id/type) | Consumer input (same id/type) | Required/optional | Readiness | Completion | Evidence |
-|---|---|---|---|---|---|
-| Brief and acceptance criteria (brief/plan) | Brief and acceptance criteria (brief/plan) | Required | Brief exists; criteria atomic/testable; non-goals/scope explicit | Criteria verified testable; sources/constraints recorded; no orphans | Brief + criteria check; intake record |
-| Requirements baseline and traceability (requirements/traceability) | Requirements baseline and traceability (requirements/traceability) | Required | Export succeeds; per-UID fields present; blocked items explicit | Baseline audit passes or blocked items listed; traceability current | StrictDoc export exit 0 + audit |
-| Architecture/design notes, model, docs, views, traceability (design/model/traceability) | Same artifacts (design/model/traceability) | Required | Model validates or gaps explicit; traceability current; ADRs not treated as accepted | Artifacts current; traceability complete in scope; ADR boundary checks pass where applicable | Model validator strict + render --check + traceability check |
-| Work packages (work plan) | Work packages (work plan) | Required | Packages scoped; inputs/outputs/checks/dependencies present; no unapproved decision | Packages meet acceptance; no orphans; entry conditions met | Work-package register check |
-| Edition draft + check results (product artifact/evidence) | Edition draft + check results (product artifact/evidence) | Required | Build succeeds or failure is the result; exact revision; agreed check set | Results recorded; revision recorded; no unrecorded external actions | Build/test logs + artifact revision/hash + inventory/external-action check |
-| Review note and gate results (review evidence/gate results) | Review note and gate results (review evidence/gate results) | Required | Checks ran with results; review recorded or absence explicit; one of four values per gate | Every required gate has a result; findings/dispositions recorded; no unaccepted critical defect | Check results + independent review note + defect-status check |
-| Deployment/preview record + live check (deployment record/verification evidence) | Same (deployment record/verification evidence) | Required when release is claimed | Artifact validated; target/rollback known; authorization where required | Record matches revision; live check recorded when claimed; rollback documented/tested; honest state | Deployment record + live check output + rollback record |
-| Operations note and next actions (operations note) | Operations note and next actions (operations note) | Required for the next cycle | Note exists; issues/lessons recorded; next baseline explicit | Note/actions recorded; feedback accepted or deferred | Operations note + register + accept-or-defer record |
+| Producer output (work product name/type) | Consumer input (same work product name/type) | Readiness | Completion | Evidence |
+|---|---|---|---|---|
+| Brief and acceptance criteria (brief/plan) | Brief and acceptance criteria (brief/plan) | Brief exists; criteria atomic/testable; non-goals/scope explicit | Criteria verified testable; sources/constraints recorded; no orphans | Brief + criteria check; intake record |
+| Requirements baseline and traceability (requirements/traceability) | Requirements baseline and traceability (requirements/traceability) | Export succeeds; per-UID fields present; blocked items explicit | Baseline audit passes or blocked items listed; traceability current | StrictDoc export exit 0 + audit |
+| Architecture/design notes, model, canonical docs, views and traceability (design/model/traceability) | Architecture/design notes, model, canonical docs, views and traceability (design/model/traceability) | Model validates or gaps explicit; traceability current; ADRs not treated as accepted | Artifacts current; traceability complete in scope; ADR boundary checks pass where applicable | Model validator strict + render --check + traceability check |
+| Work packages (work plan) | Work packages (work plan) | Packages scoped; inputs/outputs/checks/dependencies present; no unapproved decision | Packages meet acceptance; no orphans; entry conditions met | Work-package register check plus per-package acceptance |
+| Edition draft and check results (product artifact/evidence) | Edition draft and check results (product artifact/evidence) | Build succeeds or failure is the result; exact revision; agreed check set | Results recorded; revision recorded; no unrecorded external actions | Build/test logs + artifact revision/hash + inventory/external-action check |
+| Review note and gate results (review evidence/gate results) | Review note and gate results (review evidence/gate results) | Checks ran with results; review recorded or absence explicit; one of four values per gate | Every required gate has a result; findings/dispositions recorded; no unaccepted critical defect | Check results + independent review note + defect-status check |
+| Deployment/preview record and live check (deployment record/verification evidence) | Deployment/preview record and live check (deployment record/verification evidence) | Artifact validated; target/rollback known; authorization where required | Record matches revision; live check recorded when claimed; rollback documented/tested; honest state | Deployment record + live check output + rollback record |
+| Operations note and next actions (operations note) | Operations note and next actions (operations note) | Note exists; issues/lessons recorded; next baseline explicit | Note/actions recorded; feedback accepted or deferred | Operations note + register + accept-or-defer record |
 
+- **Run record:** this document plus the #68 evidence comment (commit SHA recorded there). No separate run-record artifact exists yet; that is stated as a gap rather than claimed.
 - **Readiness criteria:** full threads of #68/#58/#59/#109/#108/#110/#112 read; native edges read via GraphQL; fresh state read-back; model inventory parsed; all existing artifacts located; no owner approval inferred; no closed issue rewritten; #109 status stated as not accepted.
 - **Completion criteria:** every meaningful boundary has one owner, scope, entry/exit and a cycle check; mapping tables are populated from existing artifacts; no normative port/contract semantics are introduced; #109's not-accepted status and exact blocker are explicit; verification evidence records actual command results; the separate review result and consumer receipt (or reason pending) are recorded; learning disposition is explicit; the negative path is stated.
-- **Verification evidence:** §11 records the commands and observed outcomes, including the review run. The independent review result is in §12.
+- **Verification evidence:** §11 records the commands and observed outcomes, including the review runs. The review results are in §12.
 - **Blockers:** B-68-1 (#109 decision not accepted; exact missing item in §9) blocks new phase-contract semantics only. It does not block this baseline mapping. No blocker exists for the baseline mapping itself.
-- **Change control:** any change to a document index meaning, a paired handoff record, the #109 status, or scope is a contract change with owner approval. This document changes no issue, label, board item, model, ADR, skill, schedule, credential or production system.
-- **Replacement:** preserve ports/contract, run compatibility checks and re-verify; a contract change is a major change with owner approval. No replacement is made here.
+- **Change control:** this is a document handoff, not a contract. Changes to its scope, to the meaning of a work-product name, or to the #109 status require owner approval. No port/contract change rule is defined here. This document changes no issue, label, board item, model, ADR, skill, schedule, credential or production system.
+- **Replacement:** not applicable to a document handoff. If an underlying artifact is replaced, re-run the §11 checks and record a new revision. No replacement is made here.
 - **Consumer receipt:** **pending** — no consumer has consumed HLR-68-001. #68 is open for coordinator verification; #58 and #69 are open and #59 is CLOSED; #108–#110 do not consume it. Reason: the coordinator has not verified, and the issue is not closed. The receipt becomes coordinator-verified only after the coordinator records the result in #68.
 
 ## 11. Verification evidence (actual commands)
 
-Run on branch `docs/lifecycle-ownership-68` against base `5c7df5e`. v1 checks were run on commit `5a1a2ba5a267dd911c70c9aa788221d56f07d7f4`; v2 checks are run on the v2 commit after this text is written. Results are recorded as observed; a skipped or unavailable check is not a pass.
+Run on branch `docs/lifecycle-ownership-68` against base `5c7df5e`. v1 checks were run on commit `5a1a2ba5a267dd911c70c9aa788221d56f07d7f4`; v2 checks were run on commit `c94dc78219ddb83f8624c53c02eaac8f2c9a1998`; v3 checks are run after this text is written. Results are recorded as observed; a skipped or unavailable check is not a pass.
 
-| Check | Command | v1 result (commit 5a1a2ba) | v2 result |
-|---|---|---|---|
-| Hygiene | `python3 scripts/validate_hygiene.py` | PASS — "Hygiene checks passed." (exit 0) | Re-run after v2 commit |
-| Generated views current/English | `python3 scripts/render_views_en.py --model model/architecture.archimate --out views --check` | PASS — "OK: generated views are current and English." (exit 0; the tool prints a Dutch "Geschreven" line, which is tool output, not project content) | Re-run after v2 commit |
-| Diff whitespace | `git diff --check` | Clean (exit 0) | Re-run after v2 commit |
-| Commit lint (last commit) | `pnpm run lint:commits:last` | PASS (exit 0) | Re-run after v2 commit |
-| Model inventory | XML parse of `model/architecture.archimate` | 42 non-diagram elements, 45 relationships, 9 diagram models; no dangling relationship endpoints | Same (model unchanged) |
-| Issue state/edges | `gh issue view` + GraphQL `blockedBy`/`blocking` for #68/#109/#59/#108/#67 | §2 read-back | Re-read before final commit |
-| Fresh read-back | `gh issue view 68` and `gh issue view 109` after any change | n/a at v1 | Re-read after v2 commit |
+| Check | Command | v1 (5a1a2ba) | v2 (c94dc78) | v3 |
+|---|---|---|---|---|
+| Hygiene | `python3 scripts/validate_hygiene.py` | PASS — "Hygiene checks passed." (exit 0) | PASS — "Hygiene checks passed." (exit 0) | Re-run after v3 commit |
+| Generated views current/English | `python3 scripts/render_views_en.py --model model/architecture.archimate --out views --check` | PASS — "OK: generated views are current and English." (exit 0; the tool prints a Dutch "Geschreven" line, which is tool output, not project content) | PASS — same output (exit 0) | Re-run after v3 commit |
+| Diff whitespace | `git diff --check` | Clean (exit 0) | Clean (exit 0) | Re-run after v3 commit |
+| Commit lint (last commit) | `pnpm run lint:commits:last` | PASS (exit 0) | PASS (exit 0, on c94dc78) | Re-run after v3 commit |
+| Model inventory | XML parse of `model/architecture.archimate` | 42 non-diagram elements, 45 relationships, 9 diagram models; no dangling relationship endpoints | Same (model unchanged) | Same |
+| Issue state/edges | `gh issue view` + GraphQL `blockedBy`/`blocking` for #68/#109/#59/#108/#67 | §2 read-back | §2 read-back | Fresh read-back after v3 commit |
+| Fresh read-back | `gh issue view 68` and `gh issue view 109` after any change | n/a at v1 | n/a at v2 | Required after v3 commit; recorded in the #68 evidence comment |
+
+Failure codes used above: **B-68-2** = a boundary with two owners; **B-68-3** = a boundary with an unverifiable entry/exit; **B-68-4** = a cycle in the boundary or issue graph; **B-68-5** = reporting #109 as accepted; **B-68-6** = reporting a green build/check as implementation verification or publication.
 
 Negative-path checks for the mapping (performed by inspection, not by editing the repository):
 - A boundary with two owners would fail B-68-2; none exists in §8.
@@ -313,7 +315,7 @@ Negative-path checks for the mapping (performed by inspection, not by editing th
 
 | ID | Severity | Finding | Disposition applied in v2 |
 |---|---|---|---|
-| F-01 | Critical | v1 assigned new work-product IDs and P1–P8 as matching ports and defined contract fields, exceeding a baseline mapping | `DOC-68-xx` are now explicit document indices, not ports; P1–P8 are review scopes; the handoff uses paired producer/consumer rows with existing names/types and reserves normative port IDs for #69/#109 (§1, §6, §10) |
+| F-01 | Critical | v1 assigned new work-product IDs and P1–P8 as matching ports and defined contract fields, exceeding a baseline mapping | `DOC-68-xx` are explicit document indices, not ports; no scope/port IDs or required/optional flags are defined; the handoff uses paired producer/consumer rows with existing names/types and reserves normative port IDs for #69/#109 (§1, §6, §7, §9, §10) |
 | F-02 | Major | X1→X2→X3 formed a directed cycle while the document claimed none | X1–X3 are now a non-directed separation matrix and separation statements, not dependency edges; the cycle analysis says so explicitly (§3, §8) |
 | F-03 | Major | U-09–U-11 were meaningful boundaries but lacked owner/scope/entry/exit | B9–B11 added with one owner each, scope, checkable entry/exit and evidence/check (§8); U-10 marked inferred/unmodeled (§4.3, §7) |
 | F-04 | Major | v1 attributed a Gate Decision input to Compose and a Compose→Review relationship that the model does not contain | §4.3 now states only modeled relationships; the missing Compose→Review and Gate Decision→Compose links are recorded as a model gap and inferred handoffs (§4.3, §7, B10) |
@@ -327,11 +329,28 @@ Negative-path checks for the mapping (performed by inspection, not by editing th
 
 - **What the review confirmed correct:** #109 is not accepted; #68's graph edges are #59/#109 blockers and #69 blocked; B8 is a controlled feedback loop; profile separation is real; no closure claim was made; the model inventory and non-dangling endpoints were verified.
 
-### 12.2 Second independent review (v2)
+### 12.2 Second independent review (v2, commit c94dc78)
 
-**Status: PENDING.** A focused re-review of the v2 dispositions is in progress. When it completes, its verdict and any new findings are recorded here and, if changes are required, in v3. This document is not claimed clean until the coordinator has the final receipt.
+- **Reviewer:** independent agent (Codex CLI, separate session, sandbox without repository edits), run 2026-12-22 against v2.
+- **Scope:** disposition of F-01–F-11, model relationships, issue states, the handoff template, checkability of §8, and cross-references.
+- **Verdict:** FAIL, with residuals. The reviewer confirmed F-02, F-03, F-04, F-05, F-07, F-08 as dispositioned, found F-01, F-06, F-09, F-10 and F-11 only partly dispositioned, and raised six new/remaining items (NF-01–NF-06). No model-count error, incorrect §4.3 relationship, closure claim, publication claim, or claim that #109 is accepted was found.
 
-### 12.3 Consumer receipt
+| ID | Severity | Residual finding | v3 disposition |
+|---|---|---|---|
+| NF-01 (F-01) | Critical | v2 still called work products "port values", gave HLR rows a requiredness flag, said components preserve "same ports", and made paired-record changes a contract change | §4.2, §7 and §10 now use "named artifact"/"same artifacts"/"document handoff, not a contract"; requiredness, port and contract-change rules are removed (NF-01) |
+| NF-02 (F-06) | Major | HLR table promised IDs it did not supply, used shorthand, and had no run-record link | Header is now "work product name/type"; both columns repeat the full name; a Run record line states this document plus the #68 evidence comment and marks the missing separate artifact as a gap (NF-02) |
+| NF-03 | Minor | B-68-2…B-68-6 were undefined | Defined in §11 with a failure-code list (NF-03) |
+| NF-04 (F-09) | Major | B4's entry text depended on non-overlap/estimates not covered by its check | B4 scope/entry narrowed to the register check plus per-package acceptance; estimates/assignments removed from scope (NF-04) |
+| NF-05 | Minor | P1–P8 were referenced but undefined | P1–P8 removed from §1, §9 and §10 (NF-05) |
+| NF-06 (F-11) | Minor | §11 said v2 checks "are run" while the table said pending | v1/v2/v3 columns now record actual observed results with commit SHAs; v3 is explicitly "re-run after v3 commit" (NF-06) |
+
+- **What the second review confirmed correct:** #109 not accepted; #68 edges; B8 controlled feedback; §4.3 relationships accurate; no closure/publication/#109-accepted claim.
+
+### 12.3 Third independent review (v3)
+
+**Status: PENDING.** A focused re-review of the v3 dispositions (NF-01–NF-06) is in progress. When it completes, its verdict and any new findings are recorded here and, if changes are required, in v4. This document is not claimed clean until the coordinator has the final receipt.
+
+### 12.4 Consumer receipt
 
 - **Status:** PENDING.
 - **Reason:** #68 is open for coordinator verification; #58 and #69 are open and #59 is CLOSED; no consumer has read HLR-68-001; the coordinator has not recorded acceptance. The receipt becomes coordinator-verified only after the coordinator records the result in #68 and closes it (or records an exact blocker).
@@ -341,9 +360,9 @@ Negative-path checks for the mapping (performed by inspection, not by editing th
 
 **Mechanism:** no slash command was available or needed in this tool turn; no skill file was changed by #68.
 
-**Disposition:** **no durable skill lesson applied; project-specific record only, pending the second review.** The reusable rules in this work are already covered by `github-issue-interaction` (full-thread reading, no reaction-as-approval, closed-issue wording not authoritative, external review transcript, project-vs-issue sync) and `software-factory-meta` (process-component contracts, handoff template, readiness vs completion, gate vocabulary). A new refinement would duplicate that guidance unless the second review identifies a specific missing rule.
+**Disposition:** **no durable skill lesson applied; project-specific record only, pending the third review.** The reusable rules in this work are already covered by `github-issue-interaction` (full-thread reading, no reaction-as-approval, closed-issue wording not authoritative, external review transcript, project-vs-issue sync) and `software-factory-meta` (process-component contracts, handoff template, readiness vs completion, gate vocabulary). A new refinement would duplicate that guidance unless the third review identifies a specific missing rule.
 
-**Why skipped:** no new reusable procedure is represented; no skill diff or regression run was produced; inventing a lesson would violate the no-invention rule. If the second review produces a verified, reusable correction, the owning skill will be refined with the actual diff and regression checks, and this section will state the mechanism, path, diff and result. No slash command is claimed to have run.
+**Why skipped:** no new reusable procedure is represented; no skill diff or regression run was produced; inventing a lesson would violate the no-invention rule. If the third review produces a verified, reusable correction, the owning skill will be refined with the actual diff and regression checks, and this section will state the mechanism, path, diff and result. No slash command is claimed to have run.
 
 ## 14. Negative path
 
@@ -364,4 +383,4 @@ Negative-path checks for the mapping (performed by inspection, not by editing th
 - #68 remains **OPEN** with `status:review`; it is not closed by this document. Closure is the coordinator's, after the separate review and this record's verification, or the coordinator records the exact blocker.
 - #109 is not modified, accepted or closed by this document.
 - No push and no pull request are made by this worker, per the task instruction. The commit is local on `docs/lifecycle-ownership-68`.
-- **Revision rule:** this document is versioned by git commit on `docs/lifecycle-ownership-68`. v1 `5a1a2ba` was the first draft; v2 applies the first review's dispositions. A correction after v2 is made in a new revision that states what changed and why, or in a coordinator-approved edit while #68 is open. Closed issues and historical evidence are never edited, reopened or reverted. The final revision is the commit that adds the final text; its SHA is recorded in the #68 evidence comment.
+- **Revision rule:** this document is versioned by git commit on `docs/lifecycle-ownership-68`. v1 `5a1a2ba` was the first draft; v2 `c94dc78` applied the first review's dispositions; v3 applies the second review's residuals. A correction after v3 is made in a new revision that states what changed and why, or in a coordinator-approved edit while #68 is open. Closed issues and historical evidence are never edited, reopened or reverted. The final revision is the commit that adds the final text; its SHA is recorded in the #68 evidence comment.
