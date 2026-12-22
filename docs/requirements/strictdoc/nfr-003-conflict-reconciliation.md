@@ -102,7 +102,7 @@ Handoff id: `HLR-64-001`
 
 - **Producer:** the owner decision record (`decisions.md` DQ-005, DQ-002) and the requirements artifact (`ai-daily-intelligence-requirements.md` ADIQ-NFR-003, which remains proposed and blocked; `traceability.md` row 24), at revision `b9ee075`.
 - **Consumer:** this reconciliation record, then issue #64 closure evidence, then #67 (issue scope reconciliation) and any downstream design/verification.
-- **Status:** ready for reconciliation consumption; not ready for closure pending a recorded passing review; blocked for design/verification consumption by the missing charter exception/amendment.
+- **Status:** ready for reconciliation consumption; ready for closure subject to coordinator verification (#64 remains open per the #58 protocol); blocked for design/verification consumption by the missing charter exception/amendment.
 
 ### Work products
 
@@ -134,7 +134,7 @@ Interface and dependencies: the consumer must not change the status, source trac
 ### Verification, completion, replacement, negative path
 
 - Deterministic checks: the consistency script exits 0; StrictDoc export exits 0; `git diff --check` reports no whitespace errors. The shared tree may contain other workers' uncommitted or committed changes; this record's own change set is only this file, and the introducing commit's `--stat` lists only it.
-- Separate review: see §9. The handoff is `ready for reconciliation consumption` but not for closure; it becomes ready for consumer receipt only when the review result is `PASS` with no unresolved finding and the checks `PASS`. Otherwise it is `blocked` or `UNVERIFIED` and the consumer must not start.
+- Separate review: see §9. The handoff is ready for reconciliation consumption and for closure subject to coordinator verification; it becomes ready for consumer receipt when the review result is `PASS` with no unresolved finding and the checks `PASS` (Review 7: pass, no findings). Otherwise it is `blocked` or `UNVERIFIED` and the consumer must not start.
 - Completion: every required work product meets its criteria; the consumer receipt or pending reason is recorded; the issue stays open for coordinator verification.
 - Replacement: preserve ports and contract; run compatibility checks; re-verify. Changing a port, status, source trace, or scope is a major change requiring owner approval.
 - Negative path: if ADIQ-NFR-003 is treated as approved or ready, or a quiet-day result is invented, the handoff becomes `blocked`/`FAIL`, the consumer must not start, and #64 stays open with the exact missing decision. If a required work product or check is missing, the result is `UNVERIFIED`, not `PASS`. These are designed rejections, not claims that a production path was executed.
