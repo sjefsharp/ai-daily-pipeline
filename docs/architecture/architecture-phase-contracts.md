@@ -60,16 +60,18 @@ Each phase contract specifies: producer, consumer, input ports, output ports, ex
 
 **Input ports:**
 - `validation.result` (from Phase 2)
+- `validation.revision` (from Phase 2): exact model revision that passed structural validation
 - `proposal.evidence` (from Phase 1)
 - Reviewer judgment (not automated)
+- Canonical consumer receipt: required before Phase 3 admits the validated model for semantic review; `validation.result` is a check outcome, not sufficient authorization to advance
 
 **Output ports:**
 - `review.decision`: APPROVE / REJECT / REQUEST_CHANGES
 - `review.evidence`: reviewer comments and rationale
 - `review.revision`: model revision reviewed
 
-**DoR**: Phase 2 DoD met, structural validation PASS  
-**DoD**: review.decision recorded, reviewer identified, decision tied to exact model revision
+**DoR**: Phase 2 DoD met, structural validation PASS, canonical consumer receipt recorded, four-state gate result recorded (`pass`/`fail`/`unverified`/`not assessable`, never inferred from absence of error)
+**DoD**: review.decision recorded, reviewer identified, `review.revision` matches `validation.revision` exactly, decision tied to exact model revision
 
 **Note**: Semantic review is separate from structural validation. Structural PASS does not imply semantic approval.
 
@@ -130,8 +132,8 @@ Each phase contract specifies: producer, consumer, input ports, output ports, ex
 - `publication.path`: deployment path
 - `publication.live`: live check result (required before publication claim)
 
-**DoR**: Phase 5 DoD met, views current and English  
-**DoD**: live check passes, publication revision recorded, no automatic owner approval assumed
+**DoR**: Phase 5 DoD met, views current and English, preview-verification evidence recorded or explicit owner waiver with reason and scope
+**DoD**: preview verified before live deployment, live check passes, publication revision recorded, no automatic owner approval assumed
 
 **Note**: No publication claim without live check. Do not infer published from generation alone.
 
