@@ -82,6 +82,118 @@ def has_mermaid_section(body):
             return True
     return False
 
+
+RISK_SCALES = {"Low", "Medium", "High"}
+RISK_FIELDS = {
+    "### Risk classification": ["Classification:", "Rationale:"],
+    "### Likelihood": ["Scale:", "Basis:"],
+    "### Impact severity": ["Scale:", "Basis:"],
+    "### Concrete potential damage": ["If this fails:"],
+    "### Mitigations": [],
+    "### Residual risk and uncertainty": ["Residual:", "Uncertainty:"],
+    "### Confidence and evidence": ["Confidence:", "Evidence:"],
+    "### Related issues and closing references": ["Issues:", "Closes:"],
+    "### Validation results": [],
+    "### Applicable visual evidence": [],
+}
+
+PLACEHOLDER_RE = re.compile(r"^<!--.*-->$|^-?$|^-$|^none?$", re.MULTILINE | re.IGNORECASE | re.DOTALL)
+
+
+def _extract_section(body, heading):
+    """Extract the content of a Markdown section by its heading (inclusive of heading, exclusive of next heading)."""
+    lines = body.splitlines()
+    start = None
+    for i, line in enumerate(lines):
+        if re.match(rf"^{re.escape(heading)}\s*$", line, re.IGNORECASE):
+            start = i
+            break
+    if start is None:
+        return ""
+    end = len(lines)
+    for j in range(start + 1, len(lines)):
+        if re.match(r"^#{1,6}\s+", lines[j]):
+            end = j
+            break
+    return "\n".join(lines[start:end])
+
+
+def _field_value(section_text, field_label):
+    """Extract the value after a field label in a section."""
+    pattern = re.compile(rf"{re.escape(field_label)}\s*(.+)$", re.MULTILINE)
+    match = pattern.search(section_text)
+    if not match:
+        return None
+    value = match.group(1).strip()
+    # Remove HTML comments (placeholders)
+    value = re.sub(r"<!--.*?-->", "", value, flags=re.DOTALL).strip()
+    # Strip bold markdown markers: **Value** -> Value, ** Label:** Value -> Value
+    value = re.sub(r"^\*\*(.*?)\*\*\s*$", r"\1", value)
+    value = re.sub(r"\*\*(.*?)\*\*$", r"\1", value)
+    # Remove trailing list dashes/bullets for single-value fields
+    return value if value else None
+
+
+def _is_risk_scale(value):
+    return bool(value) and value.strip().lower() in {s.lower() for s in RISK_SCALES}
+
+
+def check_valid_risk_contract(body):
+    """Validate the structured risk contract in a PR body.
+
+    Requires all risk sections to be present with meaningful (non-placeholder) values.
+    Validates that risk classification is consistent with likelihood and impact.
+    """
+    for heading, fields in RISK_FIELDS.items():
+        section = _extract_section(body, heading)
+        check(bool(section.strip()), f"PR body risk contract is missing section: {heading}")
+        if not section.strip():
+            continue
+        for field in fields:
+            value = _field_value(section, field)
+            check(
+                bool(value),
+                f"PR body risk field is missing or placeholder: {heading} -> {field}",
+            )
+        # Free-form sections (empty field lists) need non-placeholder content
+        # beneath the heading, not just the heading itself.
+        if not fields:
+            content_lines = [
+                ln for ln in section.splitlines()[1:]
+                if ln.strip() and not ln.strip().startswith("<!--")
+            ]
+            check(
+                bool(content_lines),
+                f"PR body risk section has no content: {heading}",
+            )
+    # Validate risk scales
+    classification = _field_value(_extract_section(body, "### Risk classification"), "Classification:")
+    likelihood = _field_value(_extract_section(body, "### Likelihood"), "Scale:")
+    impact = _field_value(_extract_section(body, "### Impact severity"), "Scale:")
+    confidence = _field_value(_extract_section(body, "### Confidence and evidence"), "Confidence:")
+
+    for name, value in [
+        ("Classification", classification),
+        ("Likelihood Scale", likelihood),
+        ("Impact severity Scale", impact),
+        ("Confidence", confidence),
+    ]:
+        check(_is_risk_scale(value), f"PR body risk {name} must be Low/Medium/High, got: {value!r}")
+
+    # Consistency: classification matches likelihood x impact
+    if _is_risk_scale(classification) and _is_risk_scale(likelihood) and _is_risk_scale(impact):
+        def rank(scale):
+            return {"low": 0, "medium": 1, "high": 2}[scale.strip().lower()]
+
+        combo = (rank(likelihood), rank(impact))
+        # High+High=High, Low+Low=Low, anything else=Medium
+        expected = "High" if combo == (2, 2) else ("Low" if combo == (0, 0) else "Medium")
+        check(
+            classification.strip().lower() == expected.lower(),
+            f"PR body risk classification {classification!r} inconsistent with "
+            f"likelihood={likelihood!r} impact={impact!r}; expected {expected}",
+        )
+
 if is_pr:
     if title:
         rest, gitmoji = split_gitmoji(title)
@@ -104,6 +216,8 @@ if is_pr:
             check(section in body, f"PR body is missing {section}")
         check(not re.search(r"^\s*[-*]\s*\[ \]", body, re.MULTILINE), "PR body has unchecked checkboxes; check them off before review.")
         check(has_mermaid_section(body), "PR body must include a mermaid diagram in its own identifiable section, such as a `## Diagram` heading.")
+        # Structured risk contract validation
+        check_valid_risk_contract(body)
     else:
         errors.append("PR_BODY is empty; pass the pull request body to the validator.")
 
