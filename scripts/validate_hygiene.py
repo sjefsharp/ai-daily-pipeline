@@ -179,6 +179,54 @@ def check_valid_risk_contract(body):
             f"likelihood={likelihood!r} impact={impact!r}; expected {expected}",
         )
 
+CLOSING_KEYWORD_RE = re.compile(
+    r"\b(close|closes|closed|fix|fixes|fixed|resolve|resolves|resolved):?\s*$",
+    re.IGNORECASE,
+)
+ISSUE_REF_RE = re.compile(r"(?:([A-Za-z0-9_.-]+)/)?#(\d+)")
+ISSUE_URL_RE = re.compile(
+    r"https?://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/issues/(\d+)",
+    re.IGNORECASE,
+)
+
+
+def check_closing_references(body):
+    section = _extract_section(body, "### Related issues and closing references")
+    raw_closes = _field_value(section, "Closes:")
+    if raw_closes is None:
+        return
+    closes_value = raw_closes.strip()
+    lower = closes_value.lower()
+    if lower in {"none", "none/deferred", "not applicable", ""}:
+        return
+    found_any_ref = False
+    repo_tail_re = re.compile(r"([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)$")
+    for m in ISSUE_REF_RE.finditer(closes_value):
+        found_any_ref = True
+        before = closes_value[max(0, m.start() - 80):m.start()].rstrip()
+        m2 = repo_tail_re.search(before)
+        if m2:
+            before = before[:m2.start()].rstrip()
+        if not CLOSING_KEYWORD_RE.search(before):
+            check(
+                False,
+                f"Closing reference #{m.group(2)} must use a recognized closing keyword "
+                f"(Closes/Fixes/Resolves), got: {closes_value!r}",
+            )
+            return
+    for m in ISSUE_URL_RE.finditer(closes_value):
+        found_any_ref = True
+        before = closes_value[max(0, m.start() - 80):m.start()].rstrip()
+        if not CLOSING_KEYWORD_RE.search(before):
+            check(
+                False,
+                f"Issue URL #{m.group(1)} must use a recognized closing keyword "
+                f"(Closes/Fixes/Resolves), got: {closes_value!r}",
+            )
+            return
+    if not found_any_ref:
+        check(False, f"Closing references section has no recognized issue reference, got: {closes_value!r}")
+
 def parse_scope_primary(scope_val):
 
     return re.split(r"\bfor\b|;", scope_val, maxsplit=1)[0].strip()
@@ -262,6 +310,7 @@ def main():
             check(has_mermaid_section(body), "PR body must include a mermaid diagram in its own identifiable section, such as a `## Diagram` heading.")
 
             check_valid_risk_contract(body)
+            check_closing_references(body)
         else:
             errors.append("PR_BODY is empty; pass the pull request body to the validator.")
 

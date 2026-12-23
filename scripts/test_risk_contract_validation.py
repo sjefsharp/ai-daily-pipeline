@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from validate_hygiene import check_valid_risk_contract, _extract_section
+from validate_hygiene import check_valid_risk_contract, check_closing_references, _extract_section
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 VALIDATE_SCRIPT = REPO_ROOT / "scripts" / "validate_hygiene.py"
@@ -218,11 +218,105 @@ def test_body_change_without_head_sha_still_validated():
     code2, _ = run_validator(body2)
     assert code2 != 0, "Modified body should fail even with same head SHA"
 
-def test_closing_references_not_validated_by_risk_contract():
+def test_closing_reference_with_keyword_passes():
+
+    body = make_body(closes="Closes #120")
+    code, _ = run_validator(body)
+    assert code == 0, f"Valid closing keyword should pass: {code}"
+
+def test_closing_reference_case_insensitive_passes():
+
+    body = make_body(closes="closes #120")
+    code, _ = run_validator(body)
+    assert code == 0, f"Lowercase closing keyword should pass: {code}"
+
+def test_multiple_closing_keywords_pass():
+
+    body = make_body(closes="Closes #120 and Fixes #121")
+    code, _ = run_validator(body)
+    assert code == 0, f"Multiple closing keywords should pass: {code}"
+
+def test_none_closes_passes():
 
     body = make_body(closes="none")
     code, _ = run_validator(body)
-    assert code == 0, "Risk contract should not validate closing references"
+    assert code == 0, f"'none' closes should pass: {code}"
+
+def test_placeholder_closes_fails():
+
+    body = make_body(closes="<!-- Issue numbers this PR closes, or 'none' -->")
+    code, _ = run_validator(body)
+    assert code != 0, f"Placeholder closes should fail: {code}"
+
+def test_bare_issue_reference_fails():
+
+    body = make_body(closes="Related to #120")
+    code, _ = run_validator(body)
+    assert code != 0, f"Bare issue reference without closing keyword should fail: {code}"
+
+def test_bare_number_fails():
+
+    body = make_body(closes="#120")
+    code, _ = run_validator(body)
+    assert code != 0, f"Bare #number should fail: {code}"
+
+
+def test_mixed_bare_and_keyword_fails():
+
+    body = make_body(closes="Closes #120 and Related to #121")
+    code, _ = run_validator(body)
+    assert code != 0, f"Bare #121 mixed with a keyword should fail: {code}"
+
+
+def test_fix_keyword_passes():
+
+    body = make_body(closes="Fix #120")
+    code, _ = run_validator(body)
+    assert code == 0, f"Singular Fix keyword should pass: {code}"
+
+
+def test_fixes_repo_qualified_passes():
+
+    body = make_body(closes="Fixes owner/repo#120")
+    code, _ = run_validator(body)
+    assert code == 0, f"Repo-qualified Fixes should pass: {code}"
+
+
+def test_closing_colon_keyword_passes():
+
+    body = make_body(closes="Closes:#120")
+    code, _ = run_validator(body)
+    assert code == 0, f"Colon-suffixed keyword should pass: {code}"
+
+
+def test_issue_url_without_keyword_fails():
+
+    body = make_body(closes="https://github.com/owner/repo/issues/120")
+    code, _ = run_validator(body)
+    assert code != 0, f"Issue URL without keyword should fail: {code}"
+
+
+def test_issue_url_with_keyword_passes():
+
+    body = make_body(closes="Closes https://github.com/owner/repo/issues/120")
+    code, _ = run_validator(body)
+    assert code == 0, f"Issue URL with keyword should pass: {code}"
+
+
+def test_arbitrary_text_fails():
+
+    body = make_body(closes="garbage")
+    code, _ = run_validator(body)
+    assert code != 0, f"Arbitrary text should fail: {code}"
+
+
+def test_repo_qualified_without_keyword_fails():
+
+    body = make_body(closes="owner/repo#120")
+    code, _ = run_validator(body)
+    assert code != 0, f"Repo-qualified reference without keyword should fail: {code}"
+
+
 
 if __name__ == "__main__":
     tests = [
@@ -240,7 +334,21 @@ if __name__ == "__main__":
         test_invalid_confidence_fails,
         test_no_invented_percentages,
         test_body_change_without_head_sha_still_validated,
-        test_closing_references_not_validated_by_risk_contract,
+        test_closing_reference_with_keyword_passes,
+        test_closing_reference_case_insensitive_passes,
+        test_multiple_closing_keywords_pass,
+        test_none_closes_passes,
+        test_placeholder_closes_fails,
+        test_bare_issue_reference_fails,
+        test_bare_number_fails,
+        test_mixed_bare_and_keyword_fails,
+        test_fix_keyword_passes,
+        test_fixes_repo_qualified_passes,
+        test_closing_colon_keyword_passes,
+        test_issue_url_without_keyword_fails,
+        test_issue_url_with_keyword_passes,
+        test_arbitrary_text_fails,
+        test_repo_qualified_without_keyword_fails,
     ]
     passed = 0
     for test in tests:
