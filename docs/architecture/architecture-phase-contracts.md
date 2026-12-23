@@ -133,7 +133,7 @@ Each phase contract specifies: producer, consumer, input ports, output ports, ex
 - `publication.live`: live check result (required before publication claim)
 
 **DoR**: Phase 5 DoD met, views current and English, preview-verification evidence recorded or explicit owner waiver with reason and scope
-**DoD**: preview verified before live deployment, live check passes, publication revision recorded, no automatic owner approval assumed
+**DoD**: preview verified before live deployment OR recorded owner waiver with reason and scope, live check passes, publication revision recorded, no automatic owner approval assumed
 
 **Note**: No publication claim without live check. Do not infer published from generation alone.
 
