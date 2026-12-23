@@ -38,7 +38,7 @@ Classify each clarification question by impact, uncertainty, and authority:
 | Class | Impact | Uncertainty | Authority | Action |
 |-------|--------|-------------|-----------|--------|
 | Routine | Low | Low | Delegated | Decide within delegated scope; record recommendation and rationale |
-| Material | Medium | Medium | Delegated or owner | Decide within delegated scope; record in PR for review and reversal |
+| Material | Medium | Medium | Owner only | Trigger `clarify`; block affected work until decision |
 | Strategic | High | High | Owner only | Trigger `clarify`; block affected work until decision |
 | Ambiguous | Any | High | Owner only | Trigger `clarify`; do not infer or manufacture intent |
 
