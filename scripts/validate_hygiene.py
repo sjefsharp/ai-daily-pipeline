@@ -179,17 +179,12 @@ def check_valid_risk_contract(body):
             f"likelihood={likelihood!r} impact={impact!r}; expected {expected}",
         )
 
-def _clean_closes(value):
-    value = re.sub(r"^<!--\s*", "", value.strip())
-    value = re.sub(r"\s*-->$", "", value).strip()
-    return value
-
 def check_closing_references(body):
     section = _extract_section(body, "### Related issues and closing references")
     raw_closes = _field_value(section, "Closes:")
     if raw_closes is None:
         return
-    closes_value = _clean_closes(raw_closes)
+    closes_value = raw_closes
     if not closes_value or closes_value.lower() in {"none", "none/deferred", "not applicable"}:
         return
     for m in re.finditer(r"#(\d+)", closes_value):
