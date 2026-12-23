@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 import argparse
 import json
+import os
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 
 
 def evaluate(pr, rules, checks, reviews):
@@ -72,56 +75,127 @@ def child_closure_issues(closed_numbers, children_states):
     return blocked
 
 
-def fetch_pr(number, repo):
-    args = ["gh", "pr", "view", str(number), "--repo", repo, "--json", "state,mergedAt,mergeable,headRefOid,headRefName,baseRefName,closingIssuesReferences"]
-    result = subprocess.run(args, capture_output=True, text=True)
+def _token():
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        return token
+    result = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True)
     if result.returncode != 0:
-        raise RuntimeError(result.stderr.strip() or "gh pr view failed")
-    return json.loads(result.stdout)
+        raise RuntimeError("could not read GitHub token; set GITHUB_TOKEN or GH_TOKEN")
+    return result.stdout.strip()
+
+
+def _api(path, method="GET", payload=None):
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {_token()}",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    data = None
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    request = urllib.request.Request(f"https://api.github.com{path}", data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            body = response.read()
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", "replace")
+        raise RuntimeError(f"{exc.code}: {detail}" or f"GitHub API {method} {path} failed") from exc
+    if not body:
+        return {}
+    return json.loads(body)
+
+
+_PR_QUERY = """
+query($owner:String!, $name:String!, $number:Int!) {
+  repository(owner:$owner, name:$name) {
+    pullRequest(number:$number) {
+      id
+      state
+      mergedAt
+      mergeable
+      commits(last: 1) { nodes { commit { oid } } }
+      baseRefName
+      closingIssuesReferences(first: 100) { nodes { number } }
+      reviews(first: 100) { nodes { author { login } state submittedAt } }
+    }
+  }
+}
+"""
+
+
+def _graphql_pr(number, repo):
+    owner, name = repo.split("/", 1)
+    data = _api("/graphql", "POST", {"query": _PR_QUERY, "variables": {"owner": owner, "name": name, "number": number}})
+    if data.get("errors"):
+        raise RuntimeError("; ".join(str(e.get("message", e)) for e in data["errors"]))
+    pr = (data.get("data") or {}).get("repository", {}).get("pullRequest")
+    if not pr:
+        raise RuntimeError(f"PR #{number} not found in {repo}")
+    commit_nodes = pr.get("commits", {}).get("nodes", [])
+    head_oid = None
+    if commit_nodes:
+        head_oid = commit_nodes[0].get("commit", {}).get("oid")
+    reviews = [
+        {
+            "author": {"login": node.get("author", {}).get("login")},
+            "state": node.get("state"),
+            "submittedAt": node.get("submittedAt"),
+        }
+        for node in pr.get("reviews", {}).get("nodes", [])
+    ]
+    return {
+        "state": pr.get("state"),
+        "mergedAt": pr.get("mergedAt"),
+        "mergeable": pr.get("mergeable"),
+        "headRefOid": head_oid,
+        "headRefName": None,
+        "baseRefName": pr.get("baseRefName"),
+        "closingIssuesReferences": [{"number": n.get("number")} for n in pr.get("closingIssuesReferences", {}).get("nodes", [])],
+        "reviews": reviews,
+        "node_id": pr.get("id"),
+    }
+
+
+def fetch_pr(number, repo):
+    return _graphql_pr(number, repo)
 
 
 def fetch_repo(repo):
-    args = ["gh", "api", f"repos/{repo}"]
-    result = subprocess.run(args, capture_output=True, text=True)
-    if result.returncode != 0:
-        raise RuntimeError(result.stderr.strip() or "gh api repos failed")
-    return json.loads(result.stdout)
+    return _api(f"/repos/{repo}")
 
 
 def fetch_checks(number, repo):
-    args = ["gh", "pr", "checks", str(number), "--repo", repo, "--json", "name,state"]
-    result = subprocess.run(args, capture_output=True, text=True)
-    if result.returncode != 0:
-        raise RuntimeError(result.stderr.strip() or "gh pr checks failed")
-    return json.loads(result.stdout)
+    pr = _graphql_pr(number, repo)
+    sha = pr["headRefOid"]
+    data = _api(f"/repos/{repo}/commits/{sha}/check-runs?filter=all&per_page=100")
+    if "check_runs" not in data:
+        raise RuntimeError(data.get("message") or "could not read check runs")
+    checks = []
+    for run in data["check_runs"]:
+        conclusion = (run.get("conclusion") or "").lower()
+        status = (run.get("status") or "").lower()
+        checks.append({"name": run.get("name"), "state": conclusion or status})
+    return checks
 
 
 def fetch_reviews(number, repo):
-    args = ["gh", "pr", "view", str(number), "--repo", repo, "--json", "reviews"]
-    result = subprocess.run(args, capture_output=True, text=True)
-    if result.returncode != 0:
-        raise RuntimeError(result.stderr.strip() or "gh pr view reviews failed")
-    data = json.loads(result.stdout)
-    return data.get("reviews", []) if isinstance(data, dict) else data
+    return _graphql_pr(number, repo)["reviews"]
 
 
 def fetch_children(repo, number):
-    args = ["gh", "api", f"repos/{repo}/issues/{number}/sub_issues"]
-    result = subprocess.run(args, capture_output=True, text=True)
-    if result.returncode != 0:
-        if "404" in result.stderr:
+    try:
+        data = _api(f"/repos/{repo}/issues/{number}/sub_issues")
+    except RuntimeError as exc:
+        if "404" in str(exc):
             return []
-        raise RuntimeError(result.stderr.strip() or "gh api sub_issues failed")
-    data = json.loads(result.stdout)
+        raise
     return [{"number": c.get("number"), "state": c.get("state")} for c in data]
 
 
 def fetch_issue(repo, number):
-    args = ["gh", "api", f"repos/{repo}/issues/{number}"]
-    result = subprocess.run(args, capture_output=True, text=True)
-    if result.returncode != 0:
-        raise RuntimeError(result.stderr.strip() or "gh api issue failed")
-    return json.loads(result.stdout)
+    return _api(f"/repos/{repo}/issues/{number}")
 
 
 def build_rules(repo, base, allowed_methods, required_checks, required_approvals, expected_head, method=None):
@@ -168,13 +242,19 @@ def check_closing_issues(repo, pr):
 
 
 def request_auto_merge(number, method, repo, expected_head):
-    flag = {"squash": "--squash", "merge": "--merge", "rebase": "--rebase"}[method]
-    args = ["gh", "pr", "merge", str(number), "--auto", flag, "--repo", repo]
-    if expected_head:
-        args += ["--match-head-commit", expected_head]
-    result = subprocess.run(args, capture_output=True, text=True)
-    if result.returncode != 0:
-        raise RuntimeError(result.stderr.strip() or "gh pr merge failed")
+    pr = _graphql_pr(number, repo)
+    if expected_head and pr.get("headRefOid") != expected_head:
+        raise RuntimeError("PR head changed before auto-merge request")
+    mutation = """
+    mutation($id: ID!, $method: MergeMethod!) {
+      enablePullRequestAutoMerge(input: {pullRequestId: $id, mergeMethod: $method}) {
+        clientMutationId
+      }
+    }
+    """
+    data = _api("/graphql", "POST", {"query": mutation, "variables": {"id": pr.get("node_id"), "method": method.upper()}})
+    if data.get("errors"):
+        raise RuntimeError("; ".join(str(e.get("message", e)) for e in data["errors"]))
 
 
 def verify_after_merge(number, expected_head, repo):
