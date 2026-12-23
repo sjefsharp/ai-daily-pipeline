@@ -121,7 +121,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          NAMES=$(gh pr-artifact list "$PR_NUMBER" --commit all --json name --jq '.[].name' 2>/dev/null || true)
+          echo "DEBUG: gh version: $(gh --version 2>&1 | head -1)"
+          echo "DEBUG: pr-artifact help: $(gh pr-artifact --help 2>&1 | head -3)"
+          OUTPUT=$(gh pr-artifact list "$PR_NUMBER" --commit all --json name 2>&1 || true)
+          echo "DEBUG: raw output: $OUTPUT"
+          NAMES=$(echo "$OUTPUT" | jq -r '.[].name' 2>/dev/null || true)
+          echo "DEBUG: names: $NAMES"
           if echo "$NAMES" | grep -qx "PR Review Dashboard"; then
             echo "PR Review Dashboard artifact found for PR $PR_NUMBER"
             exit 0
