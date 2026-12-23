@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from validate_strategic_model import (
+    check_generated,
     parse_model,
     load_docs,
     check_markdown_links,
@@ -166,7 +167,15 @@ def test_approval_gap_when_none_approved():
     assert len(gap_errors) == 1, f"Expected 1 approval gap error, got: {errors}"
     print("PASS: approval gap reported when none approved")
 
+def test_generated_views_reject_invalid_model_paths():
+    with tempfile.TemporaryDirectory() as directory:
+        errors = []
+        check_generated(Path("--help"), Path(directory), errors)
+        assert errors == ["Model path must identify an existing .archimate file within the repository"]
+
+
 if __name__ == "__main__":
+    test_generated_views_reject_invalid_model_paths()
     test_duplicate_relationship_id_rejected()
     test_root_resolved_before_relative_to()
     test_link_fragment_stripped()

@@ -477,16 +477,16 @@ def check_generated(model: Path, generated: Path, errors: list[str]):
     tmp = Path(tempfile.mkdtemp(prefix="archi-render-check-"))
     try:
 
-        model_str = str(model)
-        for ch in ";|&><`$(){}!~*?[]\n\r":
-            if ch in model_str:
-                errors.append(f"Unsafe character {ch!r} in model path: {model_str}")
-                return
-        if ".." in model_str.split("/"):
-            errors.append(f"Path traversal in model path: {model_str}")
+        try:
+            model_path = model.resolve(strict=True)
+            model_path.relative_to(Path.cwd().resolve())
+            if not model_path.is_file() or model_path.suffix != ".archimate":
+                raise ValueError("Expected an ArchiMate model file")
+        except (OSError, ValueError):
+            errors.append("Model path must identify an existing .archimate file within the repository")
             return
         result = subprocess.run(
-            ["archi", "--model", model_str, "render", "--out", str(tmp)],
+            ["archi", f"--model={model_path}", "render", "--out", str(tmp)],
             text=True,
             capture_output=True,
         )
