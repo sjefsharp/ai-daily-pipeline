@@ -307,6 +307,27 @@ def test_issue_url_with_keyword_passes():
     assert code == 0, f"Issue URL with keyword should pass: {code}"
 
 
+def test_issue_url_closing_in_closes_passes():
+
+    body = make_body(closes="Closes https://github.com/owner/repo/issues/120")
+    code, _ = run_validator(body)
+    assert code == 0, f"Issue URL in Closes should pass linkage/base validation: {code}"
+
+
+def test_issue_url_in_related_fails():
+
+    body = make_body(issues="Closes https://github.com/owner/repo/issues/120", closes="none")
+    code, _ = run_validator(body)
+    assert code != 0, f"Closing keyword in an issue URL should fail: {code}"
+
+
+def test_issue_url_wrong_base_fails():
+
+    body = make_body(closes="Closes https://github.com/owner/repo/issues/120")
+    code, _ = run_validator(body, base_ref="feature/x", default_branch="main")
+    assert code != 0, f"Issue URL closing on non-default base should fail: {code}"
+
+
 def test_arbitrary_text_fails():
 
     body = make_body(closes="garbage")
@@ -386,6 +407,9 @@ if __name__ == "__main__":
         test_closing_colon_keyword_passes,
         test_issue_url_without_keyword_fails,
         test_issue_url_with_keyword_passes,
+        test_issue_url_closing_in_closes_passes,
+        test_issue_url_in_related_fails,
+        test_issue_url_wrong_base_fails,
         test_arbitrary_text_fails,
         test_repo_qualified_without_keyword_fails,
         test_wrong_base_closing_fails,

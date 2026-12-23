@@ -217,7 +217,6 @@ def check_closing_references(body):
     if lower in {"none", "none/deferred", "not applicable", ""}:
         return
     found_any_ref = False
-    repo_tail_re = re.compile(r"(?<![A-Za-z0-9_.-])[A-Za-z0-9_.-]++/[A-Za-z0-9_.-]+$")
     for m in ISSUE_REF_RE.finditer(closes_value):
         found_any_ref = True
         before = closes_value[max(0, m.start() - 80):m.start()].rstrip()
@@ -245,12 +244,13 @@ def check_closing_references(body):
 def _ref_closing_status(value):
     if value is None:
         return []
-    results = []
-    for m in ISSUE_REF_RE.finditer(value):
-        before = value[max(0, m.start() - 80):m.start()].rstrip()
-        before = _strip_repo_tail(before)
-        results.append((m.group(2), bool(CLOSING_KEYWORD_RE.search(before))))
-    return results
+    status = {}
+    for pattern, group in ((ISSUE_REF_RE, 2), (ISSUE_URL_RE, 1)):
+        for m in pattern.finditer(value):
+            before = value[max(0, m.start() - 80):m.start()].rstrip()
+            before = _strip_repo_tail(before)
+            status[m.group(group)] = bool(CLOSING_KEYWORD_RE.search(before))
+    return sorted(status.items())
 
 def check_linkage(body):
     section = _extract_section(body, "### Related issues and closing references")
