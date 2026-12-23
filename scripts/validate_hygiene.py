@@ -182,36 +182,64 @@ required_adr_labels = [
     "Vendor-neutrality:",
     "Confirmation:",
 ]
+def parse_scope_primary(scope_val):
+    """Extract primary status before standalone "for" or ";". Do not split on " and ".
+
+    Uses word boundaries for "for" (not inside words) and ";" as a single-char
+    delimiter. O(n) linear — avoids S8786 super-linear backtracking.
+    """
+    return re.split(r"\bfor\b|;", scope_val, maxsplit=1)[0].strip()
+
+
+def has_real_reference(text, field_label):
+    """Return True if the field has at least one real (non-None/deferred) reference."""
+    m = re.search(rf"^- {re.escape(field_label)}:\s*(.+)$", text, re.MULTILINE)
+    if not m:
+        return False
+    val = m.group(1).strip()
+    # Strip backticks and explanations after "; " to check for real IDs.
+    val = val.split(";")[0].strip()
+    val = re.sub(r"`", "", val).strip().rstrip(".")
+    first_token = val.split()[0] if val.split() else ""
+    return bool(first_token) and first_token.lower() not in {
+        "none", "none/deferred", "not modeled/deferred", "not modeled", "deferred", "",
+    }
+
+
+def check_adr_boundary(text, adr_name):
+    """Validate ADR boundary and traceability sections. Returns list of error messages."""
+    errs = []
+    if "## Boundary and traceability" not in text:
+        errs.append(f"{adr_name} is missing the Boundary and traceability section.")
+        return errs
+
+    for label in required_adr_labels:
+        if re.search(rf"^- {re.escape(label)}", text, re.MULTILINE) is None:
+            errs.append(f"{adr_name} is missing {label}")
+
+    scope_match = re.search(r"^- Scope status:\s+(.+)$", text, re.MULTILINE)
+    if scope_match:
+        scope_val = scope_match.group(1).strip()
+        primary = parse_scope_primary(scope_val)
+        if " and " in primary:
+            errs.append(f"{adr_name} Scope status contains conjunction in primary status: {primary!r}")
+
+    has_real = (
+        has_real_reference(text, "Requirement refs")
+        or has_real_reference(text, "Model refs")
+        or has_real_reference(text, "Strategic refs")
+    )
+    if not has_real:
+        errs.append(f"{adr_name} has no real requirement/model/strategic trace (all None/deferred or empty)")
+    return errs
+
+
 adr_files = sorted(adr_dir.glob("adr-*.md"))
 check(len(adr_files) >= 10, "Expected at least ten ADR files under docs/architecture/adr.")
 for adr in adr_files:
     text = adr.read_text(encoding="utf-8")
-    check("## Boundary and traceability" in text, f"{adr.name} is missing the Boundary and traceability section.")
-    for label in required_adr_labels:
-        check(re.search(rf"^- {re.escape(label)}", text, re.MULTILINE) is not None, f"{adr.name} is missing {label}")
-    # Scope status: parse primary status (before " for " or ";") and require exactly one.
-    scope_match = re.search(r"^- Scope status:\s+(.+)$", text, re.MULTILINE)
-    if scope_match:
-        scope_val = scope_match.group(1).strip()
-        # Primary status is the first portion before " for " or ";" without requiring preceding
-        # whitespace on ";" (ADR convention places ";" immediately after backtick-wrapped
-        # statuses). Word-boundary pattern avoids S8786: no leading/trailing \s* on alternation.
-        # "\bfor\b" matches standalone "for" (not inside words); ";" is a single-char delimiter.
-        primary = re.split(r"\bfor\b|;", scope_val, maxsplit=1)[0].strip()
-        check(" and " not in primary, f"{adr.name} Scope status contains conjunction in primary status: {primary!r}")
-    # Reference traceability: at least one real reference across Requirement/Model/Strategic refs.
-    def _real_ref(field_label):
-        m = re.search(rf"^- {re.escape(field_label)}\s*(.+)$", text, re.MULTILINE)
-        if not m:
-            return False
-        val = m.group(1).strip()
-        # Strip backticks and explanations after "; " to check for real IDs.
-        val = val.split(";")[0].strip()
-        val = re.sub(r"`", "", val).strip().rstrip(".")
-        first_token = val.split()[0] if val.split() else ""
-        return bool(first_token) and first_token.lower() not in {"none", "none/deferred", "not modeled/deferred", "not modeled", "deferred", ""}
-    has_real = _real_ref("Requirement refs") or _real_ref("Model refs") or _real_ref("Strategic refs")
-    check(has_real, f"{adr.name} has no real requirement/model/strategic trace (all None/deferred or empty)")
+    for error in check_adr_boundary(text, adr.name):
+        check(False, error)
 
 audio_adr = adr_dir / "adr-010-audio-newsletter-multisurface.md"
 if audio_adr.exists():
