@@ -99,11 +99,20 @@ flowchart LR
 def run_validator(body, title="🧪 test: risk contract", head_ref="feat/test"):
     """Run validate_hygiene.py with the given body and return exit code."""
     env = os.environ.copy()
+    # Resolve base SHA from local repo; fall back to HEAD~1 if origin/main unavailable
+    try:
+        base_sha = subprocess.check_output(
+            ["git", "merge-base", "HEAD", "origin/main"], text=True, cwd=REPO_ROOT
+        ).strip()
+    except subprocess.CalledProcessError:
+        base_sha = subprocess.check_output(
+            ["git", "rev-parse", "HEAD~1"], text=True, cwd=REPO_ROOT
+        ).strip()
     env.update({
         "PR_TITLE": title,
         "PR_BODY": body,
         "HEAD_REF": head_ref,
-        "BASE_SHA": "main",
+        "BASE_SHA": base_sha,
         "HEAD_SHA": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True, cwd=REPO_ROOT
         ).strip(),
