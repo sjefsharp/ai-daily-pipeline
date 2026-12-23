@@ -83,4 +83,5 @@ Record types: ADR (`docs/architecture/adr/`), owner decision record (`owner-deci
 - Assert the policy text and the surface matrix exist in the repo.
 - Assert the selected-answer-is-not-approval rule is stated.
 - Assert the disabled-Discussions fallback path is documented and marked `unverified` for live use.
+- Run `python3 scripts/validate_decision_governance.py` locally and in CI; it exits non-zero if any contract section is missing.
 - Run the existing hygiene/risk validators to confirm no contract regressions.
