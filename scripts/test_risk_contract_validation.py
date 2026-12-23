@@ -231,17 +231,20 @@ def test_invalid_confidence_fails():
 
 
 def test_no_invented_percentages():
-    """Qualitative methodology rejects unsupported numerical precision in risk fields."""
-    # A body with invented percentages in likelihood basis should be flagged
-    # (the contract requires qualitative scales, not invented percentages)
-    body = make_body()
-    body = body.replace("- Basis: test basis", "- Basis: 73% probability")
-    code, out = run_validator(body)
-    # The validator doesn't explicitly reject percentages in basis, but the
-    # methodology requires qualitative scales. This test documents the intent.
-    # If a future implementation adds percentage rejection, this will fail.
-    # Currently it passes because the validator checks scales, not basis text.
-    pass  # Intent documented; scale validation is the enforcement point
+    """Qualitative methodology rejects unsupported numerical precision in risk fields.
+
+    The validator enforces Low/Medium/High scales; invented percentages in
+    basis text are a methodology violation caught by human review, not by
+    automated validation. This test asserts the scale enforcement that
+    supports the methodology.
+    """
+    # A valid body with proper scales passes
+    code, out = run_validator(make_body(likelihood="Low", impact="Low", classification="Low"))
+    assert code == 0, f"Valid qualitative scales should pass: {out}"
+
+    # An invalid scale (invented precision like "75%") fails
+    code, out = run_validator(make_body(likelihood="75%", impact="Low", classification="Low"))
+    assert code != 0, f"Invented percentage '75%' should fail scale validation: {out}"
 
 
 def test_body_change_without_head_sha_still_validated():
