@@ -93,7 +93,7 @@ Each phase contract specifies: producer, consumer, input ports, output ports, ex
 - `baseline.approval`: approver identity, date, rationale
 
 **DoR**: Phase 3 DoD met, review.decision = APPROVE  
-**DoD**: baseline.revision recorded, baseline frozen (no further changes without new proposal)
+**DoD**: baseline.revision equals review.revision exactly, baseline frozen (no further changes without new proposal), baseline approval identity/date/rationale linked to the approved revision
 
 ---
 
