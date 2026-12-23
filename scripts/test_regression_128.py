@@ -12,8 +12,12 @@ import re
 
 
 def parse_primary_scope(scope_val):
-    """Extract primary status before " for " or ";". Do not split on " and "."""
-    primary = re.split(r"\s+(?:for|;)", scope_val, maxsplit=1)[0].strip()
+    """Extract primary status before " for " or ";". Do not split on " and ".
+
+    Pattern avoids catastrophic backtracking (python:S8786): ";" is a single-char
+    delimiter with optional surrounding whitespace; "for" requires surrounding whitespace.
+    """
+    primary = re.split(r"\s*;|\s+for\s+", scope_val, maxsplit=1)[0].strip()
     return primary
 
 
@@ -78,11 +82,70 @@ def test_reference_traceability_with_real_ref():
         "- Model refs: `None/deferred`.\n"
         "- Strategic refs: `None/deferred`.\n"
     )
-    assert has_real_ref(text, "Requirement refs:"), \
+    assert has_real_ref(text, "Requirement refs"), \
         "Real reference with backticks and explanation should pass"
     assert not has_real_ref(text, "Model refs:")
     assert not has_real_ref(text, "Strategic refs:")
     print("PASS: real reference accepted with backticks and explanations")
+
+
+def test_semicolon_without_preceding_whitespace():
+    """Test 3a: ';' with no preceding whitespace is a valid delimiter."""
+    assert parse_primary_scope("`first-slice`; audio deferred") == "`first-slice`"
+    assert parse_primary_scope("operational/CI; GitHub-hosted runner primary") == "operational/CI"
+    print("PASS: semicolon without preceding whitespace parsed correctly")
+
+
+def test_semicolon_with_preceding_whitespace():
+    """Test 3b: ';' with preceding whitespace is also a valid delimiter."""
+    assert parse_primary_scope("`first-slice` ; audio deferred") == "`first-slice`"
+    print("PASS: semicolon with preceding whitespace parsed correctly")
+
+
+def test_for_delimiter_with_surrounding_whitespace():
+    """Test 3c: 'for' with surrounding whitespace is a valid delimiter."""
+    assert parse_primary_scope("`first-slice` for runtime/language/tooling; audio deferred") == "`first-slice`"
+    print("PASS: 'for' delimiter with surrounding whitespace parsed correctly")
+
+
+def test_for_delimiter_not_matched_without_whitespace():
+    """Test 3d: 'for' without surrounding whitespace should not split."""
+    assert parse_primary_scope("firstforx; audio deferred") == "firstforx"
+    print("PASS: 'for' without surrounding whitespace does not split")
+
+
+def test_valid_input_without_delimiters():
+    """Test 3e: Input with no delimiters returns the full string."""
+    assert parse_primary_scope("`first-slice`") == "`first-slice`"
+    assert parse_primary_scope("operational/CI") == "operational/CI"
+    print("PASS: valid input without delimiters returns full string")
+
+
+def test_empty_and_unusual_input():
+    """Test 3f: Empty or unusual input handled safely."""
+    assert parse_primary_scope("") == ""
+    assert parse_primary_scope(";") == ""
+    assert parse_primary_scope("for") == "for"
+    print("PASS: empty and unusual input handled safely")
+
+
+def test_long_input_no_backtracking():
+    """Test 3g: Long inputs with many whitespace chars do not cause catastrophic backtracking."""
+    long_str = "x" + " " * 5000 + "deferred"
+    result = parse_primary_scope(long_str)
+    # No delimiter present, so the full string should be returned (after strip)
+    # The key property is that it completes quickly (no catastrophic backtracking)
+    assert result == long_str.strip()
+    print("PASS: long input (5000 whitespace chars) handled without backtracking")
+
+
+def test_adr_convention_no_whitespace_before_semicolon():
+    """Test 3h: ADR convention 'status; next' (no space before ;) splits correctly."""
+    # Exact pattern from ADR-001/006/008/010
+    assert parse_primary_scope("`first-slice` for runtime/language/tooling; audio is `deferred`; website/content is `optional/future`.") == "`first-slice`"
+    assert parse_primary_scope("`operational/CI`; GitHub-hosted runner primary, self-hosted runner `optional/future` fallback/exception.") == "`operational/CI`"
+    assert parse_primary_scope("`first-slice` for Git canonical + derived SQLite; Neon is `optional/future` managed Postgres; Supabase is `optional/future` auth/storage/realtime extension.") == "`first-slice`"
+    print("PASS: ADR convention patterns parsed correctly")
 
 
 if __name__ == "__main__":
@@ -91,4 +154,12 @@ if __name__ == "__main__":
     test_scope_status_multiple_primary_statuses()
     test_reference_traceability_real_ref()
     test_reference_traceability_with_real_ref()
+    test_semicolon_without_preceding_whitespace()
+    test_semicolon_with_preceding_whitespace()
+    test_for_delimiter_with_surrounding_whitespace()
+    test_for_delimiter_not_matched_without_whitespace()
+    test_valid_input_without_delimiters()
+    test_empty_and_unusual_input()
+    test_long_input_no_backtracking()
+    test_adr_convention_no_whitespace_before_semicolon()
     print("\nAll regression tests passed.")
