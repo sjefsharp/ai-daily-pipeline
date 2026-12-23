@@ -102,6 +102,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: [tests]
     if: ${{ github.event_name == 'pull_request' }}
+    # Enforce PR Review Dashboard artifact publication before merge.
+    # Publish after CI passes and head SHA is verified:
+    #   gh pr-artifact publish <PR> <file> --name 'PR Review Dashboard'
     steps:
       - uses: actions/checkout@v7
         with:
