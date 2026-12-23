@@ -75,4 +75,4 @@ A wording fix to `docs/delivery-charter.md` that clarifies a stage name without 
 
 ## Validation
 
-Run `python3 scripts/validate_decision_records.py <record-file>` to confirm a decision record satisfies the contract. It exits non-zero on any missing required field. The regression suite is `scripts/test_decision_records_validation.py`.
+Run `python3 scripts/validate_decision_records.py <record-file>` to confirm a decision record satisfies the contract. It exits non-zero on any missing required field. The regression suite is `scripts/test_decision_records_validation.py`. Both are discovered by the CI `tests` job (all `scripts/test_*.py` run).
