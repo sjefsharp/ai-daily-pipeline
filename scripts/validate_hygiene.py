@@ -17,6 +17,8 @@ body = os.environ.get("PR_BODY", "")
 head_ref = os.environ.get("HEAD_REF", "")
 base_sha = os.environ.get("BASE_SHA", "")
 head_sha = os.environ.get("HEAD_SHA", "")
+base_ref = os.environ.get("BASE_REF", "")
+default_branch = os.environ.get("DEFAULT_BRANCH", "")
 event_name = os.environ.get("EVENT_NAME") or os.environ.get("GITHUB_EVENT_NAME", "")
 is_pr = event_name == "pull_request"
 
@@ -227,6 +229,51 @@ def check_closing_references(body):
     if not found_any_ref:
         check(False, f"Closing references section has no recognized issue reference, got: {closes_value!r}")
 
+repo_tail_re = re.compile(r"([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)$")
+
+def _ref_closing_status(value):
+    if value is None:
+        return []
+    results = []
+    for m in ISSUE_REF_RE.finditer(value):
+        before = value[max(0, m.start() - 80):m.start()].rstrip()
+        m2 = repo_tail_re.search(before)
+        if m2:
+            before = before[:m2.start()].rstrip()
+        results.append((m.group(2), bool(CLOSING_KEYWORD_RE.search(before))))
+    return results
+
+def check_linkage(body):
+    section = _extract_section(body, "### Related issues and closing references")
+    issues_val = _field_value(section, "Issues:")
+    closes_val = _field_value(section, "Closes:")
+    related = _ref_closing_status(issues_val)
+    closes = _ref_closing_status(closes_val)
+    related_nums = {n for n, c in related if not c}
+    closes_nums = {n for n, c in closes if c}
+    overlap = closes_nums & related_nums
+    if overlap:
+        check(False, f"Issue(s) {sorted(overlap, key=int)} are closed in Closes but also listed as non-closing related; reconcile linkage.")
+    for n, c in related:
+        if c:
+            check(False, f"Related issue #{n} uses a closing keyword in the Issues/Related field; partial work must use non-closing references.")
+    for n, c in closes:
+        if not c:
+            check(False, f"Closing reference #{n} must use a recognized closing keyword (Closes/Fixes/Resolves).")
+
+def check_closing_base(body):
+    if not (base_ref and default_branch):
+        return
+    section = _extract_section(body, "### Related issues and closing references")
+    closes_val = _field_value(section, "Closes:")
+    if closes_val is None:
+        return
+    lower = closes_val.strip().lower()
+    if lower in {"none", "none/deferred", "not applicable", ""}:
+        return
+    if any(c for _, c in _ref_closing_status(closes_val)) and base_ref != default_branch:
+        check(False, f"Closing keywords only take effect when merged to the default branch; base is {base_ref!r} but default is {default_branch!r}.")
+
 def parse_scope_primary(scope_val):
 
     return re.split(r"\bfor\b|;", scope_val, maxsplit=1)[0].strip()
@@ -311,6 +358,8 @@ def main():
 
             check_valid_risk_contract(body)
             check_closing_references(body)
+            check_linkage(body)
+            check_closing_base(body)
         else:
             errors.append("PR_BODY is empty; pass the pull request body to the validator.")
 
