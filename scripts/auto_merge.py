@@ -144,6 +144,16 @@ def main():
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
 
+    parts = args.repo.split("/")
+    if len(parts) != 2 or not all(parts) or args.repo.startswith("-") or any(not all(c.isalnum() or c in "._-" for c in p) for p in parts):
+        raise SystemExit(f"error: --repo must be owner/repo, got: {args.repo!r}")
+    if args.method not in {"squash", "merge", "rebase"}:
+        raise SystemExit(f"error: --method must be one of squash, merge, rebase, got: {args.method!r}")
+    if args.base.startswith("-") or any(c.isspace() for c in args.base) or not all(c.isalnum() or c in "._/-" for c in args.base):
+        raise SystemExit(f"error: --base is not a valid branch name, got: {args.base!r}")
+    if args.expected_head and not (7 <= len(args.expected_head) <= 40 and all(c in "0123456789abcdef" for c in args.expected_head)):
+        raise SystemExit(f"error: --expected-head must be a hex commit SHA, got: {args.expected_head!r}")
+
     repo = fetch_repo(args.repo)
     pr = fetch_pr(args.number)
     checks = fetch_checks(args.number)

@@ -202,7 +202,7 @@ def check_closing_references(body):
     if lower in {"none", "none/deferred", "not applicable", ""}:
         return
     found_any_ref = False
-    repo_tail_re = re.compile(r"([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)$")
+    repo_tail_re = re.compile(r"(?<![A-Za-z0-9_.-])[A-Za-z0-9_.-]++/[A-Za-z0-9_.-]+$")
     for m in ISSUE_REF_RE.finditer(closes_value):
         found_any_ref = True
         before = closes_value[max(0, m.start() - 80):m.start()].rstrip()
@@ -229,7 +229,7 @@ def check_closing_references(body):
     if not found_any_ref:
         check(False, f"Closing references section has no recognized issue reference, got: {closes_value!r}")
 
-repo_tail_re = re.compile(r"([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)$")
+repo_tail_re = re.compile(r"(?<![A-Za-z0-9_.-])[A-Za-z0-9_.-]++/[A-Za-z0-9_.-]+$")
 
 def _ref_closing_status(value):
     if value is None:
