@@ -56,6 +56,15 @@ def test_fallback_section_body_keeps_heading_but_loses_content_fails():
     assert any("unverified" in p.lower() for p in problems), problems
 
 
+def test_decision_surfaces_body_keeps_heading_but_loses_matrix_fails():
+    content = load_policy()
+    body = _extract_section(content, "Decision surfaces")
+    assert body, "fixture: decision surfaces section must exist"
+    headless = content.replace(body.strip(), "See the canonical record locations.")
+    problems = check_policy(headless)
+    assert any("decision surfaces section must map" in p.lower() for p in problems), problems
+
+
 def test_fallback_section_marks_live_path_unverified():
     body = _extract_section(load_policy(), "GitHub Discussions disabled")
     assert "unverified" in body.lower(), body
@@ -75,6 +84,7 @@ if __name__ == "__main__":
         test_missing_discussions_disabled_fails,
         test_missing_record_field_fails,
         test_fallback_section_body_keeps_heading_but_loses_content_fails,
+        test_decision_surfaces_body_keeps_heading_but_loses_matrix_fails,
         test_fallback_section_marks_live_path_unverified,
         test_all_required_fields_present,
     ]

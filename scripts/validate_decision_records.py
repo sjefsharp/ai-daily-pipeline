@@ -40,6 +40,16 @@ REQUIRED_FIELDS = [
 
 STATUSES = ["proposed", "accepted", "rejected", "superseded"]
 
+RECORD_MARKERS = [
+    ("decision identifier", ["decision_id", "adr-", "owner decision record"]),
+    ("date", ["date"]),
+    ("status", ["status"]),
+    ("owner or approver", ["owner", "approver", "decision-makers"]),
+    ("rationale", ["rationale"]),
+    ("alternatives", ["alternatives"]),
+    ("consequences", ["consequences"]),
+]
+
 
 def check_contract(content):
     problems = []
@@ -57,7 +67,33 @@ def check_contract(content):
     return problems
 
 
+def check_record(content):
+    problems = []
+    lower = content.lower()
+    for label, markers in RECORD_MARKERS:
+        if not any(marker.lower() in lower for marker in markers):
+            problems.append(f"missing decision record marker: {label}")
+    return problems
+
+
+def validate_path(path):
+    p = Path(path)
+    if not p.exists():
+        print(f"FAIL: record file not found: {p}")
+        return 1
+    content = p.read_text(encoding="utf-8")
+    problems = check_record(content)
+    if problems:
+        for problem in problems:
+            print(f"FAIL: {problem}")
+        return 1
+    print(f"PASS: decision record satisfies the record markers: {p}")
+    return 0
+
+
 def main():
+    if len(sys.argv) == 2:
+        return validate_path(sys.argv[1])
     if not CONTRACT_PATH.exists():
         print(f"FAIL: contract file not found: {CONTRACT_PATH}")
         return 1
