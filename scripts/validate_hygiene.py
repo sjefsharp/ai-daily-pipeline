@@ -97,7 +97,7 @@ RISK_FIELDS = {
     "### Applicable visual evidence": [],
 }
 
-PLACEHOLDER_RE = re.compile(r"^<!--.*-->$|^-?$|^-$|^none?$", re.MULTILINE | re.IGNORECASE)
+PLACEHOLDER_RE = re.compile(r"^<!--.*-->$|^-?$|^-$|^none?$", re.MULTILINE | re.IGNORECASE | re.DOTALL)
 
 
 def _extract_section(body, heading):
