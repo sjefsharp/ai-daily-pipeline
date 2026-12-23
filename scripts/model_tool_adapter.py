@@ -103,6 +103,8 @@ class ModelToolAdapter:
 
         Proves non-mutation by comparing model file hash before and after.
         Uses render_views_en.py to ensure English output.
+        Only passes --check when output directory already exists, so rendering
+        into a new directory works without pre-existing artifacts.
         """
         hash_before = self._hash_model()
         if hash_before is None:
@@ -112,17 +114,19 @@ class ModelToolAdapter:
                 "tool": self.TOOL,
                 "version": self.VERSION,
             }
+        cmd = [
+            "python3",
+            "scripts/render_views_en.py",
+            "--model",
+            str(self.model_path),
+            "--out",
+            str(out_dir),
+        ]
+        if out_dir.exists():
+            cmd.append("--check")
         try:
             result = subprocess.run(
-                [
-                    "python3",
-                    "scripts/render_views_en.py",
-                    "--model",
-                    str(self.model_path),
-                    "--out",
-                    str(out_dir),
-                    "--check",
-                ],
+                cmd,
                 text=True, capture_output=True,
             )
         except FileNotFoundError:
