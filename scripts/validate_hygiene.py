@@ -17,6 +17,8 @@ body = os.environ.get("PR_BODY", "")
 head_ref = os.environ.get("HEAD_REF", "")
 base_sha = os.environ.get("BASE_SHA", "")
 head_sha = os.environ.get("HEAD_SHA", "")
+base_ref = os.environ.get("BASE_REF", "")
+default_branch = os.environ.get("DEFAULT_BRANCH", "")
 event_name = os.environ.get("EVENT_NAME") or os.environ.get("GITHUB_EVENT_NAME", "")
 is_pr = event_name == "pull_request"
 
@@ -183,12 +185,24 @@ CLOSING_KEYWORD_RE = re.compile(
     r"\b(close|closes|closed|fix|fixes|fixed|resolve|resolves|resolved):?\s*$",
     re.IGNORECASE,
 )
-ISSUE_REF_RE = re.compile(r"(?:([A-Za-z0-9_.-]+)/)?#(\d+)")
-ISSUE_URL_RE = re.compile(
-    r"https?://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/issues/(\d+)",
-    re.IGNORECASE,
-)
+ISSUE_REF_RE = re.compile(r"#(\d+)")
+ISSUE_URL_RE = re.compile(r"https?://github\.com/[^/]+/[^/]+/issues/(\d+)", re.IGNORECASE)
 
+
+REPO_CHARS = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-")
+
+def _strip_repo_tail(text):
+    slash = text.rfind("/")
+    if slash <= 0:
+        return text
+    start = slash
+    while start > 0 and text[start - 1] in REPO_CHARS:
+        start -= 1
+    owner = text[start:slash]
+    repo = text[slash + 1:]
+    if not owner or not repo or any(c not in REPO_CHARS for c in repo):
+        return text
+    return text[:start].rstrip()
 
 def check_closing_references(body):
     section = _extract_section(body, "### Related issues and closing references")
@@ -200,17 +214,14 @@ def check_closing_references(body):
     if lower in {"none", "none/deferred", "not applicable", ""}:
         return
     found_any_ref = False
-    repo_tail_re = re.compile(r"([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)$")
     for m in ISSUE_REF_RE.finditer(closes_value):
         found_any_ref = True
         before = closes_value[max(0, m.start() - 80):m.start()].rstrip()
-        m2 = repo_tail_re.search(before)
-        if m2:
-            before = before[:m2.start()].rstrip()
+        before = _strip_repo_tail(before)
         if not CLOSING_KEYWORD_RE.search(before):
             check(
                 False,
-                f"Closing reference #{m.group(2)} must use a recognized closing keyword "
+                f"Closing reference #{m.group(1)} must use a recognized closing keyword "
                 f"(Closes/Fixes/Resolves), got: {closes_value!r}",
             )
             return
@@ -226,6 +237,43 @@ def check_closing_references(body):
             return
     if not found_any_ref:
         check(False, f"Closing references section has no recognized issue reference, got: {closes_value!r}")
+
+def _ref_closing_status(value):
+    if value is None:
+        return []
+    status = {}
+    for pattern, group in ((ISSUE_REF_RE, 1), (ISSUE_URL_RE, 1)):
+        for m in pattern.finditer(value):
+            before = value[max(0, m.start() - 80):m.start()].rstrip()
+            before = _strip_repo_tail(before)
+            status[m.group(group)] = bool(CLOSING_KEYWORD_RE.search(before))
+    return sorted(status.items())
+
+def check_linkage(body):
+    section = _extract_section(body, "### Related issues and closing references")
+    issues_val = _field_value(section, "Issues:")
+    closes_val = _field_value(section, "Closes:")
+    related = _ref_closing_status(issues_val)
+    closes = _ref_closing_status(closes_val)
+    for n, c in related:
+        if c:
+            check(False, f"Related issue #{n} uses a closing keyword in the Issues/Related field; partial work must use non-closing references.")
+    for n, c in closes:
+        if not c:
+            check(False, f"Closing reference #{n} must use a recognized closing keyword (Closes/Fixes/Resolves).")
+
+def check_closing_base(body):
+    if not (base_ref and default_branch):
+        return
+    section = _extract_section(body, "### Related issues and closing references")
+    closes_val = _field_value(section, "Closes:")
+    if closes_val is None:
+        return
+    lower = closes_val.strip().lower()
+    if lower in {"none", "none/deferred", "not applicable", ""}:
+        return
+    if any(c for _, c in _ref_closing_status(closes_val)) and base_ref != default_branch:
+        check(False, f"Closing keywords only take effect when merged to the default branch; base is {base_ref!r} but default is {default_branch!r}.")
 
 def parse_scope_primary(scope_val):
 
@@ -311,6 +359,8 @@ def main():
 
             check_valid_risk_contract(body)
             check_closing_references(body)
+            check_linkage(body)
+            check_closing_base(body)
         else:
             errors.append("PR_BODY is empty; pass the pull request body to the validator.")
 
