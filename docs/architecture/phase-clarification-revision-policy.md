@@ -151,3 +151,13 @@ flowchart LR
 - Reconcile human replies before closing
 - Use `/learn` or `/refine` for verified reusable lessons; inspect the diff and run regression checks
 - Report exact evidence or blockers; preserve unrelated work and approved decisions
+
+## Maintenance
+
+Review this policy at each phase transition. Update when:
+- Phase gate criteria change
+- New phases are added or removed
+- Owner decision authority changes
+- #60 or #85 are revised
+
+Record all changes in the project change log with approver, date, and scope.
