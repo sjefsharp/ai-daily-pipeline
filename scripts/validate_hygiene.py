@@ -193,11 +193,11 @@ for adr in adr_files:
     scope_match = re.search(r"^- Scope status:\s*(.+)$", text, re.MULTILINE)
     if scope_match:
         scope_val = scope_match.group(1).strip()
-        # Primary status is the first portion before " for " or ";". Do NOT split on " and "
-        # because "and" can be a conjunction of multiple primary statuses. The semicolon
-        # delimiter does not require preceding whitespace (ADR convention places ";"
-        # immediately after backtick-wrapped statuses).
-        primary = re.split(r"\s*(?:for|;)\s*", scope_val, maxsplit=1)[0].strip()
+        # Primary status is the first portion before " for " or ";" without requiring preceding
+        # whitespace on ";" (ADR convention places ";" immediately after backtick-wrapped
+        # statuses). Pattern avoids catastrophic backtracking: ";" is a single-char delimiter
+        # with optional surrounding whitespace, and "for" requires surrounding whitespace.
+        primary = re.split(r"\s*;|\s+for\s+", scope_val, maxsplit=1)[0].strip()
         check(" and " not in primary, f"{adr.name} Scope status contains conjunction in primary status: {primary!r}")
     # Reference traceability: at least one real reference across Requirement/Model/Strategic refs.
     def _real_ref(field_label):
