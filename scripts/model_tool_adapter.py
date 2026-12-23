@@ -102,21 +102,47 @@ class ModelToolAdapter:
         """Render views to output directory. Read-only: does not mutate model.
 
         Proves non-mutation by comparing model file hash before and after.
+        Uses render_views_en.py to ensure English output.
+        Only passes --check when output directory already exists, so rendering
+        into a new directory works without pre-existing artifacts.
         """
-        self._model_hash_before = self._hash_model()
+        hash_before = self._hash_model()
+        if hash_before is None:
+            return {
+                "ok": False,
+                "error": f"Model file not found or unreadable: {self.model_path}",
+                "tool": self.TOOL,
+                "version": self.VERSION,
+            }
+        cmd = [
+            "python3",
+            "scripts/render_views_en.py",
+            "--model",
+            str(self.model_path),
+            "--out",
+            str(out_dir),
+        ]
+        if out_dir.exists():
+            cmd.append("--check")
         try:
             result = subprocess.run(
-                ["archi", "--model", str(self.model_path), "render", "--out", str(out_dir)],
-                text=True, capture_output=True, check=True,
+                cmd,
+                text=True, capture_output=True,
             )
-        except subprocess.CalledProcessError as exc:
-            return {"ok": False, "error": exc.stderr or str(exc), "tool": self.TOOL, "version": self.VERSION}
         except FileNotFoundError:
-            return {"ok": False, "error": "archi-cli not found", "tool": self.TOOL, "version": self.VERSION}
+            return {"ok": False, "error": "render_views_en.py not found", "tool": self.TOOL, "version": self.VERSION}
+
+        if result.returncode != 0:
+            return {
+                "ok": False,
+                "error": result.stderr or result.stdout or "render failed",
+                "tool": self.TOOL,
+                "version": self.VERSION,
+            }
 
         # Prove rendering is non-mutating
         hash_after = self._hash_model()
-        if hash_after != self._model_hash_before:
+        if hash_after is None or hash_after != hash_before:
             return {
                 "ok": False,
                 "error": "Rendering mutated canonical model content (hash changed)",
@@ -155,12 +181,15 @@ class ModelToolAdapter:
 
     # ------------------------------------------------------------------ util
 
-    def _hash_model(self) -> str:
-        h = hashlib.sha256()
-        with open(self.model_path, "rb") as f:
-            for chunk in iter(lambda: f.read(8192), b""):
-                h.update(chunk)
-        return h.hexdigest()
+    def _hash_model(self) -> str | None:
+        try:
+            h = hashlib.sha256()
+            with open(self.model_path, "rb") as f:
+                for chunk in iter(lambda: f.read(8192), b""):
+                    h.update(chunk)
+            return h.hexdigest()
+        except (FileNotFoundError, OSError) as exc:
+            return None
 
 
 class SubstituteAdapter(ModelToolAdapter):
@@ -213,16 +242,26 @@ def main() -> int:
 
     adapter = ModelToolAdapter(model)
 
+    exit_code = 0
+
     print("=== Capabilities ===")
     print(json.dumps(adapter.capabilities()["result"], indent=2))
 
     print("\n=== Read stats ===")
     stats = adapter.read_stats()
-    print(stats["result"] if stats["ok"] else stats["error"])
+    if stats["ok"]:
+        print(stats["result"])
+    else:
+        print(stats["error"], file=sys.stderr)
+        exit_code = 1
 
     print("\n=== Validate ===")
     val = adapter.validate()
-    print(val["result"] if val["ok"] else val["error"])
+    if val["ok"]:
+        print(val["result"])
+    else:
+        print(val["error"], file=sys.stderr)
+        exit_code = 1
 
     print("\n=== Render (non-mutation proof) ===")
     render = adapter.render()
@@ -230,14 +269,15 @@ def main() -> int:
         print(render["result"])
         print(f"Model unchanged: {render.get('model_unchanged')}")
     else:
-        print(render["error"])
+        print(render["error"], file=sys.stderr)
+        exit_code = 1
 
     print("\n=== Substitute adapter (migration limits) ===")
     sub = SubstituteAdapter(model)
     sub_caps = sub.capabilities()["result"]
     print(f"Migration limit: {sub_caps['migration_limit']}")
 
-    return 0
+    return exit_code
 
 
 if __name__ == "__main__":
