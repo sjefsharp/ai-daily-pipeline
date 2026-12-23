@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import re
 import sys
 from pathlib import Path
 
@@ -11,6 +12,8 @@ POLICY_REQUIRED_MARKERS = [
     "Decision record contract",
     "Promotion and closure",
     "Testing and verification",
+    "Issue-comment approval record",
+    "highest matching risk level",
 ]
 
 ESCALATION_ROWS = ["| Low |", "| Medium |", "| High |"]
@@ -29,6 +32,26 @@ RECORD_FIELDS = [
     "`reversibility`",
 ]
 
+FALLBACK_MARKERS = ["issue comment", "PR review", "unverified"]
+
+
+def _escape_heading(heading):
+    return re.sub(r"([\\^$.|?*+(){}])", r"\\\1", heading)
+
+
+def _extract_section(content, heading):
+    pattern = re.compile(
+        rf"^#{{1,6}}\s+{_escape_heading(heading)}\s*$", re.MULTILINE | re.IGNORECASE
+    )
+    match = pattern.search(content)
+    if not match:
+        return ""
+    start = match.end()
+    rest = content[start:]
+    next_heading = re.search(r"^#{1,6}\s+\S", rest, re.MULTILINE)
+    end = next_heading.start() if next_heading else len(rest)
+    return rest[:end]
+
 
 def check_policy(content):
     problems = []
@@ -45,6 +68,14 @@ def check_policy(content):
         problems.append("must state selected answer is not approval")
     if "discussions disabled" not in content.lower():
         problems.append("must document disabled Discussions fallback")
+
+    fallback_body = _extract_section(content, "GitHub Discussions disabled")
+    if fallback_body:
+        for marker in FALLBACK_MARKERS:
+            if marker.lower() not in fallback_body.lower():
+                problems.append(
+                    f"GitHub Discussions disabled section must address: {marker}"
+                )
     return problems
 
 

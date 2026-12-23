@@ -25,9 +25,11 @@ Rules of thumb:
 
 | Role | Can | Cannot |
 |---|---|---|
-| Owner (`sjefsharp`) | Approve decisions, change strategic intent or boundaries, authorize live policy/credential changes | — |
+| Owner (`sjefsharp`) | Approve decisions, change strategic intent or boundaries, authorize live policy or credential changes | — |
 | Contributor / agent | Propose, ask clarifying questions, comment, run verification | Approve strategic intent, change approved requirements, self-approve own PR |
 | Automated review (Codex, SonarCloud, CI) | Report findings and pass/fail | Approve or override owner decisions |
+
+**Issue-comment approval record (AGENTS.md:L70-L70).** Every binding decision must also be recorded as explicit written approval in an issue comment with approver, date, and scope, and the canonical document must be updated (`approved: yes` / change control). A PR or ADR decision record links to that evidence; it does not replace it. A decision accepted only in a PR or ADR, without the issue-comment approval record, is not binding.
 
 Only the owner's explicit written approval in the issue/PR/ADR record makes a decision accepted. A maintainer or agent comment is evidence, not approval.
 
@@ -48,6 +50,8 @@ Acceptance requires all of:
 | Low | Wording, docs clarification, non-behavioral cleanup | Rationale in issue/ADR comment; owner approver |
 | Medium | Behavior change in pipeline/CI, new tool or dependency within existing scope | Rationale, alternatives, residual risks, owner approver, test evidence |
 | High | Scope change, architecture model change, new dependency, live policy/credential change, delivery surface change | ADR with full record, change-control request, explicit owner approval, validation before and after |
+
+**Overlapping categories.** When a change matches more than one row (for example, a new dependency fits both "new tool or dependency within existing scope" at Medium and unqualified "new dependency" at High), the highest matching risk level applies. Qualify which dependencies belong to each category; never follow a lower row while omitting the higher row's evidence.
 
 Escalate up one risk level when reversibility is low or blast radius is wide.
 
