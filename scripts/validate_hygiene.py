@@ -158,10 +158,18 @@ def check_valid_risk_contract(body):
         # Free-form sections (empty field lists) need non-placeholder content
         # beneath the heading, not just the heading itself.
         if not fields:
-            content_lines = [
-                ln for ln in section.splitlines()[1:]
-                if ln.strip() and not ln.strip().startswith("<!--")
-            ]
+            content_lines = []
+            for ln in section.splitlines()[1:]:
+                stripped = ln.strip()
+                if not stripped:
+                    continue
+                # Strip list markers (-, *, 1.) before checking for placeholders
+                stripped = re.sub(r"^[-*]\s+", "", stripped)
+                stripped = re.sub(r"^\d+\.\s+", "", stripped)
+                # Skip HTML comment placeholders (possibly with list marker)
+                if re.match(r"^<!--.*-->\s*$", stripped, re.DOTALL):
+                    continue
+                content_lines.append(ln)
             check(
                 bool(content_lines),
                 f"PR body risk section has no content: {heading}",

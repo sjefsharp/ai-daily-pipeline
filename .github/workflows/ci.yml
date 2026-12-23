@@ -76,3 +76,19 @@ jobs:
           else
             node scripts/commitlint_gitmoji.mjs --last
           fi
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+      - name: Run regression tests
+        run: |
+          for test in scripts/test_*.py; do
+            echo "=== Running $test ==="
+            python3 "$test" || exit 1
+          done
