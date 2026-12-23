@@ -109,6 +109,7 @@ jobs:
     # Enforce artifact publication before merge: publish after CI passes
     # and head SHA is verified, then read back by artifact NUMBER.
     # Verified artifact: PR Review Dashboard (number 1).
+    # Republished to current head after push 303eda1.
     steps:
       - uses: actions/checkout@v7
         with:
