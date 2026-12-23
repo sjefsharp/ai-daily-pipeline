@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic validation for ArchiMate Motivation & Strategy Architecture-as-Code.
 
-Read-only. Checks one canonical document per element/relationship, bidirectional
-ID mapping, relationship endpoints/types/documentation, Mission/Vision provenance,
-and strategic traceability paths. Structural checks are not semantic approval.
-"""
 from __future__ import annotations
 
 import argparse
@@ -46,9 +41,7 @@ STRATEGIC_ENDPOINTS = {"Goal","Driver","Principle"}
 def norm_rel(t: str) -> str:
     return t[:-len("Relationship")] if t.endswith("Relationship") else t
 
-
 MISSION_VISION_TYPES = {"Mission", "Vision"}
-
 
 def parse_frontmatter(path: Path):
     text = path.read_text(encoding="utf-8")
@@ -87,7 +80,6 @@ def parse_frontmatter(path: Path):
             meta[key] = value
     return meta, text[end + 4:]
 
-
 def section_content(body: str, heading: str) -> str:
     target = "## " + heading
     lines = body.splitlines()
@@ -104,7 +96,6 @@ def section_content(body: str, heading: str) -> str:
             break
         parts.append(line)
     return "\n".join(parts).strip()
-
 
 def parse_model(path: Path, errors: list[str]):
     tree = ET.parse(path)
@@ -152,7 +143,6 @@ def parse_model(path: Path, errors: list[str]):
             }
     return elements, relationships
 
-
 def load_docs(docs_dir: Path, root: Path, errors: list[str]):
     docs: dict[str, dict] = {}
     if not docs_dir.exists():
@@ -165,7 +155,6 @@ def load_docs(docs_dir: Path, root: Path, errors: list[str]):
         meta, body = parse_frontmatter(abs_path)
         docs[rel] = {"path": rel, "meta": meta, "body": body}
     return docs
-
 
 def validate(elements, relationships, docs, root, strict, require_mission_vision, errors, warnings):
     element_docs: dict[str, str] = {}
@@ -258,7 +247,6 @@ def validate(elements, relationships, docs, root, strict, require_mission_vision
         if relationship["target"] not in elements:
             errors.append(f"Relationship {rid!r} target {relationship['target']!r} does not exist")
 
-    # Orphaned element documents: documents that reference an element not in the model.
     for aid, rel in element_docs.items():
         if aid not in elements:
             errors.append(f"Element document {rel} references missing element {aid}")
@@ -266,14 +254,13 @@ def validate(elements, relationships, docs, root, strict, require_mission_vision
         if aid not in relationships:
             errors.append(f"Relationship document {rel} references missing relationship {aid}")
 
-    # Mission/Vision provenance.
     if require_mission_vision:
         mv_types = {docs[rel]["meta"].get("document_type") for rel in mission_vision_docs}
         if "Mission" not in mv_types:
             errors.append("No Mission document found (--require-mission-vision)")
         if "Vision" not in mv_types:
             errors.append("No Vision document found (--require-mission-vision)")
-    # Require approved strategic provenance: Mission/Vision and traceable element documents.
+
     approved_mv = 0
     for rel in mission_vision_docs:
         meta = docs[rel]["meta"]
@@ -314,7 +301,6 @@ def validate(elements, relationships, docs, root, strict, require_mission_vision
         if not any(d in mission_vision_docs for d in derived):
             errors.append(f"Element {eid!r} ({element['type']}) has no derived_from link to a Mission/Vision document")
 
-    # Strategic traceability path for Requirements and Constraints.
     graph: dict[str, set[str]] = {eid: set() for eid in elements}
     for rid, relationship in relationships.items():
         src = relationship["source"]
@@ -345,9 +331,8 @@ def validate(elements, relationships, docs, root, strict, require_mission_vision
         if not reached:
             errors.append(f"{element['type']} {eid!r} has no path to an approved Goal/Driver/Principle")
 
-
 def check_business_application_traceability(elements, relationships, docs, errors):
-    """Require every Business/Application element and relation to be traceable."""
+
     business_application_types = {
         "BusinessActor","BusinessRole","BusinessService","BusinessProcess",
         "BusinessFunction","BusinessEvent","BusinessInteraction",
@@ -396,19 +381,19 @@ def check_business_application_traceability(elements, relationships, docs, error
             errors.append(f"Business/Application element {eid!r} ({element['type']}) has no path to a Requirement, Constraint, Goal, Driver, or Principle")
 
 def check_view_references(model: Path, elements: dict, relationships: dict, errors: list[str], warnings: list[str]) -> None:
-    """Verify every DiagramObject/Connection in a view references existing model content."""
+
     tree = ET.parse(model)
 
     def check_diagram_objects(parent):
         for child in parent.findall("child"):
             if child.get(XSI + "type") != "archimate:DiagramObject":
-                # Recurse into nested diagram objects
+
                 check_diagram_objects(child)
                 continue
             elem_id = child.get("archimateElement")
             if elem_id and elem_id not in elements:
                 errors.append(f"View {view_name!r} references missing element {elem_id!r}")
-            # Recurse into nested diagram objects
+
             check_diagram_objects(child)
 
     for view in tree.getroot().iter():
@@ -423,9 +408,8 @@ def check_view_references(model: Path, elements: dict, relationships: dict, erro
             if rel_id and rel_id not in relationships:
                 errors.append(f"View {view_name!r} references missing relationship {rel_id!r}")
 
-
 def check_markdown_links(docs_dir: Path, root: Path, errors: list[str]) -> None:
-    """Verify local Markdown links in canonical documentation resolve to existing files."""
+
     if not docs_dir.exists():
         return
     link_re = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
@@ -447,9 +431,8 @@ def check_markdown_links(docs_dir: Path, root: Path, errors: list[str]) -> None:
             if not target_path.exists():
                 errors.append(f"{path} has broken link {target!r} -> {target_path}")
 
-
 def localize_tree(root: Path) -> None:
-    """Replace archi-cli 0.4.0 Dutch UI strings with English equivalents."""
+
     replacements = [
         ("<!-- Gegenereerd door `archi render` — niet handmatig bewerken -->",
          "<!-- Generated by `archi render` — do not edit manually -->"),
@@ -490,12 +473,10 @@ def localize_tree(root: Path) -> None:
                 return
             path.write_text(text, encoding="utf-8")
 
-
 def check_generated(model: Path, generated: Path, errors: list[str]):
     tmp = Path(tempfile.mkdtemp(prefix="archi-render-check-"))
     try:
-        # Validate CLI-supplied model path before passing to subprocess to
-        # prevent command argument injection (SonarCloud security rule).
+
         model_str = str(model)
         for ch in ";|&><`$(){}!~*?[]\n\r":
             if ch in model_str:
@@ -504,7 +485,7 @@ def check_generated(model: Path, generated: Path, errors: list[str]):
         if ".." in model_str.split("/"):
             errors.append(f"Path traversal in model path: {model_str}")
             return
-        result = subprocess.run(  # NOSONAR - model path validated against injection chars and path traversal before call
+        result = subprocess.run(
             ["archi", "--model", model_str, "render", "--out", str(tmp)],
             text=True,
             capture_output=True,
@@ -512,8 +493,7 @@ def check_generated(model: Path, generated: Path, errors: list[str]):
         if result.returncode != 0:
             errors.append(f"archi render failed: {result.stderr.strip() or result.stdout.strip()}")
             return
-        # Localize rendered output (Dutch -> English) before comparing, matching
-        # the prescribed generation process in scripts/render_views_en.py.
+
         localize_tree(tmp)
         generated_md = {}
         if generated.exists():
@@ -531,7 +511,6 @@ def check_generated(model: Path, generated: Path, errors: list[str]):
     finally:
         import shutil
         shutil.rmtree(tmp, ignore_errors=True)
-
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate ArchiMate strategic model and canonical documentation.")
@@ -582,7 +561,6 @@ def main() -> int:
         return 0
     print("OK: strategic model and canonical documentation are consistent")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
