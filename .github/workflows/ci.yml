@@ -121,7 +121,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          NAMES=$(gh api "repos/sjefsharp/ai-daily-pipeline/pulls/${PR_NUMBER}/artifacts" --jq '.[].name' 2>/dev/null || true)
+          NAMES=$(gh pr-artifact list "$PR_NUMBER" --commit all --json name --jq '.[].name' 2>/dev/null || true)
           if echo "$NAMES" | grep -qx "PR Review Dashboard"; then
             echo "PR Review Dashboard artifact found for PR $PR_NUMBER"
             exit 0
