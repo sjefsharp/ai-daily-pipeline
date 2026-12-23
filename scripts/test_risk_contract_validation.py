@@ -108,14 +108,21 @@ def run_validator(body, title="🧪 test: risk contract", head_ref="feat/test"):
         base_sha = subprocess.check_output(
             ["git", "rev-parse", "HEAD~1"], text=True, cwd=REPO_ROOT
         ).strip()
+    # Resolve head SHA: prefer PR head ref (not merge commit) in CI
+    try:
+        head_sha_val = subprocess.check_output(
+            ["git", "rev-parse", os.environ.get("GITHUB_HEAD_REF", "HEAD")], text=True, cwd=REPO_ROOT
+        ).strip()
+    except subprocess.CalledProcessError:
+        head_sha_val = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, cwd=REPO_ROOT
+        ).strip()
     env.update({
         "PR_TITLE": title,
         "PR_BODY": body,
         "HEAD_REF": head_ref,
         "BASE_SHA": base_sha,
-        "HEAD_SHA": subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], text=True, cwd=REPO_ROOT
-        ).strip(),
+        "HEAD_SHA": head_sha_val,
         "EVENT_NAME": "pull_request",
     })
     result = subprocess.run(
