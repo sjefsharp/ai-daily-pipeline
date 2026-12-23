@@ -8,10 +8,10 @@ NON_SUCCESS = {"failure", "cancelled", "timed_out", "action_required", "stale"}
 PENDING = {"pending", "queued", "in_progress", "waiting", "required"}
 
 
-def run_gh(args):
-    result = subprocess.run(["gh", *args], capture_output=True, text=True)
+def run_gh(argv):
+    result = subprocess.run(["gh", *argv], capture_output=True, text=True)
     if result.returncode != 0:
-        raise RuntimeError(result.stderr.strip() or f"gh {' '.join(args)} failed")
+        raise RuntimeError(result.stderr.strip() or f"gh {' '.join(argv)} failed")
     return result.stdout
 
 

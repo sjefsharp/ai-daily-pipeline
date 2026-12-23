@@ -192,6 +192,21 @@ ISSUE_URL_RE = re.compile(
 )
 
 
+REPO_CHARS = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-")
+
+def _strip_repo_tail(text):
+    slash = text.rfind("/")
+    if slash <= 0:
+        return text
+    start = slash
+    while start > 0 and text[start - 1] in REPO_CHARS:
+        start -= 1
+    owner = text[start:slash]
+    repo = text[slash + 1:]
+    if not owner or not repo or any(c not in REPO_CHARS for c in repo):
+        return text
+    return text[:start].rstrip()
+
 def check_closing_references(body):
     section = _extract_section(body, "### Related issues and closing references")
     raw_closes = _field_value(section, "Closes:")
@@ -206,9 +221,7 @@ def check_closing_references(body):
     for m in ISSUE_REF_RE.finditer(closes_value):
         found_any_ref = True
         before = closes_value[max(0, m.start() - 80):m.start()].rstrip()
-        m2 = repo_tail_re.search(before)
-        if m2:
-            before = before[:m2.start()].rstrip()
+        before = _strip_repo_tail(before)
         if not CLOSING_KEYWORD_RE.search(before):
             check(
                 False,
@@ -229,17 +242,13 @@ def check_closing_references(body):
     if not found_any_ref:
         check(False, f"Closing references section has no recognized issue reference, got: {closes_value!r}")
 
-repo_tail_re = re.compile(r"(?<![A-Za-z0-9_.-])[A-Za-z0-9_.-]++/[A-Za-z0-9_.-]+$")
-
 def _ref_closing_status(value):
     if value is None:
         return []
     results = []
     for m in ISSUE_REF_RE.finditer(value):
         before = value[max(0, m.start() - 80):m.start()].rstrip()
-        m2 = repo_tail_re.search(before)
-        if m2:
-            before = before[:m2.start()].rstrip()
+        before = _strip_repo_tail(before)
         results.append((m.group(2), bool(CLOSING_KEYWORD_RE.search(before))))
     return results
 
