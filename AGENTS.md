@@ -48,6 +48,7 @@ The repo contains the charter, README, pipeline tooling, and CI. The first workf
 - In this repository: `pnpm install --frozen-lockfile` and `pnpm run lint:commits:last`.
 - Regenerate or verify generated strategic architecture views: `python3 scripts/render_views_en.py --model model/architecture.archimate --out views`; use `--check` to fail on stale or non-English output. Requires `archi-cli` (`archi` v0.4.0) and Python 3.12+. Generated views under `views/` are derived artifacts; do not hand-edit them.
 - Validate the strategic model and canonical documentation: `python3 scripts/validate_strategic_model.py --model model/architecture.archimate --docs docs --root "$PWD" --strict --check-views --check-links`.
+- Run regression tests: `python3 scripts/test_adr_boundary_validation.py`, `python3 scripts/test_regression_127.py`, and `python3 scripts/test_risk_contract_validation.py`. Each exits non-zero on failure.
 - Before adding a command, define what it checks and add it to this file with the exact invocation.
 
 ## Factory workflow
