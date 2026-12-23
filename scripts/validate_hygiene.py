@@ -179,6 +179,26 @@ def check_valid_risk_contract(body):
             f"likelihood={likelihood!r} impact={impact!r}; expected {expected}",
         )
 
+def _clean_closes(value):
+    value = re.sub(r"^<!--\s*", "", value.strip())
+    value = re.sub(r"\s*-->$", "", value).strip()
+    return value
+
+def check_closing_references(body):
+    section = _extract_section(body, "### Related issues and closing references")
+    raw_closes = _field_value(section, "Closes:")
+    if raw_closes is None:
+        return
+    closes_value = _clean_closes(raw_closes)
+    if not closes_value or closes_value.lower() in {"none", "none/deferred", "not applicable"}:
+        return
+    for m in re.finditer(r"#(\d+)", closes_value):
+        start = m.start()
+        preceding = closes_value[max(0, start - 40):start]
+        if not re.search(r"\b(Closes|Fixes|Resolves)\b\s*$", preceding, re.IGNORECASE):
+            check(False, f"Closing reference #{m.group(1)} must use a closing keyword (Closes/Fixes/Resolves), got: {closes_value!r}")
+            return
+
 def parse_scope_primary(scope_val):
 
     return re.split(r"\bfor\b|;", scope_val, maxsplit=1)[0].strip()
@@ -262,6 +282,7 @@ def main():
             check(has_mermaid_section(body), "PR body must include a mermaid diagram in its own identifiable section, such as a `## Diagram` heading.")
 
             check_valid_risk_contract(body)
+            check_closing_references(body)
         else:
             errors.append("PR_BODY is empty; pass the pull request body to the validator.")
 
