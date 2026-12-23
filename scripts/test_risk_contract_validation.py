@@ -261,6 +261,13 @@ def test_bare_number_fails():
     assert code != 0, f"Bare #number should fail: {code}"
 
 
+def test_mixed_bare_and_keyword_fails():
+
+    body = make_body(closes="Closes #120 and Related to #121")
+    code, _ = run_validator(body)
+    assert code != 0, f"Bare #121 mixed with a keyword should fail: {code}"
+
+
 if __name__ == "__main__":
     tests = [
         test_valid_complete_contract_passes,
@@ -284,6 +291,7 @@ if __name__ == "__main__":
         test_placeholder_closes_fails,
         test_bare_issue_reference_fails,
         test_bare_number_fails,
+        test_mixed_bare_and_keyword_fails,
     ]
     passed = 0
     for test in tests:
