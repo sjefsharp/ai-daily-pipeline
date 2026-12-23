@@ -80,7 +80,7 @@ flowchart LR
 """
     return body
 
-def run_validator(body, title="🧪 test: risk contract", head_ref="feat/test"):
+def run_validator(body, title="🧪 test: risk contract", head_ref="feat/test", base_ref=None, default_branch=None):
 
     env = os.environ.copy()
 
@@ -115,6 +115,10 @@ def run_validator(body, title="🧪 test: risk contract", head_ref="feat/test"):
         "HEAD_SHA": head_sha_val,
         "EVENT_NAME": "pull_request",
     })
+    if base_ref is not None:
+        env["BASE_REF"] = base_ref
+    if default_branch is not None:
+        env["DEFAULT_BRANCH"] = default_branch
     result = subprocess.run(
         ["python3", str(VALIDATE_SCRIPT)],
         capture_output=True, text=True, env=env, cwd=REPO_ROOT,
@@ -318,6 +322,41 @@ def test_repo_qualified_without_keyword_fails():
 
 
 
+def test_wrong_base_closing_fails():
+
+    body = make_body(closes="Closes #120")
+    code, _ = run_validator(body, base_ref="feature/x", default_branch="main")
+    assert code != 0, f"Closing keyword on non-default base should fail: {code}"
+
+
+def test_partial_work_uses_non_closing_passes():
+
+    body = make_body(issues="Related to #120", closes="none")
+    code, _ = run_validator(body)
+    assert code == 0, f"Partial work with non-closing reference should pass: {code}"
+
+
+def test_partial_different_issue_passes():
+
+    body = make_body(issues="Related to #120", closes="Closes #121")
+    code, _ = run_validator(body)
+    assert code == 0, f"Partial related + different closing should pass: {code}"
+
+
+def test_partial_with_closing_keyword_fails():
+
+    body = make_body(issues="Closes #120", closes="none")
+    code, _ = run_validator(body)
+    assert code != 0, f"Closing keyword in Related field should fail: {code}"
+
+
+def test_closing_issue_in_both_passes():
+
+    body = make_body(issues="Related to #120", closes="Closes #120")
+    code, _ = run_validator(body)
+    assert code == 0, f"Closing issue also listed in related (convention) should pass: {code}"
+
+
 if __name__ == "__main__":
     tests = [
         test_valid_complete_contract_passes,
@@ -349,6 +388,11 @@ if __name__ == "__main__":
         test_issue_url_with_keyword_passes,
         test_arbitrary_text_fails,
         test_repo_qualified_without_keyword_fails,
+        test_wrong_base_closing_fails,
+        test_partial_work_uses_non_closing_passes,
+        test_partial_different_issue_passes,
+        test_partial_with_closing_keyword_fails,
+        test_closing_issue_in_both_passes,
     ]
     passed = 0
     for test in tests:
