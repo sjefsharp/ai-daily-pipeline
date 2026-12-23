@@ -76,6 +76,9 @@ The repo contains the charter, README, pipeline tooling, and CI. The first workf
 - The PR title requires an allowed gitmoji and follows Conventional Commits. Commit messages may include an allowed gitmoji optionally. The commitlint CI job checks them.
 - The PR body follows the required sections, checks its boxes, and includes a mermaid diagram in its own `## Diagram` section. The `repo-hygiene` CI job checks this.
 - The commit-msg hook covers commit messages; CI covers PR title and body.
+- SonarCloud: when `SonarCloud Code Analysis` fails or a PR is blocked, query the actual Quality Gate (`GET /api/qualitygates/project_status?projectKey=...&pullRequest=...`) and issues (`GET /api/issues/search?...&pullRequest=...`) — a green GitHub check can coexist with an OPEN SonarCloud issue. For `python:S8786` (super-linear backtracking), fix the regex behavior (word boundaries or fixed delimiters), verify with a scale test on large inputs, and re-query after pushing. Do not disable rules or suppress genuine findings.
+- pr_loop.py: only `SUCCESS` is acceptable for required checks (SKIPPED/NEUTRAL required checks must block, exit 1). Re-read the PR view head SHA after collecting evidence; if it changed, re-loop or exit 2 on timeout. Merge with `--match-head-commit <VERIFIED_SHA>` where supported. Do not treat empty check lists, old head SHAs, or auto-merge requests as proof of readiness.
+- Test file names should describe the behavior under test (e.g. `test_adr_boundary_validation.py`), not PR/issue numbers. Keep PR/issue references in docstrings. Tests should import production functions, not copy logic — copied logic can conceal production defects. Extract production logic into module-level functions first, then import in tests. Verify CI discovers and runs the new test file.
 
 ## Conventions
 
