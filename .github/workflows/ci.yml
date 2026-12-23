@@ -106,6 +106,8 @@ jobs:
     # Publish after CI passes and head SHA is verified:
     #   gh pr-artifact publish <PR> <file> --name 'PR Review Dashboard'
     # Artifact names can't contain parentheses; keep the name plain.
+    # Enforce artifact publication before merge: publish after CI passes
+    # and head SHA is verified, then read back by artifact NUMBER.
     steps:
       - uses: actions/checkout@v7
         with:
