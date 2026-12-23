@@ -268,6 +268,56 @@ def test_mixed_bare_and_keyword_fails():
     assert code != 0, f"Bare #121 mixed with a keyword should fail: {code}"
 
 
+def test_fix_keyword_passes():
+
+    body = make_body(closes="Fix #120")
+    code, _ = run_validator(body)
+    assert code == 0, f"Singular Fix keyword should pass: {code}"
+
+
+def test_fixes_repo_qualified_passes():
+
+    body = make_body(closes="Fixes owner/repo#120")
+    code, _ = run_validator(body)
+    assert code == 0, f"Repo-qualified Fixes should pass: {code}"
+
+
+def test_closing_colon_keyword_passes():
+
+    body = make_body(closes="Closes:#120")
+    code, _ = run_validator(body)
+    assert code == 0, f"Colon-suffixed keyword should pass: {code}"
+
+
+def test_issue_url_without_keyword_fails():
+
+    body = make_body(closes="https://github.com/owner/repo/issues/120")
+    code, _ = run_validator(body)
+    assert code != 0, f"Issue URL without keyword should fail: {code}"
+
+
+def test_issue_url_with_keyword_passes():
+
+    body = make_body(closes="Closes https://github.com/owner/repo/issues/120")
+    code, _ = run_validator(body)
+    assert code == 0, f"Issue URL with keyword should pass: {code}"
+
+
+def test_arbitrary_text_fails():
+
+    body = make_body(closes="garbage")
+    code, _ = run_validator(body)
+    assert code != 0, f"Arbitrary text should fail: {code}"
+
+
+def test_repo_qualified_without_keyword_fails():
+
+    body = make_body(closes="owner/repo#120")
+    code, _ = run_validator(body)
+    assert code != 0, f"Repo-qualified reference without keyword should fail: {code}"
+
+
+
 if __name__ == "__main__":
     tests = [
         test_valid_complete_contract_passes,
@@ -292,6 +342,13 @@ if __name__ == "__main__":
         test_bare_issue_reference_fails,
         test_bare_number_fails,
         test_mixed_bare_and_keyword_fails,
+        test_fix_keyword_passes,
+        test_fixes_repo_qualified_passes,
+        test_closing_colon_keyword_passes,
+        test_issue_url_without_keyword_fails,
+        test_issue_url_with_keyword_passes,
+        test_arbitrary_text_fails,
+        test_repo_qualified_without_keyword_fails,
     ]
     passed = 0
     for test in tests:
