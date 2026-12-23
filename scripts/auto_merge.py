@@ -130,6 +130,18 @@ def gather_rules(repo, base, required_checks, required_approvals, expected_head,
     return build_rules(repo, base, methods, required_checks, required_approvals, expected_head)
 
 
+def validate_cli_args(repo, method, base, expected_head):
+    parts = repo.split("/")
+    if len(parts) != 2 or not all(parts) or repo.startswith("-") or any(not all(c.isalnum() or c in "._-" for c in p) for p in parts):
+        raise SystemExit(f"error: --repo must be owner/repo, got: {repo!r}")
+    if method not in {"squash", "merge", "rebase"}:
+        raise SystemExit(f"error: --method must be one of squash, merge, rebase, got: {method!r}")
+    if base.startswith("-") or any(c.isspace() for c in base) or not all(c.isalnum() or c in "._/-" for c in base):
+        raise SystemExit(f"error: --base is not a valid branch name, got: {base!r}")
+    if expected_head and not (7 <= len(expected_head) <= 40 and all(c in "0123456789abcdef" for c in expected_head)):
+        raise SystemExit(f"error: --expected-head must be a hex commit SHA, got: {expected_head!r}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Safe auto-merge eligibility, request, and post-merge verification.")
     parser.add_argument("--number", type=int, required=True)
@@ -144,15 +156,7 @@ def main():
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
 
-    parts = args.repo.split("/")
-    if len(parts) != 2 or not all(parts) or args.repo.startswith("-") or any(not all(c.isalnum() or c in "._-" for c in p) for p in parts):
-        raise SystemExit(f"error: --repo must be owner/repo, got: {args.repo!r}")
-    if args.method not in {"squash", "merge", "rebase"}:
-        raise SystemExit(f"error: --method must be one of squash, merge, rebase, got: {args.method!r}")
-    if args.base.startswith("-") or any(c.isspace() for c in args.base) or not all(c.isalnum() or c in "._/-" for c in args.base):
-        raise SystemExit(f"error: --base is not a valid branch name, got: {args.base!r}")
-    if args.expected_head and not (7 <= len(args.expected_head) <= 40 and all(c in "0123456789abcdef" for c in args.expected_head)):
-        raise SystemExit(f"error: --expected-head must be a hex commit SHA, got: {args.expected_head!r}")
+    validate_cli_args(args.repo, args.method, args.base, args.expected_head)
 
     repo = fetch_repo(args.repo)
     pr = fetch_pr(args.number)
