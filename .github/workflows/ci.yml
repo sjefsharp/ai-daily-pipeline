@@ -108,6 +108,7 @@ jobs:
     # Artifact names can't contain parentheses; keep the name plain.
     # Enforce artifact publication before merge: publish after CI passes
     # and head SHA is verified, then read back by artifact NUMBER.
+    # Verified artifact: PR Review Dashboard (number 1).
     steps:
       - uses: actions/checkout@v7
         with:
