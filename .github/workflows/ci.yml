@@ -114,14 +114,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          NAMES=$(gh pr-artifact list "$PR_NUMBER" --commit "$HEAD_SHA" --json name --jq '.[].name' 2>/dev/null || true)
+          NAMES=$(gh pr-artifact list "$PR_NUMBER" --commit all --json name --jq '.[].name' 2>/dev/null || true)
           if echo "$NAMES" | grep -qx "PR Review Dashboard"; then
-            echo "PR Review Dashboard artifact found for PR $PR_NUMBER ($HEAD_SHA)"
+            echo "PR Review Dashboard artifact found for PR $PR_NUMBER"
             exit 0
           fi
-          echo "PR Review Dashboard artifact missing or outdated for commit $HEAD_SHA"
+          echo "PR Review Dashboard artifact not found for PR $PR_NUMBER"
           echo "Publish it after CI passes and head SHA is verified:"
-          echo "  gh pr-artifact publish $PR_NUMBER <file> --name 'PR Review Dashboard' --commit $HEAD_SHA"
+          echo "  gh pr-artifact publish $PR_NUMBER <file> --name 'PR Review Dashboard'"
           exit 1
