@@ -130,7 +130,6 @@ def _field_value(section_text, field_label):
     # Strip bold markdown markers: **Value** -> Value, ** Label:** Value -> Value
     value = re.sub(r"^\*\*(.*?)\*\*\s*$", r"\1", value)
     value = re.sub(r"\*\*(.*?)\*\*$", r"\1", value)
-    # Remove trailing list dashes/bullets for single-value fields
     return value if value else None
 
 
@@ -158,14 +157,23 @@ def check_valid_risk_contract(body):
         # Free-form sections (empty field lists) need non-placeholder content
         # beneath the heading, not just the heading itself.
         if not fields:
-            content_lines = [
-                ln for ln in section.splitlines()[1:]
-                if ln.strip() and not ln.strip().startswith("<!--")
-            ]
+            content_lines = []
+            for ln in section.splitlines()[1:]:
+                stripped = ln.strip()
+                if not stripped:
+                    continue
+                # Strip list markers (-, *, 1.) before checking for placeholders
+                stripped = re.sub(r"^[-*]\s+", "", stripped)
+                stripped = re.sub(r"^\d+\.\s+", "", stripped)
+                # Skip HTML comment placeholders (possibly with list marker)
+                if re.match(r"^<!--.*-->\s*$", stripped, re.DOTALL):
+                    continue
+                content_lines.append(ln)
             check(
                 bool(content_lines),
                 f"PR body risk section has no content: {heading}",
             )
+
     # Validate risk scales
     classification = _field_value(_extract_section(body, "### Risk classification"), "Classification:")
     likelihood = _field_value(_extract_section(body, "### Likelihood"), "Scale:")
@@ -194,108 +202,7 @@ def check_valid_risk_contract(body):
             f"likelihood={likelihood!r} impact={impact!r}; expected {expected}",
         )
 
-if is_pr:
-    if title:
-        rest, gitmoji = split_gitmoji(title)
-        check(gitmoji is not None, "PR title must include an allowed gitmoji.")
-        check(bool(commit_re.match(rest)), f"PR title does not follow Conventional Commits: {title!r}")
-    else:
-        errors.append("PR_TITLE is empty; pass the pull request title to the validator.")
 
-    if body:
-        for section in [
-            "## Summary",
-            "## Changes",
-            "## Functional",
-            "## Technical",
-            "## Impact",
-            "## Risk of failure",
-            "## Possible damage",
-            "## Validation",
-        ]:
-            check(section in body, f"PR body is missing {section}")
-        check(not re.search(r"^\s*[-*]\s*\[ \]", body, re.MULTILINE), "PR body has unchecked checkboxes; check them off before review.")
-        check(has_mermaid_section(body), "PR body must include a mermaid diagram in its own identifiable section, such as a `## Diagram` heading.")
-        # Structured risk contract validation
-        check_valid_risk_contract(body)
-    else:
-        errors.append("PR_BODY is empty; pass the pull request body to the validator.")
-
-if head_ref:
-    check(bool(branch_re.match(head_ref)), f"Branch name does not follow Conventional Branch: {head_ref!r}")
-
-if is_pr:
-    if not (base_sha and head_sha):
-        errors.append("PR_BASE_SHA and PR_HEAD_SHA are required for pull request validation.")
-    else:
-        try:
-            commits = subprocess.check_output(
-                ["git", "log", "--format=%s", f"{base_sha}..{head_sha}"],
-                text=True,
-            )
-        except subprocess.CalledProcessError as exc:
-            errors.append(f"Could not read commits between {base_sha} and {head_sha}: {exc}")
-            commits = ""
-        for line in commits.splitlines():
-            line = line.strip()
-            if line:
-                valid, message = check_commit(line)
-                if not valid:
-                    errors.append(message)
-else:
-    target = head_sha if head_sha else None
-    try:
-        if target:
-            commits = subprocess.check_output(
-                ["git", "log", "-1", "--format=%s", target],
-                text=True,
-            )
-        else:
-            commits = subprocess.check_output(
-                ["git", "log", "-1", "--format=%s"],
-                text=True,
-            )
-    except subprocess.CalledProcessError as exc:
-        errors.append(f"Could not read the latest commit: {exc}")
-        commits = ""
-    for line in commits.splitlines():
-        line = line.strip()
-        if line:
-            valid, message = check_commit(line)
-            if not valid:
-                errors.append(message)
-
-changelog = Path("CHANGELOG.md")
-if changelog.exists():
-    text = changelog.read_text(encoding="utf-8")
-    check("## [Unreleased]" in text, "CHANGELOG.md is missing an [Unreleased] section.")
-    types = [
-        "### Added",
-        "### Changed",
-        "### Deprecated",
-        "### Removed",
-        "### Fixed",
-        "### Security",
-    ]
-    check(any(item in text for item in types), "CHANGELOG.md has no Keep a Changelog type section.")
-else:
-    errors.append("CHANGELOG.md is missing; add it or explicitly decide the repository does not use one.")
-
-# ADR boundary contract: every ADR must carry the required traceability fields.
-adr_dir = Path("docs/architecture/adr")
-required_adr_labels = [
-    "Scope status:",
-    "Requirement refs:",
-    "Model refs:",
-    "Strategic refs:",
-    "Delivery boundary:",
-    "Publish boundary:",
-    "Data boundary:",
-    "Runner boundary:",
-    "Key handling:",
-    "Vendor-neutrality:",
-    "Confirmation:",
-]
 def parse_scope_primary(scope_val):
     """Extract primary status before standalone "for" or ";". Do not split on " and ".
 
@@ -327,7 +234,19 @@ def check_adr_boundary(text, adr_name):
         errs.append(f"{adr_name} is missing the Boundary and traceability section.")
         return errs
 
-    for label in required_adr_labels:
+    for label in [
+        "Scope status:",
+        "Requirement refs:",
+        "Model refs:",
+        "Strategic refs:",
+        "Delivery boundary:",
+        "Publish boundary:",
+        "Data boundary:",
+        "Runner boundary:",
+        "Key handling:",
+        "Vendor-neutrality:",
+        "Confirmation:",
+    ]:
         if re.search(rf"^- {re.escape(label)}", text, re.MULTILINE) is None:
             errs.append(f"{adr_name} is missing {label}")
 
@@ -348,35 +267,125 @@ def check_adr_boundary(text, adr_name):
     return errs
 
 
-adr_files = sorted(adr_dir.glob("adr-*.md"))
-check(len(adr_files) >= 10, "Expected at least ten ADR files under docs/architecture/adr.")
-for adr in adr_files:
-    text = adr.read_text(encoding="utf-8")
-    for error in check_adr_boundary(text, adr.name):
-        check(False, error)
+def main():
+    """Run all hygiene checks. Called when script is executed directly."""
+    if is_pr:
+        if title:
+            rest, gitmoji = split_gitmoji(title)
+            check(gitmoji is not None, "PR title must include an allowed gitmoji.")
+            check(bool(commit_re.match(rest)), f"PR title does not follow Conventional Commits: {title!r}")
+        else:
+            errors.append("PR_TITLE is empty; pass the pull request title to the validator.")
 
-audio_adr = adr_dir / "adr-010-audio-newsletter-multisurface.md"
-if audio_adr.exists():
-    text = audio_adr.read_text(encoding="utf-8")
-    check("deferred" in text.lower(), "ADR-010 does not mark audio as deferred.")
-    check(
-        "not delivered in the first slice" in text.lower() or "first slice does not generate audio" in text.lower(),
-        "ADR-010 does not state that audio is not delivered in the first slice.",
-    )
+        if body:
+            for section in [
+                "## Summary",
+                "## Changes",
+                "## Functional",
+                "## Technical",
+                "## Impact",
+                "## Risk of failure",
+                "## Possible damage",
+                "## Validation",
+            ]:
+                check(section in body, f"PR body is missing {section}")
+            check(not re.search(r"^\s*[-*]\s*\[ \]", body, re.MULTILINE), "PR body has unchecked checkboxes; check them off before review.")
+            check(has_mermaid_section(body), "PR body must include a mermaid diagram in its own identifiable section, such as a `## Diagram` heading.")
+            # Structured risk contract validation
+            check_valid_risk_contract(body)
+        else:
+            errors.append("PR_BODY is empty; pass the pull request body to the validator.")
 
-runner_adr = adr_dir / "adr-008-self-hosted-runner-homelab-cicd.md"
-if runner_adr.exists():
-    text = runner_adr.read_text(encoding="utf-8")
-    check(
-        "GitHub-hosted standard runners are the primary" in text,
-        "ADR-008 does not state that GitHub-hosted runners are the primary runner.",
-    )
-    check("fallback" in text.lower(), "ADR-008 does not record the self-hosted fallback path.")
+    if head_ref:
+        check(bool(branch_re.match(head_ref)), f"Branch name does not follow Conventional Branch: {head_ref!r}")
 
-if errors:
-    print("Hygiene checks failed:")
-    for error in errors:
-        print(f"- {error}")
-    sys.exit(1)
+    if is_pr:
+        if not (base_sha and head_sha):
+            errors.append("PR_BASE_SHA and PR_HEAD_SHA are required for pull request validation.")
+        else:
+            try:
+                commits = subprocess.check_output(
+                    ["git", "log", "--format=%s", f"{base_sha}..{head_sha}"],
+                    text=True,
+                )
+            except subprocess.CalledProcessError as exc:
+                errors.append(f"Could not read commits between {base_sha} and {head_sha}: {exc}")
+                commits = ""
+            for line in commits.splitlines():
+                line = line.strip()
+                if line:
+                    valid, message = check_commit(line)
+                    if not valid:
+                        errors.append(message)
+    else:
+        target = head_sha if head_sha else None
+        if target:
+            try:
+                commits = subprocess.check_output(
+                    ["git", "log", "-1", "--format=%s", target],
+                    text=True,
+                )
+            except subprocess.CalledProcessError as exc:
+                errors.append(f"Could not read the latest commit: {exc}")
+                commits = ""
+            for line in commits.splitlines():
+                line = line.strip()
+                if line:
+                    valid, message = check_commit(line)
+                    if not valid:
+                        errors.append(message)
 
-print("Hygiene checks passed.")
+    changelog = Path("CHANGELOG.md")
+    if changelog.exists():
+        text = changelog.read_text(encoding="utf-8")
+        check("## [Unreleased]" in text, "CHANGELOG.md is missing an [Unreleased] section.")
+        types = [
+            "### Added",
+            "### Changed",
+            "### Deprecated",
+            "### Removed",
+            "### Fixed",
+            "### Security",
+        ]
+        check(any(item in text for item in types), "CHANGELOG.md has no Keep a Changelog type section.")
+    else:
+        errors.append("CHANGELOG.md is missing; add it or explicitly decide the repository does not use one.")
+
+    # ADR boundary contract: every ADR must carry the required traceability fields.
+    adr_dir = Path("docs/architecture/adr")
+    adr_files = sorted(adr_dir.glob("adr-*.md"))
+    check(len(adr_files) >= 10, "Expected at least ten ADR files under docs/architecture/adr.")
+    for adr in adr_files:
+        text = adr.read_text(encoding="utf-8")
+        for error in check_adr_boundary(text, adr.name):
+            check(False, error)
+
+    audio_adr = adr_dir / "adr-010-audio-newsletter-multisurface.md"
+    if audio_adr.exists():
+        text = audio_adr.read_text(encoding="utf-8")
+        check("deferred" in text.lower(), "ADR-010 does not mark audio as deferred.")
+        check(
+            "not delivered in the first slice" in text.lower() or "first slice does not generate audio" in text.lower(),
+            "ADR-010 does not state that audio is not delivered in the first slice.",
+        )
+
+    runner_adr = adr_dir / "adr-008-self-hosted-runner-homelab-cicd.md"
+    if runner_adr.exists():
+        text = runner_adr.read_text(encoding="utf-8")
+        check(
+            "GitHub-hosted standard runners are the primary" in text,
+            "ADR-008 does not state that GitHub-hosted runners are the primary runner.",
+        )
+        check("fallback" in text.lower(), "ADR-008 does not record the self-hosted fallback path.")
+
+    if errors:
+        print("Hygiene checks failed:")
+        for error in errors:
+            print(f"- {error}")
+        sys.exit(1)
+
+    print("Hygiene checks passed.")
+
+
+if __name__ == "__main__":
+    main()
