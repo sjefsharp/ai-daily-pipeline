@@ -127,6 +127,9 @@ def _field_value(section_text, field_label):
     value = match.group(1).strip()
     # Remove HTML comments (placeholders)
     value = re.sub(r"<!--.*?-->", "", value, flags=re.DOTALL).strip()
+    # Strip bold markdown markers: **Value** -> Value, ** Label:** Value -> Value
+    value = re.sub(r"^\*\*(.*?)\*\*\s*$", r"\1", value)
+    value = re.sub(r"\*\*(.*?)\*\*$", r"\1", value)
     # Remove trailing list dashes/bullets for single-value fields
     return value if value else None
 
@@ -138,7 +141,7 @@ def _is_risk_scale(value):
 def check_valid_risk_contract(body):
     """Validate the structured risk contract in a PR body.
 
-    Requires all risk fields to be present with meaningful (non-placeholder) values.
+    Requires all risk sections to be present with meaningful (non-placeholder) values.
     Validates that risk classification is consistent with likelihood and impact.
     """
     for heading, fields in RISK_FIELDS.items():
@@ -151,6 +154,17 @@ def check_valid_risk_contract(body):
             check(
                 bool(value),
                 f"PR body risk field is missing or placeholder: {heading} -> {field}",
+            )
+        # Free-form sections (empty field lists) need non-placeholder content
+        # beneath the heading, not just the heading itself.
+        if not fields:
+            content_lines = [
+                ln for ln in section.splitlines()[1:]
+                if ln.strip() and not ln.strip().startswith("<!--")
+            ]
+            check(
+                bool(content_lines),
+                f"PR body risk section has no content: {heading}",
             )
     # Validate risk scales
     classification = _field_value(_extract_section(body, "### Risk classification"), "Classification:")
