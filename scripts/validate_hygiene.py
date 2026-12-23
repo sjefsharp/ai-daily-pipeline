@@ -185,11 +185,8 @@ CLOSING_KEYWORD_RE = re.compile(
     r"\b(close|closes|closed|fix|fixes|fixed|resolve|resolves|resolved):?\s*$",
     re.IGNORECASE,
 )
-ISSUE_REF_RE = re.compile(r"(?:([A-Za-z0-9_.-]+)/)?#(\d+)")
-ISSUE_URL_RE = re.compile(
-    r"https?://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/issues/(\d+)",
-    re.IGNORECASE,
-)
+ISSUE_REF_RE = re.compile(r"#(\d+)")
+ISSUE_URL_RE = re.compile(r"https?://github\.com/[^/]+/[^/]+/issues/(\d+)", re.IGNORECASE)
 
 
 REPO_CHARS = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-")
@@ -224,7 +221,7 @@ def check_closing_references(body):
         if not CLOSING_KEYWORD_RE.search(before):
             check(
                 False,
-                f"Closing reference #{m.group(2)} must use a recognized closing keyword "
+                f"Closing reference #{m.group(1)} must use a recognized closing keyword "
                 f"(Closes/Fixes/Resolves), got: {closes_value!r}",
             )
             return
@@ -245,7 +242,7 @@ def _ref_closing_status(value):
     if value is None:
         return []
     status = {}
-    for pattern, group in ((ISSUE_REF_RE, 2), (ISSUE_URL_RE, 1)):
+    for pattern, group in ((ISSUE_REF_RE, 1), (ISSUE_URL_RE, 1)):
         for m in pattern.finditer(value):
             before = value[max(0, m.start() - 80):m.start()].rstrip()
             before = _strip_repo_tail(before)
