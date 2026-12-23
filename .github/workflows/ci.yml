@@ -102,6 +102,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: [tests]
     if: ${{ github.event_name == 'pull_request' }}
+    permissions:
+      pull-requests: read
     # Enforce PR Review Dashboard artifact publication before merge.
     # Publish after CI passes and head SHA is verified:
     #   gh pr-artifact publish <PR> <file> --name 'PR Review Dashboard'
@@ -119,7 +121,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          NAMES=$(gh pr-artifact list "$PR_NUMBER" --json name --jq '.[].name' 2>/dev/null || true)
+          NAMES=$(gh pr-artifact list "$PR_NUMBER" --commit all --json name --jq '.[].name' 2>/dev/null || true)
           if echo "$NAMES" | grep -qx "PR Review Dashboard"; then
             echo "PR Review Dashboard artifact found for PR $PR_NUMBER"
             exit 0
