@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""Replaceable model-tool adapter (#89).
 
-Wraps archi-cli 0.4.0 with a stable port interface for:
-- read: model statistics, element/relationship listing, view inventory
-- validate: structural integrity check
-- render: view generation (read-only, does not mutate canonical model)
-- capabilities: supported operations and tool version
-
-All operations are read-only except explicit mutation entry points.
-Rendering is proven non-mutating by comparing model hashes before/after.
-"""
 from __future__ import annotations
 
 import hashlib
@@ -18,13 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-
 class ModelToolAdapter:
-    """Replaceable adapter wrapping archi-cli 0.4.0.
-
-    All methods return dicts with `ok`, `result`, `error`, `tool`, `version`.
-    Raises nothing for unsupported operations; returns `ok: False` with error.
-    """
 
     TOOL = "archi-cli"
     VERSION = "0.4.0"
@@ -33,10 +17,8 @@ class ModelToolAdapter:
         self.model_path = Path(model_path)
         self._model_hash_before: str | None = None
 
-    # ------------------------------------------------------------------ read
-
     def read_stats(self) -> dict:
-        """Return model statistics (elements, relationships, views)."""
+
         try:
             result = subprocess.run(
                 ["archi", "--model", str(self.model_path), "stats"],
@@ -49,7 +31,7 @@ class ModelToolAdapter:
             return {"ok": False, "error": "archi-cli not found", "tool": self.TOOL, "version": self.VERSION}
 
     def read_elements(self, type_filter: str | None = None) -> dict:
-        """List elements, optionally filtered by type."""
+
         cmd = ["archi", "--model", str(self.model_path), "list"]
         if type_filter:
             cmd += ["--type", type_filter]
@@ -62,11 +44,11 @@ class ModelToolAdapter:
             return {"ok": False, "error": "archi-cli not found", "tool": self.TOOL, "version": self.VERSION}
 
     def read_views(self) -> dict:
-        """List views from model stats."""
+
         stats = self.read_stats()
         if not stats["ok"]:
             return stats
-        # Parse view section from stats output
+
         lines = stats["result"].splitlines()
         in_views = False
         view_lines: list[str] = []
@@ -81,10 +63,8 @@ class ModelToolAdapter:
                     view_lines.append(line.strip())
         return {"ok": True, "result": "\n".join(view_lines), "tool": self.TOOL, "version": self.VERSION}
 
-    # ------------------------------------------------------------ validate
-
     def validate(self) -> dict:
-        """Run structural integrity check."""
+
         try:
             result = subprocess.run(
                 ["archi", "--model", str(self.model_path), "validate"],
@@ -96,16 +76,8 @@ class ModelToolAdapter:
         except FileNotFoundError:
             return {"ok": False, "error": "archi-cli not found", "tool": self.TOOL, "version": self.VERSION}
 
-    # ------------------------------------------------------------- render
-
     def render(self, out_dir: Path = Path("views")) -> dict:
-        """Render views to output directory. Read-only: does not mutate model.
 
-        Proves non-mutation by comparing model file hash before and after.
-        Uses render_views_en.py to ensure English output.
-        Only passes --check when output directory already exists, so rendering
-        into a new directory works without pre-existing artifacts.
-        """
         hash_before = self._hash_model()
         if hash_before is None:
             return {
@@ -140,7 +112,6 @@ class ModelToolAdapter:
                 "version": self.VERSION,
             }
 
-        # Prove rendering is non-mutating
         hash_after = self._hash_model()
         if hash_after is None or hash_after != hash_before:
             return {
@@ -158,10 +129,8 @@ class ModelToolAdapter:
             "model_unchanged": True,
         }
 
-    # ---------------------------------------------------------- capabilities
-
     def capabilities(self) -> dict:
-        """Report supported operations and tool version."""
+
         return {
             "ok": True,
             "result": {
@@ -179,8 +148,6 @@ class ModelToolAdapter:
             "version": self.VERSION,
         }
 
-    # ------------------------------------------------------------------ util
-
     def _hash_model(self) -> str | None:
         try:
             h = hashlib.sha256()
@@ -191,13 +158,7 @@ class ModelToolAdapter:
         except (FileNotFoundError, OSError) as exc:
             return None
 
-
 class SubstituteAdapter(ModelToolAdapter):
-    """Substitute fixture adapter for migration limit testing.
-
-    Reports same interface but all operations fail with 'not implemented'
-    to demonstrate migration path and limits when replacing archi-cli.
-    """
 
     TOOL = "substitute-fixture"
     VERSION = "0.0.0-fixture"
@@ -232,7 +193,6 @@ class SubstituteAdapter(ModelToolAdapter):
 
     def render(self, out_dir: Path = Path("views")) -> dict:
         return {"ok": False, "error": "not implemented in substitute adapter", "tool": self.TOOL, "version": self.VERSION}
-
 
 def main() -> int:
     model = Path("model/architecture.archimate")
@@ -278,7 +238,6 @@ def main() -> int:
     print(f"Migration limit: {sub_caps['migration_limit']}")
 
     return exit_code
-
 
 if __name__ == "__main__":
     sys.exit(main())

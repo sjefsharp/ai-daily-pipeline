@@ -6,19 +6,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-# Gate results are explicit: PASS, FAIL, UNVERIFIED, or NOT_ASSESSABLE.
-# Do not infer PASS from the absence of an error.
-# A document acceptance result is not implementation verification;
-# keep artifact, implementation and publication states separate.
-# Closure receipts identify the verified revision and exact blocker;
-# a green check is not closure.
 errors = []
-
 
 def check(condition, message):
     if not condition:
         errors.append(message)
-
 
 title = os.environ.get("PR_TITLE", "")
 body = os.environ.get("PR_BODY", "")
@@ -54,7 +46,6 @@ gitmoji_re = re.compile(
     re.UNICODE,
 )
 
-
 def check_commit(message):
     match = gitmoji_re.match(message)
     gitmoji = match.group("gitmoji") if match else None
@@ -65,13 +56,11 @@ def check_commit(message):
         return True, ""
     return True, ""
 
-
 def split_gitmoji(text):
     match = gitmoji_re.match(text)
     if match:
         return match.group("rest"), match.group("gitmoji")
     return text, None
-
 
 def has_mermaid_section(body):
     in_diagram_section = False
@@ -81,7 +70,6 @@ def has_mermaid_section(body):
         elif in_diagram_section and "```mermaid" in line:
             return True
     return False
-
 
 RISK_SCALES = {"Low", "Medium", "High"}
 RISK_FIELDS = {
@@ -99,9 +87,8 @@ RISK_FIELDS = {
 
 PLACEHOLDER_RE = re.compile(r"^<!--.*-->$|^-?$|^-$|^none?$", re.MULTILINE | re.IGNORECASE | re.DOTALL)
 
-
 def _extract_section(body, heading):
-    """Extract the content of a Markdown section by its heading (inclusive of heading, exclusive of next heading)."""
+
     lines = body.splitlines()
     start = None
     for i, line in enumerate(lines):
@@ -117,32 +104,25 @@ def _extract_section(body, heading):
             break
     return "\n".join(lines[start:end])
 
-
 def _field_value(section_text, field_label):
-    """Extract the value after a field label in a section."""
+
     pattern = re.compile(rf"{re.escape(field_label)}\s*(.+)$", re.MULTILINE)
     match = pattern.search(section_text)
     if not match:
         return None
     value = match.group(1).strip()
-    # Remove HTML comments (placeholders)
+
     value = re.sub(r"<!--.*?-->", "", value, flags=re.DOTALL).strip()
-    # Strip bold markdown markers: **Value** -> Value, ** Label:** Value -> Value
+
     value = re.sub(r"^\*\*(.*?)\*\*\s*$", r"\1", value)
     value = re.sub(r"\*\*(.*?)\*\*$", r"\1", value)
     return value if value else None
 
-
 def _is_risk_scale(value):
     return bool(value) and value.strip().lower() in {s.lower() for s in RISK_SCALES}
 
-
 def check_valid_risk_contract(body):
-    """Validate the structured risk contract in a PR body.
 
-    Requires all risk sections to be present with meaningful (non-placeholder) values.
-    Validates that risk classification is consistent with likelihood and impact.
-    """
     for heading, fields in RISK_FIELDS.items():
         section = _extract_section(body, heading)
         check(bool(section.strip()), f"PR body risk contract is missing section: {heading}")
@@ -154,18 +134,17 @@ def check_valid_risk_contract(body):
                 bool(value),
                 f"PR body risk field is missing or placeholder: {heading} -> {field}",
             )
-        # Free-form sections (empty field lists) need non-placeholder content
-        # beneath the heading, not just the heading itself.
+
         if not fields:
             content_lines = []
             for ln in section.splitlines()[1:]:
                 stripped = ln.strip()
                 if not stripped:
                     continue
-                # Strip list markers (-, *, 1.) before checking for placeholders
+
                 stripped = re.sub(r"^[-*]\s+", "", stripped)
                 stripped = re.sub(r"^\d+\.\s+", "", stripped)
-                # Skip HTML comment placeholders (possibly with list marker)
+
                 if re.match(r"^<!--.*-->\s*$", stripped, re.DOTALL):
                     continue
                 content_lines.append(ln)
@@ -174,7 +153,6 @@ def check_valid_risk_contract(body):
                 f"PR body risk section has no content: {heading}",
             )
 
-    # Validate risk scales
     classification = _field_value(_extract_section(body, "### Risk classification"), "Classification:")
     likelihood = _field_value(_extract_section(body, "### Likelihood"), "Scale:")
     impact = _field_value(_extract_section(body, "### Impact severity"), "Scale:")
@@ -188,13 +166,12 @@ def check_valid_risk_contract(body):
     ]:
         check(_is_risk_scale(value), f"PR body risk {name} must be Low/Medium/High, got: {value!r}")
 
-    # Consistency: classification matches likelihood x impact
     if _is_risk_scale(classification) and _is_risk_scale(likelihood) and _is_risk_scale(impact):
         def rank(scale):
             return {"low": 0, "medium": 1, "high": 2}[scale.strip().lower()]
 
         combo = (rank(likelihood), rank(impact))
-        # High+High=High, Low+Low=Low, anything else=Medium
+
         expected = "High" if combo == (2, 2) else ("Low" if combo == (0, 0) else "Medium")
         check(
             classification.strip().lower() == expected.lower(),
@@ -202,23 +179,17 @@ def check_valid_risk_contract(body):
             f"likelihood={likelihood!r} impact={impact!r}; expected {expected}",
         )
 
-
 def parse_scope_primary(scope_val):
-    """Extract primary status before standalone "for" or ";". Do not split on " and ".
 
-    Uses word boundaries for "for" (not inside words) and ";" as a single-char
-    delimiter. O(n) linear — avoids S8786 super-linear backtracking.
-    """
     return re.split(r"\bfor\b|;", scope_val, maxsplit=1)[0].strip()
 
-
 def has_real_reference(text, field_label):
-    """Return True if the field has at least one real (non-None/deferred) reference."""
+
     m = re.search(rf"^- {re.escape(field_label)}:\s*(.+)$", text, re.MULTILINE)
     if not m:
         return False
     val = m.group(1).strip()
-    # Strip backticks and explanations after "; " to check for real IDs.
+
     val = val.split(";")[0].strip()
     val = re.sub(r"`", "", val).strip().rstrip(".")
     first_token = val.split()[0] if val.split() else ""
@@ -226,9 +197,8 @@ def has_real_reference(text, field_label):
         "none", "none/deferred", "not modeled/deferred", "not modeled", "deferred", "",
     }
 
-
 def check_adr_boundary(text, adr_name):
-    """Validate ADR boundary and traceability sections. Returns list of error messages."""
+
     errs = []
     if "## Boundary and traceability" not in text:
         errs.append(f"{adr_name} is missing the Boundary and traceability section.")
@@ -266,9 +236,8 @@ def check_adr_boundary(text, adr_name):
         errs.append(f"{adr_name} has no real requirement/model/strategic trace (all None/deferred or empty)")
     return errs
 
-
 def main():
-    """Run all hygiene checks. Called when script is executed directly."""
+
     if is_pr:
         if title:
             rest, gitmoji = split_gitmoji(title)
@@ -291,7 +260,7 @@ def main():
                 check(section in body, f"PR body is missing {section}")
             check(not re.search(r"^\s*[-*]\s*\[ \]", body, re.MULTILINE), "PR body has unchecked checkboxes; check them off before review.")
             check(has_mermaid_section(body), "PR body must include a mermaid diagram in its own identifiable section, such as a `## Diagram` heading.")
-            # Structured risk contract validation
+
             check_valid_risk_contract(body)
         else:
             errors.append("PR_BODY is empty; pass the pull request body to the validator.")
@@ -351,7 +320,6 @@ def main():
     else:
         errors.append("CHANGELOG.md is missing; add it or explicitly decide the repository does not use one.")
 
-    # ADR boundary contract: every ADR must carry the required traceability fields.
     adr_dir = Path("docs/architecture/adr")
     adr_files = sorted(adr_dir.glob("adr-*.md"))
     check(len(adr_files) >= 10, "Expected at least ten ADR files under docs/architecture/adr.")
@@ -385,7 +353,6 @@ def main():
         sys.exit(1)
 
     print("Hygiene checks passed.")
-
 
 if __name__ == "__main__":
     main()

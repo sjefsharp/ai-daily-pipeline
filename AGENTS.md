@@ -48,8 +48,13 @@ The repo contains the charter, README, pipeline tooling, and CI. The first workf
 - In this repository: `pnpm install --frozen-lockfile` and `pnpm run lint:commits:last`.
 - Regenerate or verify generated strategic architecture views: `python3 scripts/render_views_en.py --model model/architecture.archimate --out views`; use `--check` to fail on stale or non-English output. Requires `archi-cli` (`archi` v0.4.0) and Python 3.12+. Generated views under `views/` are derived artifacts; do not hand-edit them.
 - Validate the strategic model and canonical documentation: `python3 scripts/validate_strategic_model.py --model model/architecture.archimate --docs docs --root "$PWD" --strict --check-views --check-links`.
-- Run regression tests: `python3 scripts/test_adr_boundary_validation.py`, `python3 scripts/test_regression_127.py`, and `python3 scripts/test_risk_contract_validation.py`. Each exits non-zero on failure.
+- Run regression tests: `python3 scripts/test_adr_boundary_validation.py`, `python3 scripts/test_strategic_model_validation.py`, and `python3 scripts/test_risk_contract_validation.py`. Each exits non-zero on failure.
 - Before adding a command, define what it checks and add it to this file with the exact invocation.
+
+## Agent instruction maintenance
+
+- When creating, changing, or auditing AGENTS.md, load `agents-md-quality-standard`. Inspect the full instruction hierarchy and referenced resources. Verify scope, authority, obligation and consistency before reporting completion.
+- Use ISO/IEC/IEEE 29148 for requirements quality and BCP 14 for normative keywords where adopted. Keep detailed procedures in their canonical resources and preserve essential instructions here.
 
 ## Factory workflow
 
@@ -79,9 +84,13 @@ The repo contains the charter, README, pipeline tooling, and CI. The first workf
 - The commit-msg hook covers commit messages; CI covers PR title and body.
 - SonarCloud: when `SonarCloud Code Analysis` fails or a PR is blocked, query the actual Quality Gate (`GET /api/qualitygates/project_status?projectKey=...&pullRequest=...`) and issues (`GET /api/issues/search?...&pullRequest=...`) — a green GitHub check can coexist with an OPEN SonarCloud issue. For `python:S8786` (super-linear backtracking), fix the regex behavior (word boundaries or fixed delimiters), verify with a scale test on large inputs, and re-query after pushing. Do not disable rules or suppress genuine findings.
 - pr_loop.py: only `SUCCESS` is acceptable for required checks (SKIPPED/NEUTRAL required checks must block, exit 1). Re-read the PR view head SHA after collecting evidence; if it changed, re-loop or exit 2 on timeout. Merge with `--match-head-commit <VERIFIED_SHA>` where supported. Do not treat empty check lists, old head SHAs, or auto-merge requests as proof of readiness.
-- Test file names should describe the behavior under test (e.g. `test_adr_boundary_validation.py`), not PR/issue numbers. Keep PR/issue references in docstrings. Tests should import production functions, not copy logic — copied logic can conceal production defects. Extract production logic into module-level functions first, then import in tests. Verify CI discovers and runs the new test file.
+- Test file names should describe the behavior under test (e.g. `test_adr_boundary_validation.py`), not PR/issue numbers. Keep traceability in issue or PR records and canonical documentation. Do not encode issue or PR numbers in file names, function names, or code comments. Use the shared domain vocabulary and descriptive behavior names for files, scripts, functions, and tests. Do not name them after issues, pull requests, tickets, or transient work. Preserve actual domain identifiers such as ADR numbers. Tests should import production functions, not copy logic — copied logic can conceal production defects. Extract production logic into module-level functions first, then import in tests. Verify CI discovers and runs the new test file.
 
 ## Conventions
+
+See [Source code policy](docs/source-code-policy.md) for the naming, comment, and documentation boundaries.
+
+- Do not add code comments, docstrings, or inline explanatory prose to hand-written source. Express behavior through clear names, types, and tests. Record decisions and rationale in the appropriate canonical documentation or ADR, with explicit approval where required. Preserve executable directives, vendor code, generated artifacts, StrictDoc content, Archi model data, and configuration. GitHub decisions and reviews remain permitted.
 
 - Use Markdown with short headings and lists. Keep the charter's stage names: Intake, Specification, Architecture and design, Work breakdown, Implementation, Verification and validation, Release, Operate.
 - Keep the charter's terms stable: edition, publication, delivery surface, gate, run record. If a term needs a precise definition, add it to the charter or a dedicated term register before using it in prompts.

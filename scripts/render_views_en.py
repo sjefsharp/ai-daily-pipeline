@@ -1,15 +1,4 @@
 #!/usr/bin/env python3
-"""Render ArchiMate views natively, then localize archi-cli 0.4.0 Dutch strings.
-
-The ArchiMate model and canonical Markdown remain authoritative. This script
-only runs the native renderer and replaces the fixed Dutch UI strings emitted
-by archi-cli 0.4.0; it does not edit elements, relationships, or layout.
-
-Rendering writes to a temporary tree first and replaces the committed views
-only after rendering and localization both succeed, so a failed render never
-destroys the last good views. `--check` compares both file sets and contents
-between a fresh render and the committed views.
-"""
 
 from __future__ import annotations
 
@@ -112,15 +101,13 @@ LEFTOVER_DUTCH = (
     "vastgelegd",
 )
 
-
 def safe_repo_path(value: str, label: str) -> Path:
-    """Resolve a path and keep it inside the repository root."""
+
     root = Path.cwd().resolve()
     path = (root / value).resolve() if not Path(value).is_absolute() else Path(value).resolve()
     if path != root and root not in path.parents:
         raise SystemExit(f"{label} must be inside the repository root: {value}")
     return path
-
 
 def translate(text: str) -> str:
     for old, new in REPLACEMENTS:
@@ -130,12 +117,10 @@ def translate(text: str) -> str:
         raise SystemExit(f"Untranslated Dutch text remains: {', '.join(sorted(set(leftover)))}")
     return text
 
-
 def localize_tree(root: Path) -> None:
     for path in sorted(root.rglob("*")):
         if path.is_file() and path.suffix in {".md", ".html"}:
             path.write_text(translate(path.read_text(encoding="utf-8")), encoding="utf-8")
-
 
 def render_tree(model: Path, tmp: Path) -> None:
     subprocess.run(
@@ -143,9 +128,8 @@ def render_tree(model: Path, tmp: Path) -> None:
         check=True,
     )
 
-
 def replace_tree(src: Path, dst: Path) -> None:
-    """Replace dst with src only after render/localize have succeeded."""
+
     if dst.exists():
         backup = Path(tempfile.mkdtemp(prefix=".archi-render-en-old-", dir=dst.parent))
         try:
@@ -157,10 +141,8 @@ def replace_tree(src: Path, dst: Path) -> None:
     else:
         shutil.move(str(src), str(dst))
 
-
 def file_set(root: Path) -> dict[str, Path]:
     return {path.relative_to(root).as_posix(): path for path in root.rglob("*") if path.is_file()}
-
 
 def render(model: Path, out: Path) -> None:
     tmp = Path(tempfile.mkdtemp(prefix=".archi-render-en-", dir=out.parent))
@@ -171,7 +153,6 @@ def render(model: Path, out: Path) -> None:
     except Exception:
         shutil.rmtree(tmp, ignore_errors=True)
         raise
-
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Render ArchiMate views natively and localize fixed Dutch output.")
@@ -217,7 +198,6 @@ def main() -> int:
     render(model, out)
     print(f"Rendered and localized views in {out}")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

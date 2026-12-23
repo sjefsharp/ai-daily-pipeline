@@ -1,18 +1,4 @@
 #!/usr/bin/env python3
-"""Regression tests for PR #127 (#76) Codex review findings.
-
-Covers the findings addressed in this PR:
- 1. AGENTS.md registration (P1) — requires owner authorization to edit AGENTS.md;
-    recorded as disposition, not a code test.
- 2. Root path resolution before relative_to (P2)
- 3. sourceConnection node inspection for view references (P2)
- 4. Duplicate relationship ID rejection (P2)
- 5. Link fragment stripping before existence check (P2)
- 6. Localized rendered view comparison (P2)
- 7. Derived_from target validation (P2) — new finding on fresh review
- 8. Nested diagram object inspection (P2) — new finding on fresh review
- 9. Require both Mission and Vision documents (P2) — new finding on fresh review
-"""
 
 import sys
 import tempfile
@@ -20,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from validate_strategic_model import (
+    check_generated,
     parse_model,
     load_docs,
     check_markdown_links,
@@ -30,9 +17,8 @@ from validate_strategic_model import (
 
 ROOT = Path(__file__).resolve().parent.parent
 
-
 def test_duplicate_relationship_id_rejected():
-    """Finding 4: duplicate relationship IDs must produce an error."""
+
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<archimate:model xmlns:archimate="http://www.archimatetool.com/archimate" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
@@ -59,9 +45,8 @@ def test_duplicate_relationship_id_rejected():
     finally:
         model_path.unlink(missing_ok=True)
 
-
 def test_root_resolved_before_relative_to():
-    """Finding 2: root must be resolved to absolute before relative_to."""
+
     errors = []
     docs = load_docs(ROOT / "docs", Path("."), errors)
     assert not errors, f"Unexpected errors with relative root: {errors}"
@@ -69,9 +54,8 @@ def test_root_resolved_before_relative_to():
         assert not rel.startswith("/"), f"Path should be relative: {rel}"
     print("PASS: root resolved before relative_to")
 
-
 def test_link_fragment_stripped():
-    """Finding 5: fragment in markdown link target must be stripped before existence check."""
+
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         (td / "target.md").write_text("# Target\n")
@@ -82,9 +66,8 @@ def test_link_fragment_stripped():
         assert not frag_errors, f"Fragment link should not be reported broken: {frag_errors}"
         print("PASS: link fragment stripped before existence check")
 
-
 def test_localize_tree_replaces_dutch():
-    """Finding 6: localize_tree must replace Dutch strings with English."""
+
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         (td / "view.md").write_text("<!-- Gegenereerd door `archi render` — niet handmatig bewerken -->\n")
@@ -96,9 +79,8 @@ def test_localize_tree_replaces_dutch():
         assert not errors, f"Unexpected errors: {errors}"
         print("PASS: localize_tree replaces Dutch strings")
 
-
 def test_derived_from_target_exists():
-    """Finding 7: derived_from targets must reference existing documents."""
+
     errors = []
     warnings = []
     elements = {
@@ -118,9 +100,8 @@ def test_derived_from_target_exists():
     assert len(target_errors) == 1, f"Expected 1 derived_from target error, got: {errors}"
     print("PASS: derived_from targets validated against existing docs")
 
-
 def test_require_both_mission_and_vision():
-    """Finding 9: --require-mission-vision requires both Mission AND Vision documents."""
+
     errors = []
     warnings = []
     docs = {
@@ -139,9 +120,8 @@ def test_require_both_mission_and_vision():
     assert len(mission_errors) == 0, f"Mission should not be missing, got: {mission_errors}"
     print("PASS: --require-mission-vision requires both Mission and Vision")
 
-
 def test_approved_strategic_documents_required():
-    """Finding 10: unapproved strategic documents must produce approval errors."""
+
     errors = []
     warnings = []
     docs = {
@@ -164,9 +144,8 @@ def test_approved_strategic_documents_required():
     assert "docs/mission.md" in approval_errors[0]
     print("PASS: unapproved strategic documents rejected")
 
-
 def test_approval_gap_when_none_approved():
-    """Finding 10b: approval gap error when no Mission/Vision is approved."""
+
     errors = []
     warnings = []
     docs = {
@@ -188,8 +167,15 @@ def test_approval_gap_when_none_approved():
     assert len(gap_errors) == 1, f"Expected 1 approval gap error, got: {errors}"
     print("PASS: approval gap reported when none approved")
 
+def test_generated_views_reject_invalid_model_paths():
+    with tempfile.TemporaryDirectory() as directory:
+        errors = []
+        check_generated(Path("--help"), Path(directory), errors)
+        assert errors == ["Model path must identify an existing .archimate file within the repository"]
+
 
 if __name__ == "__main__":
+    test_generated_views_reject_invalid_model_paths()
     test_duplicate_relationship_id_rejected()
     test_root_resolved_before_relative_to()
     test_link_fragment_stripped()
@@ -199,4 +185,3 @@ if __name__ == "__main__":
     test_approved_strategic_documents_required()
     test_approval_gap_when_none_approved()
     print("\nAll regression tests passed.")
-# Trigger fresh Codex review on updated head
