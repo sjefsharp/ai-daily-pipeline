@@ -14,10 +14,10 @@ import re
 def parse_primary_scope(scope_val):
     """Extract primary status before " for " or ";". Do not split on " and ".
 
-    Pattern avoids catastrophic backtracking (python:S8786): ";" is a single-char
-    delimiter with optional surrounding whitespace; "for" requires surrounding whitespace.
+    Pattern avoids S8786 (python:S8786): ";" is first-char delimiter with trailing
+    whitespace only; "for" requires surrounding whitespace. No leading \\s* on alternation.
     """
-    primary = re.split(r"\s*;|\s+for\s+", scope_val, maxsplit=1)[0].strip()
+    primary = re.split(r";\s*|\s+for\s+", scope_val, maxsplit=1)[0].strip()
     return primary
 
 
