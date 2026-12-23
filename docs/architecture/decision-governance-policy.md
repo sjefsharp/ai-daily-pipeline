@@ -76,6 +76,7 @@ Record types: ADR (`docs/architecture/adr/`), owner decision record (`owner-deci
 
 - Discussion-equivalent conversation that produces work: create the issue/doc, link the source, then close the source only when the work is merged and closure is recorded.
 - A decision record is closed/superseded only with a superseding record or an explicit owner decision to retire it.
+- The PR body itself must close linked issues with a recognized closing keyword (`Closes`/`Fixes`/`Resolves` + issue number); a bare issue number in `Issues:` is allowed only for non-closing references, per the repo hygiene validator.
 - A clean validator or green CI is not approval. A passing check after a decision does not make it accepted; the record does.
 
 ## Testing and verification
