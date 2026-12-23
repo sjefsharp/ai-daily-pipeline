@@ -81,6 +81,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       EVENT_NAME: push
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@v7
         with:
