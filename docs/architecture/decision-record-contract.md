@@ -73,6 +73,8 @@ A wording fix to `docs/delivery-charter.md` that clarifies a stage name without 
 - Owner decisions: `docs/architecture/owner-decision-record-<slug>.md`.
 - Routine decisions: the issue comment or PR review that carries the approval evidence.
 
+**Single canonical location.** A decision is recorded in exactly one place. Do not duplicate the same decision across an issue comment, a PR review, and an ADR. Link from related issues/PRs to the canonical record instead.
+
 ## Validation
 
 Run `python3 scripts/validate_decision_records.py <record-file>` to confirm a decision record satisfies the contract. It exits non-zero on any missing required field. The regression suite is `scripts/test_decision_records_validation.py`. Both are discovered by the CI `tests` job (all `scripts/test_*.py` run).
