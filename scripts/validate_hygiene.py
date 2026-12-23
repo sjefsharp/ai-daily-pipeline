@@ -319,26 +319,21 @@ def main():
                         errors.append(message)
     else:
         target = head_sha if head_sha else None
-        try:
-            if target:
+        if target:
+            try:
                 commits = subprocess.check_output(
                     ["git", "log", "-1", "--format=%s", target],
                     text=True,
                 )
-            else:
-                commits = subprocess.check_output(
-                    ["git", "log", "-1", "--format=%s"],
-                    text=True,
-                )
-        except subprocess.CalledProcessError as exc:
-            errors.append(f"Could not read the latest commit: {exc}")
-            commits = ""
-        for line in commits.splitlines():
-            line = line.strip()
-            if line:
-                valid, message = check_commit(line)
-                if not valid:
-                    errors.append(message)
+            except subprocess.CalledProcessError as exc:
+                errors.append(f"Could not read the latest commit: {exc}")
+                commits = ""
+            for line in commits.splitlines():
+                line = line.strip()
+                if line:
+                    valid, message = check_commit(line)
+                    if not valid:
+                        errors.append(message)
 
     changelog = Path("CHANGELOG.md")
     if changelog.exists():
