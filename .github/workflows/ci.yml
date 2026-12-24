@@ -146,7 +146,7 @@ jobs:
           python3 scripts/render_views_en.py --model model/architecture.archimate --out views
           rm -rf _site
           mkdir -p _site/views _site/docs
-          cp -r docs _site/docs/
+          cp -r docs/. _site/docs/
           cp -r views/html _site/views/
       - name: Validate staged publication links under basepath
         run: python3 scripts/validate_publication.py _site /ai-daily-pipeline/
