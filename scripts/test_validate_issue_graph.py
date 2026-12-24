@@ -24,6 +24,29 @@ def test_cycle_rejected():
     assert any("cycle" in e for e in errors)
 
 
+def test_missing_blockedby_rejected():
+    snapshot = FIXTURES / "missing_blockedby.json"
+    errors = validate(snapshot)
+    assert any("missing blockedBy" in e for e in errors)
+
+
+def test_unsafe_path_rejected():
+    errors = validate("/etc/passwd")
+    assert any("unsafe snapshot path" in e for e in errors)
+
+
+def test_duplicate_number_rejected():
+    snapshot = FIXTURES / "duplicate.json"
+    errors = validate(snapshot)
+    assert any("duplicate issue number" in e for e in errors)
+
+
+def test_malformed_json_rejected():
+    snapshot = FIXTURES / "malformed.txt"
+    errors = validate(snapshot)
+    assert any("invalid snapshot" in e for e in errors)
+
+
 def main():
     failures = 0
     for name, func in sorted(globals().items()):

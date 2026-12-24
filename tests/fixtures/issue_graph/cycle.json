@@ -1,7 +1,7 @@
 [
   {"number": 62, "title": "repository-accessible checks", "state": "closed", "blockedBy": []},
-  {"number": 80, "title": "specify work packages", "state": "open", "blockedBy": [62, 81]},
-  {"number": 81, "title": "build discovery dossier", "state": "open", "blockedBy": [80, 82]},
-  {"number": 82, "title": "build readable edition", "state": "open", "blockedBy": [81, 83]},
-  {"number": 83, "title": "verify edition run", "state": "open", "blockedBy": [82]}
+  {"number": 80, "title": "specify work packages", "state": "open", "blockedBy": [62, 81], "_note": "synthetic cycle using real IDs; real graph is acyclic"},
+  {"number": 81, "title": "build discovery dossier", "state": "open", "blockedBy": [80, 82], "_note": "synthetic cycle using real IDs; real graph is acyclic"},
+  {"number": 82, "title": "build readable edition", "state": "open", "blockedBy": [81, 83], "_note": "synthetic cycle using real IDs; real graph is acyclic"},
+  {"number": 83, "title": "verify edition run", "state": "open", "blockedBy": [82], "_note": "synthetic cycle using real IDs; real graph is acyclic"}
 ]
