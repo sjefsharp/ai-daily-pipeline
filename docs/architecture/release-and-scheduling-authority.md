@@ -112,6 +112,8 @@ No document in the checked sources cites `ADIQ-NFR-003` as approved or ready. Th
 
 Handoff id: `HLR-65-001`
 
+This handoff is expressed as a phase-contract handoff per ADR-011 (SPEM retired as normative; historical records preserved).
+
 Producer: issue #65 worker, release and scheduling authority reconciliation, version 1.0
 
 Consumer: release operator and implementation engineer, with the CI owner, for charter stage 7 Release and stage 6 Verification and validation, version 1.0
