@@ -10,6 +10,24 @@ from xml.etree import ElementTree as ET
 
 XSI = "{http://www.w3.org/2001/XMLSchema-instance}type"
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _safe_repo_path(value, label):
+    p = Path(value)
+    if p.is_absolute() or ".." in p.parts:
+        raise ValueError(f"unsafe {label}: {value}")
+    resolved = (REPO_ROOT / value).resolve()
+    if not resolved.is_relative_to(REPO_ROOT):
+        raise ValueError(f"unsafe {label}: {value}")
+    return resolved
+
+
+def _safe_view_id(value):
+    if value in (".", "..") or Path(value).name != value:
+        raise ValueError(f"unsafe view id: {value}")
+    return value
+
 
 def _etype(element):
     return element.get(XSI, "")
@@ -277,18 +295,21 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
 
-    model = Path(args.model)
-    profile = json.loads(Path(args.profile).read_text())
+    model = _safe_repo_path(args.model, "--model")
+    profile_path = _safe_repo_path(args.profile, "--profile")
+    profile = json.loads(profile_path.read_text())
     elements, diagrams = parse_model(model)
-    html_dir = Path(args.out) / "html"
-    geom_dir = Path(args.out) / "geometry"
+    out = _safe_repo_path(args.out, "--out")
+    html_dir = out / "html"
+    geom_dir = out / "geometry"
     if not args.check:
         html_dir.mkdir(parents=True, exist_ok=True)
         geom_dir.mkdir(parents=True, exist_ok=True)
 
     index_rows = []
     for view in profile["views"]:
-        diagram = diagrams.get(view["id"])
+        vid = _safe_view_id(view["id"])
+        diagram = diagrams.get(vid)
         if diagram is None:
             print(f"error: view {view['id']} not found in model", file=sys.stderr)
             return 1
@@ -299,11 +320,11 @@ def main():
         geometry = build_geometry(diagram, strategy, elements)
         html = render_html(geometry, view)
         if args.check:
-            print(f"would write {html_dir / (view['id'] + '.html')} and {geom_dir / (view['id'] + '.json')}")
+            print(f"would write {html_dir / (vid + '.html')} and {geom_dir / (vid + '.json')}")
         else:
-            (html_dir / (view["id"] + ".html")).write_text(html)
-            (geom_dir / (view["id"] + ".json")).write_text(json.dumps(geometry, indent=2))
-        index_rows.append(f'<li><a href="{view["id"]}.html">{view["title"]}</a> — {view["audience"]}</li>')
+            (html_dir / (vid + ".html")).write_text(html)
+            (geom_dir / (vid + ".json")).write_text(json.dumps(geometry, indent=2))
+        index_rows.append(f'<li><a href="{vid}.html">{view["title"]}</a> — {view["audience"]}</li>')
 
     if not args.check:
         index = (

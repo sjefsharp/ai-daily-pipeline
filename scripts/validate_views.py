@@ -8,42 +8,13 @@ import sys
 from pathlib import Path
 
 import render_views_profile as rvp
-from render_views_profile import _rect
-
-
-def _segment_hits_rect(p1, p2, rect, eps=0.5):
-    x1, y1, x2, y2 = rect
-    rx1, ry1, rx2, ry2 = x1 - eps, y1 - eps, x2 + eps, y2 + eps
-    dx, dy = p2[0] - p1[0], p2[1] - p1[1]
-    t0, t1 = 0.0, 1.0
-    for p, q in (
-        (-dx, p1[0] - rx1),
-        (dx, rx2 - p1[0]),
-        (-dy, p1[1] - ry1),
-        (dy, ry2 - p1[1]),
-    ):
-        if p == 0:
-            if q < 0:
-                return False
-        else:
-            r = q / p
-            if p < 0:
-                if r > t1:
-                    return False
-                if r > t0:
-                    t0 = r
-            else:
-                if r < t0:
-                    return False
-                if r < t1:
-                    t1 = r
-    return t1 > t0
-
-
-def _rect_overlap(a, b, eps=0.5):
-    ax1, ay1, ax2, ay2 = a["x"], a["y"], a["x"] + a["width"], a["y"] + a["height"]
-    bx1, by1, bx2, by2 = b["x"], b["y"], b["x"] + b["width"], b["y"] + b["height"]
-    return ax1 < bx2 - eps and bx1 < ax2 - eps and ay1 < by2 - eps and by1 < ay2 - eps
+from render_views_profile import (
+    _rect,
+    _rect_overlap,
+    _segment_hits_rect,
+    _safe_repo_path,
+    _safe_view_id,
+)
 
 
 def check_view(view, diagram, geometry, html, elements):
@@ -131,22 +102,25 @@ def main():
     parser.add_argument("--out", default="views")
     args = parser.parse_args()
 
-    profile = json.loads(Path(args.profile).read_text())
-    elements, diagrams = rvp.parse_model(Path(args.model))
-    out = Path(args.out)
+    profile_path = _safe_repo_path(args.profile, "--profile")
+    profile = json.loads(profile_path.read_text())
+    model = _safe_repo_path(args.model, "--model")
+    elements, diagrams = rvp.parse_model(model)
+    out = _safe_repo_path(args.out, "--out")
 
     results = []
     all_ok = True
     for view in profile["views"]:
-        geom_path = out / "geometry" / (view["id"] + ".json")
-        html_path = out / "html" / (view["id"] + ".html")
+        vid = _safe_view_id(view["id"])
+        geom_path = out / "geometry" / (vid + ".json")
+        html_path = out / "html" / (vid + ".html")
         if not geom_path.exists() or not html_path.exists():
             results.append({"view": view["title"], "checks": [{"check": "presence", "result": "fail", "detail": "missing geometry or html"}]})
             all_ok = False
             continue
         geometry = json.loads(geom_path.read_text())
         html = html_path.read_text()
-        checks = check_view(view, diagrams[view["id"]], geometry, html, elements)
+        checks = check_view(view, diagrams[vid], geometry, html, elements)
         ok = all(c["result"] == "pass" for c in checks)
         all_ok = all_ok and ok
         results.append({"view": view["title"], "id": view["id"], "checks": checks, "result": "pass" if ok else "fail"})
