@@ -1,5 +1,5 @@
 {
-  "profile": "views/profile.yaml",
+  "profile": "views/profile.json",
   "model": "model/architecture.archimate",
   "views": [
     {

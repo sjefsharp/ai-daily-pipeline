@@ -8,8 +8,6 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-import yaml
-
 XSI = "{http://www.w3.org/2001/XMLSchema-instance}type"
 
 
@@ -274,13 +272,13 @@ def render_html(geometry, profile_view):
 def main():
     parser = argparse.ArgumentParser(description="Render the view profile from the model.")
     parser.add_argument("--model", default="model/architecture.archimate")
-    parser.add_argument("--profile", default="views/profile.yaml")
+    parser.add_argument("--profile", default="views/profile.json")
     parser.add_argument("--out", default="views")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
 
     model = Path(args.model)
-    profile = yaml.safe_load(Path(args.profile).read_text())
+    profile = json.loads(Path(args.profile).read_text())
     elements, diagrams = parse_model(model)
     html_dir = Path(args.out) / "html"
     geom_dir = Path(args.out) / "geometry"

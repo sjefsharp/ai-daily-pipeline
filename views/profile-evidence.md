@@ -3,7 +3,7 @@
 ## Baseline
 
 - Model revision: `77b42c4` (HEAD at evidence time)
-- Profile: `views/profile.yaml` (9 views)
+- Profile: `views/profile.json` (9 views)
 - Render adapter: `scripts/render_views_profile.py` (read-only, strategies model-fixed | grid | cluster)
 - Validator: `scripts/validate_views.py`; tests: `scripts/test_validate_views.py`
 

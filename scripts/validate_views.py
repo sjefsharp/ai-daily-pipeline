@@ -7,8 +7,6 @@ import json
 import sys
 from pathlib import Path
 
-import yaml
-
 import render_views_profile as rvp
 from render_views_profile import _rect
 
@@ -129,11 +127,11 @@ def check_view(view, diagram, geometry, html, elements):
 def main():
     parser = argparse.ArgumentParser(description="Validate rendered views.")
     parser.add_argument("--model", default="model/architecture.archimate")
-    parser.add_argument("--profile", default="views/profile.yaml")
+    parser.add_argument("--profile", default="views/profile.json")
     parser.add_argument("--out", default="views")
     args = parser.parse_args()
 
-    profile = yaml.safe_load(Path(args.profile).read_text())
+    profile = json.loads(Path(args.profile).read_text())
     elements, diagrams = rvp.parse_model(Path(args.model))
     out = Path(args.out)
 

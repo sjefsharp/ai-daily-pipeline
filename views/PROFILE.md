@@ -1,10 +1,10 @@
 # View profile and layout contract (issue #91, parent #85)
 
-This directory holds the representative AI Daily views driven by `profile.yaml`.
+This directory holds the representative AI Daily views driven by `profile.json`.
 The views are generated read-only from `model/architecture.archimate`; the model is
 never modified by rendering.
 
-## Layout profile (`profile.yaml`)
+## Layout profile (`profile.json`)
 
 One entry per `ArchimateDiagramModel` in the model. Each entry states:
 
