@@ -181,12 +181,15 @@ def test_endpoint_compatibility_rejects_incompatible_and_allows_compatible():
         "bo1": {"id": "bo1", "type": "BusinessObject"},
         "ac1": {"id": "ac1", "type": "ApplicationComponent"},
         "as1": {"id": "as1", "type": "ApplicationService"},
+        "wp1": {"id": "wp1", "type": "WorkPackage"},
+        "dl1": {"id": "dl1", "type": "Deliverable"},
     }
     relationships = {
         "r_bad": {"id": "r_bad", "type": "ServingRelationship", "source": "g1", "target": "bo1"},
         "r_bad2": {"id": "r_bad2", "type": "AccessRelationship", "source": "bo1", "target": "ac1"},
         "r_bad3": {"id": "r_bad3", "type": "AccessRelationship", "source": "g1", "target": "bo1"},
         "r_ok": {"id": "r_ok", "type": "RealizationRelationship", "source": "ac1", "target": "as1"},
+        "r_ok2": {"id": "r_ok2", "type": "RealizationRelationship", "source": "wp1", "target": "dl1"},
     }
     errors = []
     check_endpoint_compatibility(elements, relationships, errors)
@@ -194,6 +197,7 @@ def test_endpoint_compatibility_rejects_incompatible_and_allows_compatible():
     assert any("r_bad2" in e for e in errors), f"expected r_bad2 rejected, got {errors}"
     assert any("r_bad3" in e for e in errors), f"expected r_bad3 rejected, got {errors}"
     assert not any("r_ok" in e for e in errors), f"r_ok should pass, got {errors}"
+    assert not any("r_ok2" in e for e in errors), f"r_ok2 (matrix WorkPackage->Deliverable) should pass, got {errors}"
     print("PASS: endpoint compatibility rejects wrong endpoints, allows compatible")
 
 

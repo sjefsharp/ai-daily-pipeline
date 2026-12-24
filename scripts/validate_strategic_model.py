@@ -42,8 +42,8 @@ STRATEGIC_ENDPOINTS = {"Goal","Driver","Principle"}
 ENDPOINT_RULES = {
     "Serving": {"source": {"ApplicationComponent","ApplicationService","BusinessService","BusinessActor","BusinessProcess","ApplicationProcess"},
                 "target": {"BusinessProcess","BusinessService","BusinessActor","BusinessFunction"}},
-    "Realization": {"source": {"ApplicationComponent","BusinessProcess","ApplicationService"},
-                   "target": {"ApplicationService","BusinessService"}},
+    "Realization": {"source": {"ApplicationComponent","BusinessProcess","ApplicationService","WorkPackage"},
+                   "target": {"ApplicationService","BusinessService","Deliverable"}},
     "Access": {"source": {"ApplicationComponent","BusinessProcess","ApplicationService","BusinessActor","BusinessRole"},
               "target": {"DataObject","BusinessObject","Resource"}},
     "Assignment": {"source": {"BusinessRole","BusinessActor","ApplicationComponent"},
