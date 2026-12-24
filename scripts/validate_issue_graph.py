@@ -12,21 +12,38 @@ def validate(snapshot):
     target = target.resolve()
     if root not in target.parents:
         return [f"unsafe snapshot path: {snapshot}"]
-    issues = json.loads(target.read_text())
-    by_number = {issue["number"]: issue for issue in issues}
-    errors = []
+    try:
+        issues = json.loads(target.read_text())
+    except (OSError, json.JSONDecodeError) as error:
+        return [f"invalid snapshot: {snapshot}: {error}"]
+    if not isinstance(issues, list):
+        return [f"invalid snapshot: {snapshot}: expected a list of issues"]
+    by_number = {}
     for issue in issues:
+        if not isinstance(issue, dict) or "number" not in issue:
+            return [f"invalid snapshot: {snapshot}: issue missing number"]
         number = issue["number"]
-        for dep in issue.get("blockedBy", []):
+        if number in by_number:
+            return [f"invalid snapshot: {snapshot}: duplicate issue number {number}"]
+        by_number[number] = issue
+    errors = []
+    for number, issue in by_number.items():
+        if "blockedBy" not in issue:
+            errors.append(f"issue {number}: missing blockedBy")
+            continue
+        if not isinstance(issue["blockedBy"], list):
+            errors.append(f"issue {number}: blockedBy must be a list")
+            continue
+        for dep in issue["blockedBy"]:
             if dep not in by_number:
                 errors.append(f"issue {number}: missing dependency {dep}")
     WHITE, GRAY, BLACK = 0, 1, 2
-    color = {issue["number"]: WHITE for issue in issues}
+    color = {number: WHITE for number in by_number}
 
     def visit(node, path):
         color[node] = GRAY
         path.append(node)
-        for dep in by_number[node].get("blockedBy", []):
+        for dep in by_number[node]["blockedBy"]:
             if dep not in by_number:
                 continue
             if color[dep] == GRAY:
@@ -37,9 +54,11 @@ def validate(snapshot):
         path.pop()
         color[node] = BLACK
 
-    for issue in issues:
-        if color[issue["number"]] == WHITE:
-            visit(issue["number"], [])
+    for number, issue in by_number.items():
+        if "blockedBy" not in issue:
+            continue
+        if color[number] == WHITE:
+            visit(number, [])
     return errors
 
 
