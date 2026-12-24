@@ -13,7 +13,7 @@
 
 ## 1. Why this is a baseline mapping, not new phase-contract semantics
 
-The owner-authorized correction on #68 (2026-12-22) says to use #109's accepted architecture decision before introducing new phase-contract semantics, and to separate the reusable factory lifecycle from the AI Daily runtime. **#109 is OPEN and is not accepted.** Therefore this document does the bounded work that is permitted now: it maps the lifecycle and ownership that already exist, records the exact blocker for any new phase-contract semantics, and defines no new normative ports, gate semantics, DoR/DoD, process-component IDs or model elements.
+The owner-authorized correction on #68 (2026-12-22) says to use #109's accepted architecture decision before introducing new phase-contract semantics, and to separate the reusable factory lifecycle from the AI Daily runtime. **#109 is CLOSED with ADR-011 accepted** (2026-12-22, ADR-011 retires SPEM as normative; the phase contracts are canonical). Therefore this document does the bounded work that is permitted now: it maps the lifecycle and ownership that already exist, records the exact blocker for any new phase-contract semantics, and defines no new normative ports, gate semantics, DoR/DoD, process-component IDs or model elements.
 
 Identifiers in this document are deliberately split:
 
@@ -29,7 +29,7 @@ The exact blocker is recorded in §9 and in HLR-68-001's blockers.
 | #68 | OPEN; labels `type:workflow`, `status:review`; 0 comments; body includes the owner-authorized correction | This record is its worker evidence; coordinator verification and closure remain |
 | #59 | CLOSED at 2026-12-22T12:51:04Z; `status:done` (plus a stale `status:todo` label); coordinator closure comment 2026-12-22T12:51:00Z: #64–#67 closed, PR #111 merged as `5c7df5e`, HLR-67-001 consumed, checks green, review threads resolved, "The #59 handoff to #60 is satisfied" | First #68 blocker satisfied. It is a coordinator closure and baseline reconciliation, not implementation verification of #68 |
 | #67 | CLOSED at 2026-12-22T12:50:53Z; `status:done`; its reconciliation record said OPEN/`status:review`, which was a snapshot before closure | Not a #68 dependency. Recorded so the snapshot is not mistaken for live state |
-| #109 | OPEN; `type:workflow`, `status:todo`; 0 comments; created 2026-12-22T11:26:10Z; no ADR, no owner approval, no evidence | **Second #68 blocker, not satisfied.** It is the SPEM correction ADR issue |
+| #109 | CLOSED with ADR-011 accepted (2026-12-22); was OPEN when this table was written | Context for the correction; accepted ADR-011 retires SPEM as normative. No longer a #68 blocker |
 | #108 | OPEN; parent #58; children #109/#110; no blockers | Context for the correction; not a #68 blocker |
 | #110 | OPEN; blocked by #93/#79/#75/#104/#109 | Migration verification; not a #68 blocker by itself |
 | #112 | OPEN; APMX research, no adoption decision | Not a #68 blocker and not evidence of any contract decision |
