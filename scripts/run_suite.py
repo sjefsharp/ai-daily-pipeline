@@ -1,3 +1,4 @@
+import ast
 import subprocess
 import sys
 
@@ -18,6 +19,18 @@ def run_all(namespace):
     print("all tests passed")
 
 
+def _has_execution(body_nodes):
+    stack = list(body_nodes)
+    while stack:
+        node = stack.pop()
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+            continue
+        if isinstance(node, (ast.Call, ast.For, ast.AsyncFor)):
+            return True
+        stack.extend(ast.iter_child_nodes(node))
+    return False
+
+
 def _has_main_block(path):
     import ast
     import pathlib
@@ -34,10 +47,7 @@ def _has_main_block(path):
         right = node.test.comparators[0] if node.test.comparators else None
         if not (isinstance(right, ast.Constant) and right.value == "__main__"):
             continue
-        for sub in ast.walk(node):
-            if isinstance(sub, (ast.Call, ast.For, ast.AsyncFor)):
-                return True
-        return False
+        return _has_execution(node.body)
     return False
 
 
