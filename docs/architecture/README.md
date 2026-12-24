@@ -9,6 +9,7 @@ This directory contains the canonical Business and Application architecture slic
 - [Technology research and selection evaluation plan](business-application-technology-evaluation-plan.md): evaluation dimensions and process for the following phase.
 - [Architecture decision records](adr/README.md): MADR/ADR index, research log, template, and decisions for language/runtime, orchestration/time, storage, delivery/hosting/website/audio distribution, inference/model pinning, multi-provider LLM/reasoning effort, GitHub-hosted runner primary/self-hosted fallback CI/CD, managed data (Neon/Supabase), and CI/security.
 - [Business/Application to ADR contract](business-application-to-adr-contract.md): scope statuses, required ADR boundary section, publish/runner/key rules, and cascading verification between the B/A layer, research, decision-making, and ADRs.
+- [First-slice work packages](first-slice-work-packages.md): bounded implementation packages for source discovery, dossier, readable Dutch edition, index, and internal audit (issue #80), using the canonical phase-contract format (#69) with producer/consumer ports, readiness/completion, verification, and blockers. Spoken edition and quiet-day behavior deferred.
 
 ## Business layer
 - [Reader](business/reader.md)
@@ -46,3 +47,4 @@ This directory contains the canonical Business and Application architecture slic
 
 ## Model and views
 The authoritative model is `model/architecture.archimate`. The views are generated artifacts and are never independent sources of truth.
+
