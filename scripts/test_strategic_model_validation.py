@@ -185,12 +185,14 @@ def test_endpoint_compatibility_rejects_incompatible_and_allows_compatible():
     relationships = {
         "r_bad": {"id": "r_bad", "type": "ServingRelationship", "source": "g1", "target": "bo1"},
         "r_bad2": {"id": "r_bad2", "type": "AccessRelationship", "source": "bo1", "target": "ac1"},
+        "r_bad3": {"id": "r_bad3", "type": "AccessRelationship", "source": "g1", "target": "bo1"},
         "r_ok": {"id": "r_ok", "type": "RealizationRelationship", "source": "ac1", "target": "as1"},
     }
     errors = []
     check_endpoint_compatibility(elements, relationships, errors)
     assert any("r_bad" in e for e in errors), f"expected r_bad rejected, got {errors}"
     assert any("r_bad2" in e for e in errors), f"expected r_bad2 rejected, got {errors}"
+    assert any("r_bad3" in e for e in errors), f"expected r_bad3 rejected, got {errors}"
     assert not any("r_ok" in e for e in errors), f"r_ok should pass, got {errors}"
     print("PASS: endpoint compatibility rejects wrong endpoints, allows compatible")
 
