@@ -44,5 +44,33 @@ def test_unsafe_path_rejected():
     assert load_snapshot("/etc/passwd") is None
 
 
+def test_links_integrity_rejected():
+    errors = validate(_load("bad_links_unknown_decision.json"))
+    assert any("link references unknown decision" in e for e in errors)
+
+
+def test_links_commentref_rejected():
+    errors = validate(_load("bad_links_commentref.json"))
+    assert any("comment reference malformed" in e for e in errors)
+
+
+def test_links_accepted():
+    assert validate(_load("good_links.json")) == []
+
+
+def test_handoff_absent_accepted():
+    assert validate(_load("handoff_missing.json")) == []
+
+
+def test_handoff_disposition_rejected():
+    errors = validate(_load("handoff_bad_disposition.json"))
+    assert any("invalid handoff disposition" in e for e in errors)
+
+
+def test_agreement_mismatch_rejected():
+    errors = validate(_load("agreement_mismatch.json"))
+    assert any("producer/consumer agreement mismatch" in e for e in errors)
+
+
 if __name__ == "__main__":
     run_all(globals())
