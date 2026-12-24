@@ -278,10 +278,10 @@ Ports matched by exact path + digest, not name or mtime (#69 §3.3). `port_id` u
 
 ### Dependencies
 - Upstream: `WP-SD`, `WP-DO`, `WP-RE`, `WP-IDX` — all required inputs; all gates `pass` + receipts before audit admission (audit consumes all first-slice outputs).
-- Consumed by: `WP-IDX` (audit is index input — circular dependency at the document level is broken because WP-IDX's `WP-IDX-N2` consumes WP-AU's output; see dependency note below), release gate.
+- Consumed by: `WP-IDX` (audit is index output referenced after WP-IDX production — circular dependency at the document level is broken because WP-IDX's `WP-IDX-N2` consumes WP-AU's output only after WP-AU completes, see dependency note below), release gate.
 
 ### Dependency note (WP-AU ↔ WP-IDX)
-WP-IDX lists WP-AU-P1 (internal audit) as a required input, and WP-AU lists WP-IDX-P1 (daily index) as a required input. This is a document-level cross-reference, not an execution cycle: WP-AU audits the *contents* produced by WP-IDX's run record, and WP-IDX links to the audit as a product. Execution order: WP-SD → WP-DO → WP-RE → WP-IDX (index built from edition) → WP-AU (audits edition+dossier+ledger+index). WP-IDX's audit link is recorded after WP-AU completes. No cycle blocks first-slice execution; the link-integrity check confirms both artifacts exist and reference each other by digest.
+WP-IDX lists WP-AU-P1 (internal audit) as a non-blocking (optional) input, and WP-AU lists WP-IDX-P1 (daily index) as a required input. This is a document-level cross-reference, not an execution cycle: WP-AU audits the *contents* produced by WP-IDX's run record, and WP-IDX links to the audit as a product. Execution order: WP-SD → WP-DO → WP-RE → WP-IDX (index built from edition) → WP-AU (audits edition+dossier+ledger+index). WP-IDX's audit link is recorded after WP-AU completes. No cycle blocks first-slice execution; the link-integrity check confirms both artifacts exist and reference each other by digest.
 
 ### Readiness (DoR)
 - All upstream gates `pass` with consumer receipts recorded; all input paths resolve; audit separate from edition; no fabricated input.
