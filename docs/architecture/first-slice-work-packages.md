@@ -306,18 +306,18 @@ WP-IDX lists WP-AU-P1 (internal audit) as a required input, and WP-AU lists WP-I
 
 ## Cross-package producer → consumer phase-contract handoff
 
-| Handoff | Producer | Consumer | Contract | Needs port → Produces port | Readiness (DoR) | Completion (DoD) | Evidence | Gate | Consumer receipt |
-|---|---|---|---|---|---|---|---|---|---|
-| H1 | WP-SD | WP-DO | WP-SD contract | WP-SD-N1..N3 → WP-SD-P1/P2 | ledger + statuses present | ledger pass, `CHECKED_NONE` only after real check | ledger, per-source status | unverified (TBR) | pending — downstream |
-| H2 | WP-DO | WP-RE | WP-DO contract | WP-DO-N1..N2 → WP-DO-P1/P2 | WP-SD pass+receipt; dossier traceable | dossier pass, every claim sourced | dossier, evidence index | unverified (TBR) | pending — downstream |
-| H3 | WP-RE | WP-IDX + WP-AU | WP-RE contract | WP-RE-N1..N4 → WP-RE-P1/P2/P3 | WP-DO pass+receipt; edition readable | edition pass, novelty gate applied, one gate result | edition, gate record | unverified (TBR) | pending — downstream |
-| H4 | WP-IDX | WP-AU + readers | WP-IDX contract | WP-IDX-N1..N3 → WP-IDX-P1/P2 | WP-RE pass+receipt; index links resolve | index pass, link-integrity OK | index.md, integrity record | unverified (TBR) | pending — downstream |
-| H5 | WP-AU | release gate + readers | WP-AU contract | WP-AU-N1..N5 → WP-AU-P1/P2/P3 | all upstream pass+receipts | audit pass, one result per gate, NF-002 preserved | technical audit, research audit, gate summary | unverified (TBR) | pending — downstream |
+| Handoff | Producer | Consumer | Contract | Needs port → Produces port | Readiness (DoR) | Completion (DoD) | Evidence | Gate | Consumer receipt | Revision (commit / blob sha256) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H1 | WP-SD | WP-DO | WP-SD contract | WP-SD-N1..N3 → WP-SD-P1/P2 | ledger + statuses present | ledger pass, `CHECKED_NONE` only after real check | ledger, per-source status | unverified (TBR) | pending — downstream | 582db32 / 8b10f8be |
+| H2 | WP-DO | WP-RE | WP-DO contract | WP-DO-N1..N2 → WP-DO-P1/P2 | WP-SD pass+receipt; dossier traceable | dossier pass, every claim sourced | dossier, evidence index | unverified (TBR) | pending — downstream | 582db32 / 8b10f8be |
+| H3 | WP-RE | WP-IDX + WP-AU | WP-RE contract | WP-RE-N1..N4 → WP-RE-P1/P2/P3 | WP-DO pass+receipt; edition readable | edition pass, novelty gate applied, one gate result | edition, gate record | unverified (TBR) | pending — downstream | 582db32 / 8b10f8be |
+| H4 | WP-IDX | WP-AU + readers | WP-IDX contract | WP-IDX-N1..N3 → WP-IDX-P1/P2 | WP-RE pass+receipt; index links resolve | index pass, link-integrity OK | index.md, integrity record | unverified (TBR) | pending — downstream | 582db32 / 8b10f8be |
+| H5 | WP-AU | release gate + readers | WP-AU contract | WP-AU-N1..N5 → WP-AU-P1/P2/P3 | all upstream pass+receipts | audit pass, one result per gate, NF-002 preserved | technical audit, research audit, gate summary | unverified (TBR) | pending — downstream | 582db32 / 8b10f8be |
 
 `revision_contract` = git commit SHA of the commit that adds this document, recorded with the blob sha256 below. `output_digest` per produce = TBR until the artifact exists. No digest is fabricated. A handoff is admitted only when all required needs ports carry `source_digest` and the producer gate is `pass`; completion requires `output_digest` for every required produce and a recorded `consumer_receipt`. Until the receipt exists, the gate is `unverified` for receipt and dependent work requiring it is blocked (#69 §3.9).
 
 ### Exact revision of this contract
-`revision_contract`: git commit SHA of the commit that adds `docs/architecture/first-slice-work-packages.md` (recorded in the issue #80 handoff comment after commit, together with the sha256 of the committed blob). This document is the contract artifact; its identity is the committed blob at that SHA. `revision_artifact`: n/a. Produced-artifact digests (`output_digest` per produce port) remain TBR until each artifact exists; none are fabricated.
+`revision_contract`: git commit SHA of the commit that adds `docs/architecture/first-slice-work-packages.md` (recorded in the issue #80 handoff comment after commit, together with the sha256 of the committed blob). The revision consumed by this table is commit `582db3271d968edad420ef32ad04b5d62fc3a796` with blob sha256 `8b10f8be556d5fd6475d998d6b40416adefc615783bff303f5e8`; the amendment adding the Revision column (this commit) supersedes that revision and is recorded in the PR body after commit. This document is the contract artifact; its identity is the committed blob at that SHA. `revision_artifact`: n/a. Produced-artifact digests (`output_digest` per produce port) remain TBR until each artifact exists; none are fabricated.
 
 ---
 
@@ -334,7 +334,7 @@ WP-IDX lists WP-AU-P1 (internal audit) as a required input, and WP-AU lists WP-I
 No dedicated validation script exists for this work-package specification artifact type (there is no schema/validator for `docs/architecture/*` work-package docs). The following deterministic checks were run against the repository:
 
 1. `git diff --check` on the new document: **pass** (no whitespace/error markers introduced).
-2. Reference-resolution check: every canonical path referenced in this document resolves where it should. 25 path-like references resolve: 16 canonical paths exist; 7 are legitimate future output artifacts that do not exist yet (`discovery-ledger.md`, `fact-dossier.md`, `edition-gate-record.md`, `edition-draft.md`, `index.md`, `internal-audit.md`, `research-audit.md`); plus a glob and two bare filenames (not paths). No future artifact is claimed to exist yet. **pass**.
+2. Reference-resolution check: every canonical path referenced in this document resolves where it should. 26 references resolve: 16 canonical paths exist; 7 are legitimate future output artifacts that do not exist yet (`discovery-ledger.md`, `fact-dossier.md`, `edition-gate-record.md`, `edition-draft.md`, `index.md`, `internal-audit.md`, `research-audit.md`); plus 1 glob and 2 bare filenames (not paths — 23 path-like references in total). No future artifact is claimed to exist yet. **pass**.
 3. Commit-message conformity (gitmoji + Conventional Commits per commitlint): to be validated on commit via `pnpm run lint:commits:last` / commitlint hook.
 
 Not run (no applicable tool / artifact not implemented): `strictdoc export .` (ledger/dossier/audit are Markdown registers, not StrictDoc sources; the StrictDoc baseline `ai-daily-intelligence-requirements.md` is unchanged by this doc), `archi validate` / `validate_strategic_model.py` (this document does not change the ArchiMate model or strategy docs), `render_views_en.py --check` (no views generated). These remain applicable when the packages are implemented.
@@ -350,5 +350,5 @@ Not run (no applicable tool / artifact not implemented): `strictdoc export .` (l
 | # | Acceptance criterion | Status |
 |---|---|---|
 | 1 | Each package has inputs, outputs, dependencies, scope and verification; blocked requirements remain visible | pass — WP-SD/WP-DO/WP-RE/WP-IDX/WP-AU each specify inputs, outputs, dependencies, scope, verification; ADIQ-NFR-003 and ADIQ-FUNC-011 blockers/deferrals visible |
-| 2 | Record producer, consumer, matching work-product ports, exact revision, readiness/completion criteria, verification evidence, blockers | pass — ports with port_id/path/required/digest, DoR/DoD, verification, blockers recorded; exact revision (revision_contract) recorded as TBR pending commit; artifact digests TBR honestly |
+| 2 | Record producer, consumer, matching work-product ports, exact revision, readiness/completion criteria, verification evidence, blockers | pass — ports with port_id/path/required/digest, DoR/DoD, verification, blockers recorded; exact revision (revision_contract) recorded (commit 582db3271d968edad420ef32ad04b5d62fc3a796 / blob sha256 8b10f8be556d5fd6475d998d6b40416adefc615783bff303f5e8); this amendment supersedes it; artifact digests TBR honestly |
 | 3 | Separate review confirms scope and evidence; record its result and consumer receipt or reason pending | unverified — separate review required (not self-performed); consumer receipt pending (reason recorded: no consumer designated; #62 downstream receipt pending) |
