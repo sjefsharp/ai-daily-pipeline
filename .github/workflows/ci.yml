@@ -136,10 +136,8 @@ jobs:
         with:
           python-version: '3.x'
       - name: Install uv and archi-cli
-        run: |
-          curl -LsSf https://astral.sh/uv/install.sh | sh
-          export PATH="$HOME/.local/bin:$PATH"
-          uv tool install --no-build archi-cli==0.4.0
+        uses: astral-sh/setup-uv@v3
+      - run: uv tool install --no-build archi-cli==0.4.0
       - name: Stage publication tree
         run: |
           export PATH="$HOME/.local/bin:$PATH"
