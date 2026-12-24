@@ -11,11 +11,11 @@ Canonical fact dossier per WP-DO (issue #82). One record per source-backed claim
 | Producer | dossier implementation (fact dossier per `docs/architecture/business/fact-dossier.md`) |
 | Consumer | readable Dutch edition package (`WP-RE`), via the fact dossier input to compose-and-gate |
 | Contract artifact | `docs/research/fact-dossier.md` |
-| Produces port WP-DO-P1 | `docs/research/fact-dossier.md` (canonical) |
+| Produces port WP-DO-P1 | `docs/research/fact-dossier.md` (canonical), digest `435c7a0cdc43bb8197ed34cb9f43cca79efc0a6dcaf0220b19179d0b7856ea99` |
 | Produces port WP-DO-P2 | derived index of dossier claims to sources (optional, `false`) |
 | Needs port WP-DO-N1 | `docs/research/discovery-ledger.md` (WP-SD-P1, discovery ledger) |
 | Needs port WP-DO-N2 | `docs/architecture/adr/adr-003-content-evidence-index-storage.md` (ADR-003 evidence boundary) |
-| Revision (parent commit) | `ef8515dd7a9b2bec8221e0b5c622b8a4d09e749c` (squash merge of #178; does NOT contain this dossier — parent only) |
+| Revision (base commit) | `ef8515dd7a9b2bec8221e0b5c622b8a4d09e749c` (base/merge-base; does NOT contain this dossier — base only) |
 | Revision (this commit) | recorded in PR body + issue #82 comment after commit; a commit cannot contain its own SHA |
 | Gate result | `unverified` — specification only; dossier artifact created by this commit; blocked on `WP-SD` gate `pass` + consumer receipt |
 
@@ -111,6 +111,15 @@ Not produced in this commit (optional port `false`). Derived index of dossier cl
 | Every dossier claim has source URL + timestamp | pass — all 5 claims have both |
 | No claim lacks a traceable source unless a reason is recorded | pass — all claims trace to discovery ledger sources |
 | Dossier and edition are distinct files | pass — `docs/research/fact-dossier.md` ≠ edition Markdown |
+
+## Requirements mapped (ADIQ)
+
+| UID | Status | Statement | Mapping in this artifact |
+|---|---|---|---|
+| ADIQ-FUNC-004 | approved | Discovery before ranking — broad Ring 1/2/3 discovery incl. GitHub Next monitoring and release monitoring for coding agents | Dossier sources are release monitoring (GitHub CLI, Copilot CLI, GitHub Next) per WP-SD discovery ledger |
+| ADIQ-FUNC-005 | approved | Persist source inventory and discovery ledger; per-source/check status; CHECKED_NONE only after real attempt; distinguish inaccessible from no news | Every source recorded with URL, timestamp, status (CHECKED_NONE/INACCESSIBLE), limitations, maturity, uncertainty |
+| ADIQ-CON-002 | approved | Never invent sources/files/actions; explicit PASS/FAIL/UNVERIFIED/NOT_ASSESSABLE | All 5 claims trace to source URLs; gate result `unverified`; no fabricated entries |
+| ADIQ-FUNC-001 | approved | Produce one Dutch edition per scheduled day at fixed 05:00 Europe/Amsterdam | Dossier is the fact input to edition composition (WP-RE); blocked until WP-SD `pass` |
 
 ## Scope
 

@@ -7,20 +7,27 @@ Draft version of the readable Dutch edition per WP-RE (issue #82). Optional prod
 | Field | Value |
 |---|---|
 | Package ID | WP-RE |
-| Produces port | WP-RE-P3: `docs/research/edition-draft.md` (optional, `false`) |
+| Produces port | WP-RE-P3: `docs/research/edition-draft.md` (optional, `false`), digest `04e24237c67db2c5c3c3cde5bde070d3b310229b96380606c57d4c4cd447e815` |
 | Related produce | WP-RE-P1: edition Markdown (`docs/research/edition.md`) |
 | Related produce | WP-RE-P2: `docs/research/edition-gate-record.md` |
 | Gate result | `unverified` — specification/implementation only; not verified by real gate execution |
 | Producer | edition implementation (Edition Builder / Edition Service per `docs/architecture/application/edition-builder.md`, `docs/architecture/application/edition-service.md`) |
 | Consumer | index package (`WP-IDX`) and internal audit package (`WP-AU`); readers (delivery surface, out of scope to publish autonomously) |
-| Revision (parent commit) | `ef8515dd7a9b2bec8221e0b5c622b8a4d09e749c` (squash merge of #178; does NOT contain this draft — parent only) |
+| Revision (base commit) | `ef8515dd7a9b2bec8221e0b5c622b8a4d09e749c` (base/merge-base; does NOT contain this draft — base only) |
 | Revision (this commit) | recorded in PR body + issue #82 comment after commit; a commit cannot contain its own SHA |
 
 ## Needs (inputs)
 
 | Port | port_id | path | required | digest | Status |
 |---|---|---|---|---|---|
-| edition Markdown (context) | WP-RE-P1 (context only) | `docs/research/edition.md` | true | TBR | EXISTS — WP-RE produced edition, gate `unverified` |
+| edition Markdown (context) | WP-RE-P1 (context only) | `docs/research/edition.md` | true | `d34632e6dcebc86618f0b4147a09e64774723af55d43c442949e43ff3e95cfb1` | EXISTS — WP-RE produced edition, gate `unverified` |
+
+## Requirements mapped (ADIQ)
+
+| UID | Status | Statement | Mapping in this artifact |
+|---|---|---|---|
+| ADIQ-FUNC-006 | approved | Three daily UTF-8 Markdown products + index.md; preserve file names/relative links/root index; spoken deferred | Optional draft product; file name preserved; not canonical |
+| ADIQ-FUNC-011 | approved, deferred | Spoken edition deferred to later phase; standalone, plain Dutch | Draft is not spoken output; spoken deferred |
 
 ## Scope
 

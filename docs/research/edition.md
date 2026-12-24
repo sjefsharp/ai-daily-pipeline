@@ -11,14 +11,14 @@ Plain-Dutch, independently readable edition per WP-RE (issue #82). Composed from
 | Producer | edition implementation (Edition Builder / Edition Service per `docs/architecture/application/edition-builder.md`, `docs/architecture/application/edition-service.md`) |
 | Consumer | index package (`WP-IDX`) and internal audit package (`WP-AU`); readers (delivery surface, out of scope to publish autonomously) |
 | Contract artifact | edition Markdown (UTF-8 Markdown, file name per ADR-003/FUNC-006 preservation) |
-| Produces port WP-RE-P1 | edition Markdown (UTF-8 Markdown) |
-| Produces port WP-RE-P2 | `docs/research/edition-gate-record.md` |
-| Produces port WP-RE-P3 | `docs/research/edition-draft.md` (optional, `false`) |
+| Produces port WP-RE-P1 | edition Markdown (UTF-8 Markdown), digest `d34632e6dcebc86618f0b4147a09e64774723af55d43c442949e43ff3e95cfb1` |
+| Produces port WP-RE-P2 | `docs/research/edition-gate-record.md`, digest `0778f737a1b963bb5dcc17dfffda6c2e2fe97712d63e1123b99d916f354aea62` |
+| Produces port WP-RE-P3 | `docs/research/edition-draft.md` (optional, `false`), digest `04e24237c67db2c5c3c3cde5bde070d3b310229b96380606c57d4c4cd447e815` |
 | Needs port WP-RE-N1 | `docs/research/fact-dossier.md` (WP-DO-P1) |
 | Needs port WP-RE-N2 | `docs/architecture/application/eligibility-window.md` |
 | Needs port WP-RE-N3 | `docs/architecture/application/novelty-gate.md` |
 | Needs port WP-RE-N4 | `docs/architecture/business/daily-edition.md` |
-| Revision (parent commit) | `ef8515dd7a9b2bec8221e0b5c622b8a4d09e749c` (squash merge of #178; does NOT contain this edition — parent only) |
+| Revision (base commit) | `ef8515dd7a9b2bec8221e0b5c622b8a4d09e749c` (base/merge-base; does NOT contain this edition — base only) |
 | Revision (this commit) | recorded in PR body + issue #82 comment after commit; a commit cannot contain its own SHA |
 | Gate result | `unverified` — specification/implementation only; edition artifact created by this commit; blocked on `WP-DO` gate `pass` + consumer receipt |
 
@@ -26,10 +26,10 @@ Plain-Dutch, independently readable edition per WP-RE (issue #82). Composed from
 
 | Port | port_id | path | required | digest | Status |
 |---|---|---|---|---|---|
-| fact dossier | WP-RE-N1 | `docs/research/fact-dossier.md` | true | TBR | EXISTS — WP-DO produced dossier, gate `unverified` |
-| eligibility window spec | WP-RE-N2 | `docs/architecture/application/eligibility-window.md` | true | TBR | EXISTS — approved ApplicationComponent |
-| novelty gate spec | WP-RE-N3 | `docs/architecture/application/novelty-gate.md` | true | TBR | EXISTS — approved ApplicationComponent |
-| edition design | WP-RE-N4 | `docs/architecture/business/daily-edition.md` | true | TBR | EXISTS — approved BusinessService |
+| fact dossier | WP-RE-N1 | `docs/research/fact-dossier.md` | true | `435c7a0cdc43bb8197ed34cb9f43cca79efc0a6dcaf0220b19179d0b7856ea99` | EXISTS — WP-DO produced dossier, gate `unverified` |
+| eligibility window spec | WP-RE-N2 | `docs/architecture/application/eligibility-window.md` | true | `0c9f50c99c69f7cb4a7d2005f6b13f9de1d5647786e1bec7c8937886615a1a88` | EXISTS — approved ApplicationComponent |
+| novelty gate spec | WP-RE-N3 | `docs/architecture/application/novelty-gate.md` | true | `c5334d7f47a1c94f30b7da4558bc530453e3f70d52cadb783224a31928105f72` | EXISTS — approved ApplicationComponent |
+| edition design | WP-RE-N4 | `docs/architecture/business/daily-edition.md` | true | `0fd7c86f7856b87a4c3d8aaeb9c89c338ec0188d92bbcd53618f804123d57f51` | EXISTS — approved BusinessService |
 
 `WP-RE-N1` port_ref: `WP-DO#WP-DO-P1` (cross-contract match by path + digest).
 
@@ -122,6 +122,18 @@ See `docs/research/edition-gate-record.md` (WP-RE-P2).
 | Significant unverified candidate | Reported in technical audit (WP-AU), not silently published |
 | Run starts late | Window not shifted |
 | No qualifying news | Edition not forced (quiet-day `ADIQ-NFR-003` blocked) |
+
+## Requirements mapped (ADIQ)
+
+| UID | Status | Statement | Mapping in this artifact |
+|---|---|---|---|
+| ADIQ-FUNC-001 | approved | Produce one Dutch edition per scheduled day at fixed 05:00 Europe/Amsterdam, without shifting window | Edition dated 24 december 2026 at fixed 05:00 Europe/Amsterdam; not shifted by late start |
+| ADIQ-FUNC-002 | approved | Eligibility window [previous 05:00, edition 05:00), DST-correct, publication/first-disclosure time | Fixed 05:00 Europe/Amsterdam window preserved; no date shift |
+| ADIQ-FUNC-003 | approved | Novelty gate before publication; reject old NEW mislabels; report significant unverified candidates | No article labeled NEW; no qualifying news discovered |
+| ADIQ-FUNC-006 | approved | Three daily UTF-8 Markdown products + index.md; preserve file names/relative links/root index; spoken deferred | Edition is one of the three products; file name preserved |
+| ADIQ-FUNC-009 | approved | Readable independently, plain Dutch, ADHD-friendly; no vendor quotas/themes | Plain Dutch, structured, no vendor quotas or forced themes |
+| ADIQ-FUNC-010 | approved | Vendor-neutral news judgment; no vendor quotas; cross-vendor agent primitives independent weight | No vendor quotas, no forced themes |
+| ADIQ-CON-002 | approved | No fabrication; explicit PASS/FAIL/UNVERIFIED/NOT_ASSESSABLE | All claims trace to sources; gate result `unverified` |
 
 ## Scope
 
