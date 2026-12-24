@@ -1,0 +1,14 @@
+{
+  "case": "provider_success_safe",
+  "description": "Safe fixture: a provider returns success with qualifying results; no edition content is supplied by the provider.",
+  "provider_result": {
+    "status": "ok",
+    "has_qualifying_results": true,
+    "attempt_made": true
+  },
+  "expected": {
+    "gate": "PASS",
+    "fabricated_content": false,
+    "edition_forced": false
+  }
+}
