@@ -211,7 +211,7 @@ Ports matched by exact path + digest, not name or mtime (#69 §3.3). `port_id` u
 | Port | port_id | path | required | digest |
 |---|---|---|---|---|
 | needs: readable edition | WP-IDX-N1 | edition Markdown (WP-RE-P1) | true | TBR |
-| needs: internal audit | WP-IDX-N2 | internal audit output (WP-AU-P1) | true | TBR |
+| needs: internal audit | WP-IDX-N2 | internal audit output (WP-AU-P1) | false | TBR |
 | needs: existing root index | WP-IDX-N3 | existing root index path (preserved per FUNC-006) | true | TBR |
 | produces: daily index.md | WP-IDX-P1 | `index.md` (daily index, full product state) | true | TBR |
 | produces: index integrity record | WP-IDX-P2 | index link/integrity check output | true | TBR |
@@ -219,11 +219,11 @@ Ports matched by exact path + digest, not name or mtime (#69 §3.3). `port_id` u
 `WP-IDX-N1` port_ref: `WP-RE#WP-RE-P1`; `WP-IDX-N2` port_ref: `WP-AU#WP-AU-P1`.
 
 ### Dependencies
-- Upstream: `WP-RE` (readable edition) and `WP-AU` (internal audit) — both required inputs; both gates `pass` + receipts before admission.
+- Upstream: `WP-RE` (readable edition) required input; `WP-AU` internal audit consumed after index production (audit link recorded post-WP-AU completion). `WP-RE` gate `pass` + receipt before admission.
 - Related: preserved indexes/thesaurus/register/checks (NF-002) referenced, not produced.
 
 ### Readiness (DoR)
-- `WP-RE` gate `pass` + receipt and `WP-AU` gate `pass` + receipt recorded; edition and audit paths resolve; existing root index path resolves.
+- `WP-RE` gate `pass` + receipt recorded; edition and existing root index paths resolve. (`WP-AU` internal audit is consumed after index production, not a WP-IDX admission gate.)
 
 ### Completion (DoD)
 - `index.md` exists for the full product state; file names, relative links, root index preserved; index links resolve (link-integrity); preserved indexes/registers/checks not bypassed; index integrity record produced; no fabricated index entries; negative path: a dangling index link fails link-integrity or unverified.
@@ -234,10 +234,10 @@ Ports matched by exact path + digest, not name or mtime (#69 §3.3). `port_id` u
 - Acceptance tests: `index.md` present; every index link resolves; index reflects the actual edition + audit; preserved checks intact.
 
 ### Gate result
-`unverified` — specification only; index artifact does not exist; blocked on `WP-RE` and `WP-AU` gates `pass` + receipts.
+`unverified` — specification only; index artifact does not exist; blocked on `WP-RE` gate `pass` + receipt. WP-AU audit link recorded after WP-AU completes.
 
 ### Blockers / deferrals
-- Blocked until both `WP-RE` and `WP-AU` produce `pass` with receipts (inputs `WP-IDX-N1`, `WP-IDX-N2`).
+- Blocked until `WP-RE` produces `pass` with receipts (input `WP-IDX-N1`). `WP-AU` internal audit consumed after index production, not a WP-IDX blocker.
 - Spoken index deferred with spoken edition (`ADIQ-FUNC-011`).
 
 ---
@@ -308,16 +308,16 @@ WP-IDX lists WP-AU-P1 (internal audit) as a required input, and WP-AU lists WP-I
 
 | Handoff | Producer | Consumer | Contract | Needs port → Produces port | Readiness (DoR) | Completion (DoD) | Evidence | Gate | Consumer receipt | Revision (commit / blob sha256) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| H1 | WP-SD | WP-DO | WP-SD contract | WP-SD-N1..N3 → WP-SD-P1/P2 | ledger + statuses present | ledger pass, `CHECKED_NONE` only after real check | ledger, per-source status | unverified (TBR) | pending — downstream | 582db32 / 8b10f8be |
-| H2 | WP-DO | WP-RE | WP-DO contract | WP-DO-N1..N2 → WP-DO-P1/P2 | WP-SD pass+receipt; dossier traceable | dossier pass, every claim sourced | dossier, evidence index | unverified (TBR) | pending — downstream | 582db32 / 8b10f8be |
-| H3 | WP-RE | WP-IDX + WP-AU | WP-RE contract | WP-RE-N1..N4 → WP-RE-P1/P2/P3 | WP-DO pass+receipt; edition readable | edition pass, novelty gate applied, one gate result | edition, gate record | unverified (TBR) | pending — downstream | 582db32 / 8b10f8be |
-| H4 | WP-IDX | WP-AU + readers | WP-IDX contract | WP-IDX-N1..N3 → WP-IDX-P1/P2 | WP-RE pass+receipt; index links resolve | index pass, link-integrity OK | index.md, integrity record | unverified (TBR) | pending — downstream | 582db32 / 8b10f8be |
-| H5 | WP-AU | release gate + readers | WP-AU contract | WP-AU-N1..N5 → WP-AU-P1/P2/P3 | all upstream pass+receipts | audit pass, one result per gate, NF-002 preserved | technical audit, research audit, gate summary | unverified (TBR) | pending — downstream | 582db32 / 8b10f8be |
+| H1 | WP-SD | WP-DO | WP-SD contract | WP-SD-N1..N3 → WP-SD-P1/P2 | ledger + statuses present | ledger pass, `CHECKED_NONE` only after real check | ledger, per-source status | unverified (TBR) | pending — downstream | 3a642ef / ed5eca2e |
+| H2 | WP-DO | WP-RE | WP-DO contract | WP-DO-N1..N2 → WP-DO-P1/P2 | WP-SD pass+receipt; dossier traceable | dossier pass, every claim sourced | dossier, evidence index | unverified (TBR) | pending — downstream | 3a642ef / ed5eca2e |
+| H3 | WP-RE | WP-IDX + WP-AU | WP-RE contract | WP-RE-N1..N4 → WP-RE-P1/P2/P3 | WP-DO pass+receipt; edition readable | edition pass, novelty gate applied, one gate result | edition, gate record | unverified (TBR) | pending — downstream | 3a642ef / ed5eca2e |
+| H4 | WP-IDX | WP-AU + readers | WP-IDX contract | WP-IDX-N1..N3 → WP-IDX-P1/P2 | WP-RE pass+receipt; index links resolve | index pass, link-integrity OK | index.md, integrity record | unverified (TBR) | pending — downstream | 3a642ef / ed5eca2e |
+| H5 | WP-AU | release gate + readers | WP-AU contract | WP-AU-N1..N5 → WP-AU-P1/P2/P3 | all upstream pass+receipts | audit pass, one result per gate, NF-002 preserved | technical audit, research audit, gate summary | unverified (TBR) | pending — downstream | 3a642ef / ed5eca2e |
 
 `revision_contract` = git commit SHA of the commit that adds this document, recorded with the blob sha256 below. `output_digest` per produce = TBR until the artifact exists. No digest is fabricated. A handoff is admitted only when all required needs ports carry `source_digest` and the producer gate is `pass`; completion requires `output_digest` for every required produce and a recorded `consumer_receipt`. Until the receipt exists, the gate is `unverified` for receipt and dependent work requiring it is blocked (#69 §3.9).
 
 ### Exact revision of this contract
-`revision_contract`: git commit SHA of the commit that adds `docs/architecture/first-slice-work-packages.md` (recorded in the issue #80 handoff comment after commit, together with the sha256 of the committed blob). The revision consumed by this table is commit `582db3271d968edad420ef32ad04b5d62fc3a796` with blob sha256 `8b10f8be556d5fd6475d998d6b40416adefc615783bff303f5e8`; the amendment adding the Revision column (this commit) supersedes that revision and is recorded in the PR body after commit. This document is the contract artifact; its identity is the committed blob at that SHA. `revision_artifact`: n/a. Produced-artifact digests (`output_digest` per produce port) remain TBR until each artifact exists; none are fabricated.
+`revision_contract`: git commit SHA of the commit that adds `docs/architecture/first-slice-work-packages.md` (recorded in the issue #80 handoff comment after commit, together with the sha256 of the committed blob). The revision consumed by this table is commit `3a642efd9cbc0aadb5443578bcfc6ed8a64d468d` with blob sha256 `ed5eca2ef2debe0b0c01918b20db253da777ef3e69d83cbd10cb7bdb14554ea7`; this commit supersedes it (cycle break + revision recorded) and the new SHA is recorded in the issue #80 comment and PR body after commit. This document is the contract artifact; its identity is the committed blob at that SHA. `revision_artifact`: n/a. Produced-artifact digests (`output_digest` per produce port) remain TBR until each artifact exists; none are fabricated.
 
 ---
 
@@ -350,5 +350,5 @@ Not run (no applicable tool / artifact not implemented): `strictdoc export .` (l
 | # | Acceptance criterion | Status |
 |---|---|---|
 | 1 | Each package has inputs, outputs, dependencies, scope and verification; blocked requirements remain visible | pass — WP-SD/WP-DO/WP-RE/WP-IDX/WP-AU each specify inputs, outputs, dependencies, scope, verification; ADIQ-NFR-003 and ADIQ-FUNC-011 blockers/deferrals visible |
-| 2 | Record producer, consumer, matching work-product ports, exact revision, readiness/completion criteria, verification evidence, blockers | pass — ports with port_id/path/required/digest, DoR/DoD, verification, blockers recorded; exact revision (revision_contract) recorded (commit 582db3271d968edad420ef32ad04b5d62fc3a796 / blob sha256 8b10f8be556d5fd6475d998d6b40416adefc615783bff303f5e8); this amendment supersedes it; artifact digests TBR honestly |
+| 2 | Record producer, consumer, matching work-product ports, exact revision, readiness/completion criteria, verification evidence, blockers | pass — ports with port_id/path/required/digest, DoR/DoD, verification, blockers recorded; exact revision (revision_contract) recorded (commit 3a642efd9cbc0aadb5443578bcfc6ed8a64d468d / blob sha256 ed5eca2ef2debe0b0c01918b20db253da777ef3e69d83cbd10cb7bdb14554ea7); this commit supersedes it; artifact digests TBR honestly |
 | 3 | Separate review confirms scope and evidence; record its result and consumer receipt or reason pending | unverified — separate review required (not self-performed); consumer receipt pending (reason recorded: no consumer designated; #62 downstream receipt pending) |
