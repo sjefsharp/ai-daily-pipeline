@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from validate_issue_graph import validate
+from run_suite import run_all
 
 FIXTURES = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "issue_graph"
 
@@ -71,21 +72,5 @@ def test_missing_file_rejected():
     assert any("invalid snapshot" in e for e in errors)
 
 
-def main():
-    failures = 0
-    for name, func in sorted(globals().items()):
-        if name.startswith("test_") and callable(func):
-            try:
-                func()
-                print(f"PASS {name}")
-            except AssertionError as error:
-                failures += 1
-                print(f"FAIL {name}: {error}")
-    if failures:
-        print(f"{failures} test(s) failed", file=sys.stderr)
-        sys.exit(1)
-    print("all tests passed")
-
-
 if __name__ == "__main__":
-    main()
+    run_all(globals())
