@@ -11,6 +11,15 @@
 - **Read method:** full issue bodies and comments via `gh issue view`; native dependency edges via GraphQL `blockedBy`/`blocking` (not prose); fresh state read-back before writing; model inventory via XML parse; checks via the repository scripts; independent review by a separate agent (Codex CLI, §12).
 - **No-rewrite rule:** this document does not edit any issue, label, board item, ADR, model, requirement, skill, schedule, credential or production system. Closed issues and historical evidence are not rewritten.
 
+## v10 amendment (2026-12-24, post-closure reconciliation)
+
+#68 was closed by the coordinator before this amendment; per the no-rewrite rule and the revision rule (§15, line 446), this is a new revision that states what changed and why rather than editing the closed v9 live sections.
+
+- **Live status of #109:** as of 2026-12-24, #109 is CLOSED with ADR-011 accepted (ADR-011 accepted 2026-12-22; owner approval recorded in #109; closure record PR #116 merged as 6c682d9). §1 and the §2 row 32 table entry reflect this CLOSED/accepted status (doc-hygiene correction).
+- **Historical/superseded sections:** §9 (line 233), the §2 blocker row 36, B-68-1 (line 237), the readiness/completion/blockers/consumer-receipt entries (lines 277–283, §11), the failure-code rationale (line 305), and the closure receipts (lines 394–396 and 444) recorded #109 as OPEN/not accepted. That was accurate at v9 time (2026-12-22, before #109 closed). These sections are retained as historical evidence but are SUPERSEDED for the live status: #109 is now CLOSED/accepted, so B-68-1's "not accepted" condition no longer holds as a live blocker for new phase-contract semantics. The closure receipts remain historical and are marked as such.
+- **Effect:** the internal contradiction (§1/row 32 CLOSED/accepted vs §9/§2 OPEN/not accepted) is resolved by this amendment: the live status is CLOSED/accepted; the v9 sections are historical/superseded. No v9 live section was edited or reverted.
+- **Revision:** v10, superseding v9. The adding commit SHA is recorded in the PR #174 follow-up record (not embedded here to avoid a self-reference paradox).
+
 ## 1. Why this is a baseline mapping, not new phase-contract semantics
 
 The owner-authorized correction on #68 (2026-12-22) says to use #109's accepted architecture decision before introducing new phase-contract semantics, and to separate the reusable factory lifecycle from the AI Daily runtime. **#109 is CLOSED with ADR-011 accepted** (2026-12-22, ADR-011 retires SPEM as normative; the phase contracts are canonical). Therefore this document does the bounded work that is permitted now: it maps the lifecycle and ownership that already exist, records the exact blocker for any new phase-contract semantics, and defines no new normative ports, gate semantics, DoR/DoD, process-component IDs or model elements.
