@@ -38,6 +38,20 @@ ALLOWED_RELATIONSHIP_TYPES = {
 
 TRACEABLE_TYPES = {"Goal","Driver","Principle","Outcome","Requirement","Constraint"}
 STRATEGIC_ENDPOINTS = {"Goal","Driver","Principle"}
+
+ENDPOINT_RULES = {
+    "Serving": {"source": {"ApplicationComponent","ApplicationService","BusinessService","BusinessActor","BusinessProcess","ApplicationProcess"},
+                "target": {"BusinessProcess","BusinessService","BusinessActor","BusinessFunction"}},
+    "Realization": {"source": {"ApplicationComponent","BusinessProcess","ApplicationService"},
+                   "target": {"ApplicationService","BusinessService"}},
+    "Access": {"source": {"ApplicationComponent","BusinessProcess","ApplicationService","BusinessActor","BusinessRole"},
+              "target": {"DataObject","BusinessObject","Resource"}},
+    "Assignment": {"source": {"BusinessRole","BusinessActor","ApplicationComponent"},
+                 "target": {"BusinessProcess","BusinessFunction","BusinessRole","BusinessActor"}},
+    "Flow": {"source": {"BusinessObject","BusinessProcess","DataObject","BusinessFunction"},
+           "target": {"BusinessProcess","BusinessObject","DataObject","BusinessFunction"}},
+    "Influence": {"source": None, "target": None},
+}
 def norm_rel(t: str) -> str:
     return t[:-len("Relationship")] if t.endswith("Relationship") else t
 
@@ -309,6 +323,8 @@ def validate(elements, relationships, docs, root, strict, require_mission_vision
             graph.setdefault(src, set()).add(tgt)
             graph.setdefault(tgt, set()).add(src)
 
+    check_endpoint_compatibility(elements, relationships, errors)
+
     endpoints = {eid for eid, e in elements.items() if e["type"] in STRATEGIC_ENDPOINTS}
     for eid, element in elements.items():
         if element["type"] not in {"Requirement", "Constraint"}:
@@ -330,6 +346,23 @@ def validate(elements, relationships, docs, root, strict, require_mission_vision
                     stack.append(nb)
         if not reached:
             errors.append(f"{element['type']} {eid!r} has no path to an approved Goal/Driver/Principle")
+
+def check_endpoint_compatibility(elements, relationships, errors):
+    for rid, relationship in relationships.items():
+        rule = ENDPOINT_RULES.get(norm_rel(relationship["type"]))
+        if rule is None:
+            continue
+        src = elements.get(relationship["source"])
+        tgt = elements.get(relationship["target"])
+        if src is None or tgt is None:
+            continue
+        if rule["source"] is None or rule["target"] is None:
+            continue
+        if src["type"] not in rule["source"] or tgt["type"] not in rule["target"]:
+            errors.append(
+                f"Relationship {rid!r} ({relationship['type']}) endpoints "
+                f"{src['type']}->{tgt['type']} are not compatible with this relationship type"
+            )
 
 def check_business_application_traceability(elements, relationships, docs, errors):
 
