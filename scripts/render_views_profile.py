@@ -129,38 +129,6 @@ def _segment_hits_rect(p1, p2, rect, eps=0.5):
     return t1 > t0
 
 
-def _layout_fixed(nodes, connections):
-    out_nodes = [dict(n) for n in nodes]
-    out_edges = []
-    for c in connections:
-        pts = list(c["points"]) or [(0.0, 0.0), (0.0, 0.0)]
-        out_edges.append({**c, "points": pts})
-    return out_nodes, out_edges
-
-
-def _layout_grid(nodes, connections, cols=4):
-    ordered = sorted(nodes, key=lambda n: (n["element"], n["id"]))
-    cw, ch, gap = 220.0, 90.0, 40.0
-    out_nodes = []
-    for i, n in enumerate(ordered):
-        r, c = divmod(i, cols)
-        out_nodes.append(
-            {**n, "x": c * (cw + gap), "y": r * (ch + gap), "width": cw, "height": ch}
-        )
-    by_id = {n["id"]: n for n in out_nodes}
-    out_edges = []
-    for c in connections:
-        s, t = by_id.get(c["source"]), by_id.get(c["target"])
-        if s is None or t is None:
-            out_edges.append({**c, "points": [(0.0, 0.0), (0.0, 0.0)]})
-            continue
-        sx, sy = s["x"] + s["width"] / 2, s["y"] + s["height"] / 2
-        tx, ty = t["x"] + t["width"] / 2, t["y"] + t["height"] / 2
-        mx = (sx + tx) / 2
-        out_edges.append({**c, "points": [(sx, sy), (mx, sy), (mx, ty), (tx, ty)]})
-    return out_nodes, out_edges
-
-
 def _route_edge(src, tgt, nodes):
     sx, sy = src["x"] + src["width"] / 2, src["y"] + src["height"] / 2
     tx, ty = tgt["x"] + tgt["width"] / 2, tgt["y"] + tgt["height"] / 2
@@ -186,6 +154,46 @@ def _route_edge(src, tgt, nodes):
         if clean(cand):
             return cand
     return candidates[0]
+
+
+def _edge_points(connection, by_node, nodes):
+    pts = list(connection["points"])
+    if pts:
+        return pts
+    src = by_node.get(connection["source"])
+    tgt = by_node.get(connection["target"])
+    if src is None or tgt is None:
+        return [(0.0, 0.0), (0.0, 0.0)]
+    return _route_edge(src, tgt, nodes)
+
+
+def _layout_fixed(nodes, connections):
+    out_nodes = [dict(n) for n in nodes]
+    by_node = {n["id"]: n for n in out_nodes}
+    out_edges = []
+    for c in connections:
+        out_edges.append({**c, "points": _edge_points(c, by_node, out_nodes)})
+    return out_nodes, out_edges
+
+
+def _layout_grid(nodes, connections, cols=4):
+    ordered = sorted(nodes, key=lambda n: (n["element"], n["id"]))
+    cw, ch, gap = 220.0, 90.0, 40.0
+    out_nodes = []
+    for i, n in enumerate(ordered):
+        r, c = divmod(i, cols)
+        out_nodes.append(
+            {**n, "x": c * (cw + gap), "y": r * (ch + gap), "width": cw, "height": ch}
+        )
+    by_node = {n["id"]: n for n in out_nodes}
+    out_edges = []
+    for c in connections:
+        s, t = by_node.get(c["source"]), by_node.get(c["target"])
+        if s is None or t is None:
+            out_edges.append({**c, "points": [(0.0, 0.0), (0.0, 0.0)]})
+            continue
+        out_edges.append({**c, "points": _route_edge(s, t, out_nodes)})
+    return out_nodes, out_edges
 
 
 def _layout_cluster(nodes, connections):
@@ -217,10 +225,10 @@ def _layout_cluster(nodes, connections):
             out_nodes.append(
                 {**n, "x": j * (cw + gap), "y": layer * (ch + gap), "width": cw, "height": ch}
             )
-    by_id = {n["id"]: n for n in out_nodes}
+    by_node = {n["id"]: n for n in out_nodes}
     out_edges = []
     for c in connections:
-        s, t = by_id.get(c["source"]), by_id.get(c["target"])
+        s, t = by_node.get(c["source"]), by_node.get(c["target"])
         if s is None or t is None:
             out_edges.append({**c, "points": [(0.0, 0.0), (0.0, 0.0)]})
             continue
@@ -237,20 +245,35 @@ LAYOUTS = {
 
 def build_geometry(diagram, strategy, elements):
     nodes, edges = LAYOUTS[strategy](diagram["nodes"], diagram["connections"])
+    by_id = {n["id"]: n for n in diagram["nodes"]}
     for n in nodes:
+        binding = by_id.get(n["id"])
+        if binding is None or binding.get("element") != n["element"]:
+            raise ValueError(f"view node {n['id']} is not bound to a diagram element")
         info = elements.get(n["element"], {"type": "Unknown", "name": n["element"]})
         n["type"] = info["type"]
         n["label"] = info["name"]
     for e in edges:
         e["source_element"] = next((n["element"] for n in nodes if n["id"] == e["source"]), None)
         e["target_element"] = next((n["element"] for n in nodes if n["id"] == e["target"]), None)
+        e["points"] = [list(p) for p in e["points"]]
     return {"id": diagram["id"], "layout": strategy, "nodes": nodes, "edges": edges}
 
 
+def _extents(nodes, edges):
+    xs = [n["x"] for n in nodes] + [p[0] for e in edges for p in e["points"]]
+    ys = [n["y"] for n in nodes] + [p[1] for e in edges for p in e["points"]]
+    xs2 = [n["x"] + n["width"] for n in nodes] + [p[0] for e in edges for p in e["points"]]
+    ys2 = [n["y"] + n["height"] for n in nodes] + [p[1] for e in edges for p in e["points"]]
+    pad = 40.0
+    return (min(xs) - pad, min(ys) - pad, max(xs2) + pad, max(ys2) + pad)
+
+
 def _svg(geometry):
+    x1, y1, x2, y2 = _extents(geometry["nodes"], geometry["edges"])
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1200 800" role="img" '
-        f'aria-label="View {geometry["id"]}">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x1} {y1} {x2 - x1} {y2 - y1}" '
+        f'role="img" aria-label="View {geometry["id"]}">'
     ]
     for e in geometry["edges"]:
         pts = " ".join(f"{x},{y}" for x, y in e["points"])
@@ -270,7 +293,7 @@ def _svg(geometry):
 
 def render_html(geometry, profile_view):
     return (
-        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
         "<title>"
         + profile_view["title"]
         + "</title></head><body>"
@@ -311,16 +334,28 @@ def main():
         vid = _safe_view_id(view["id"])
         diagram = diagrams.get(vid)
         if diagram is None:
-            print(f"error: view {view['id']} not found in model", file=sys.stderr)
+            print(f"error: view {vid} not found in model", file=sys.stderr)
             return 1
         strategy = view.get("layout", "model-fixed")
         if strategy not in LAYOUTS:
-            print(f"error: unknown layout strategy {strategy!r} for {view['id']}", file=sys.stderr)
+            print(f"error: unknown layout strategy {strategy!r} for {vid}", file=sys.stderr)
             return 1
         geometry = build_geometry(diagram, strategy, elements)
         html = render_html(geometry, view)
+        committed_geom = geom_dir / (vid + ".json")
+        committed_html = html_dir / (vid + ".html")
         if args.check:
-            print(f"would write {html_dir / (vid + '.html')} and {geom_dir / (vid + '.json')}")
+            same = True
+            if committed_geom.exists() and committed_html.exists():
+                same = (
+                    json.loads(committed_geom.read_text()) == geometry
+                    and committed_html.read_text() == html
+                )
+            print(f"would write {html_dir / (vid + '.html')} and {geom_dir / (vid + '.json')} "
+                  f"{'matches committed' if same else 'DIFFERS from committed'}")
+            if not same:
+                print(f"error: committed artifact for {vid} does not match a fresh render", file=sys.stderr)
+                return 1
         else:
             (html_dir / (vid + ".html")).write_text(html)
             (geom_dir / (vid + ".json")).write_text(json.dumps(geometry, indent=2))
