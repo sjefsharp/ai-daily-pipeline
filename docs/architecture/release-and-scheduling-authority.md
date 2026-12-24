@@ -108,7 +108,7 @@ No document in the checked sources cites `ADIQ-NFR-003` as approved or ready. Th
 | Change scope | `git status --short` and `git diff --stat` | Only the intended new document and any related index or changelog entry. No schedule, credential, or production change. |
 | Fresh read-back | Re-read the committed file and issue #65 | Content and evidence agree with this record; issue remains open. |
 
-## SPEM handoff
+## Handoff
 
 Handoff id: `HLR-65-001`
 

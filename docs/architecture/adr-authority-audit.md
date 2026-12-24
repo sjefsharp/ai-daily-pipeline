@@ -104,7 +104,7 @@ The current ADR-008 passes the hygiene check for the hosted-primary phrase and t
 | Record producer, consumer, matching work-product ports and exact revision, readiness/completion criteria, verification evidence and blockers | Met for this worker: section 7 defines H1-H4 with producer/consumer, ports, revision (`f9b889a` plus PR merge commits), readiness/completion, evidence, and blockers | Section 7; section 9 | H3 consumer receipt is pending coordinator verification (issue left open per #58) |
 | Separate review confirms scope and evidence; record its result and consumer receipt or reason pending | Partial: a worker review pass and, if available, a separate code review are recorded; the coordinator's independent receipt is pending | Section 10 | Independent reviewer receipt pending; reason recorded. Do not treat a same-worker pass as independent validation |
 
-## 7. SPEM handoff (producer to consumer)
+## 7. Handoff (producer to consumer)
 
 Ports are the named fields a consumer must read. Readiness means the producer's inputs are present; completion means the consumer's acceptance checks pass. Evidence is the artefact that proves completion. A blocker is a missing port or decision, not a reason to infer pass.
 
