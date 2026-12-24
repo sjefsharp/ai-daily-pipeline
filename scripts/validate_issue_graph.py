@@ -5,7 +5,14 @@ from pathlib import Path
 
 
 def validate(snapshot):
-    issues = json.loads(Path(snapshot).read_text())
+    root = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
+    target = Path(snapshot)
+    if not target.is_absolute():
+        target = Path.cwd() / target
+    target = target.resolve()
+    if root not in target.parents:
+        return [f"unsafe snapshot path: {snapshot}"]
+    issues = json.loads(target.read_text())
     by_number = {issue["number"]: issue for issue in issues}
     errors = []
     for issue in issues:
