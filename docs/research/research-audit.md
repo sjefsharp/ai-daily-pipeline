@@ -7,7 +7,7 @@ Research audit per WP-AU (issue #82). Separate from the technical publication au
 | Field | Value |
 |---|---|
 | Package ID | WP-AU |
-| Produces port | WP-AU-P2: `docs/research/research-audit.md` (separate from technical audit), digest `8c2198d0f4e2b0ab060df1d2a3dfab2d7cf11909f583fc91c39760964bbc309f` |
+| Produces port | WP-AU-P2: `docs/research/research-audit.md` (separate from technical audit), digest TBR (self-referential — see issue #82 comment for committed SHA) |
 | Related produce | WP-AU-P1: `docs/research/internal-audit.md` (technical publication audit) |
 | Related produce | WP-AU-P3: per-gate PASS/FAIL/UNVERIFIED/NOT_ASSESSABLE summary (in internal-audit.md gate results) |
 | Audit scope | discovery ledger, fact dossier, daily index, significant unverified candidates, quiet-day handling |
@@ -22,10 +22,10 @@ Research audit per WP-AU (issue #82). Separate from the technical publication au
 | Port | port_id | path | required | digest | Status |
 |---|---|---|---|---|---|
 | discovery ledger | WP-AU-N1 | `docs/research/discovery-ledger.md` | true | `1d309db9d770c149eec7c764082e1caa9d0614c063146e2a98782748723ade8f` | EXISTS — WP-SD produced ledger, gate `unverified` |
-| fact dossier | WP-AU-N2 | `docs/research/fact-dossier.md` | true | `435c7a0cdc43bb8197ed34cb9f43cca79efc0a6dcaf0220b19179d0b7856ea99` | EXISTS — WP-DO produced dossier, gate `unverified` |
-| readable edition | WP-AU-N3 | `docs/research/edition.md` | true | `d34632e6dcebc86618f0b4147a09e64774723af55d43c442949e43ff3e95cfb1` | EXISTS — WP-RE produced edition, gate `unverified` |
-| edition gate record | WP-AU-N4 | `docs/research/edition-gate-record.md` | true | `0778f737a1b963bb5dcc17dfffda6c2e2fe97712d63e1123b99d916f354aea62` | EXISTS — WP-RE produced gate record, gate `unverified` |
-| daily index | WP-AU-N5 | `index.md` | true | `245d5529c0c0c379353de47d2165c96eb105e60c70fc6b80b4831447fdf47f6a` | EXISTS — WP-IDX produced index, gate `unverified` |
+| fact dossier | WP-AU-N2 | `docs/research/fact-dossier.md` | true | TBR (cross-artifact, same PR batch — see issue #82 comment) | EXISTS — WP-DO produced dossier, gate `unverified` |
+| readable edition | WP-AU-N3 | `docs/research/edition.md` | true | TBR (cross-artifact, same PR batch — see issue #82 comment) | EXISTS — WP-RE produced edition, gate `unverified` |
+| edition gate record | WP-AU-N4 | `docs/research/edition-gate-record.md` | true | TBR (cross-artifact, same PR batch — see issue #82 comment) | EXISTS — WP-RE produced gate record, gate `unverified` |
+| daily index | WP-AU-N5 | `index.md` | true | TBR (cross-artifact, same PR batch — see issue #82 comment) | EXISTS — WP-IDX produced index, gate `unverified` |
 
 `WP-AU-N1..N5` port_refs to `WP-SD#WP-SD-P1`, `WP-DO#WP-DO-P1`, `WP-RE#WP-RE-P1/P2`, `WP-IDX#WP-IDX-P1`.
 

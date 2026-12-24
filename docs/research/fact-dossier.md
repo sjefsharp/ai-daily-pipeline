@@ -11,7 +11,7 @@ Canonical fact dossier per WP-DO (issue #82). One record per source-backed claim
 | Producer | dossier implementation (fact dossier per `docs/architecture/business/fact-dossier.md`) |
 | Consumer | readable Dutch edition package (`WP-RE`), via the fact dossier input to compose-and-gate |
 | Contract artifact | `docs/research/fact-dossier.md` |
-| Produces port WP-DO-P1 | `docs/research/fact-dossier.md` (canonical), digest `435c7a0cdc43bb8197ed34cb9f43cca79efc0a6dcaf0220b19179d0b7856ea99` |
+| Produces port WP-DO-P1 | `docs/research/fact-dossier.md` (canonical), digest TBR (self-referential — see issue #82 comment for committed SHA) |
 | Produces port WP-DO-P2 | derived index of dossier claims to sources (optional, `false`) |
 | Needs port WP-DO-N1 | `docs/research/discovery-ledger.md` (WP-SD-P1, discovery ledger) |
 | Needs port WP-DO-N2 | `docs/architecture/adr/adr-003-content-evidence-index-storage.md` (ADR-003 evidence boundary) |

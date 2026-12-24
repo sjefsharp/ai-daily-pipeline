@@ -11,7 +11,7 @@ Daily index per WP-IDX (issue #82). Reflects the full product state: readable ed
 | Producer | index implementation (builds `index.md` from edition outputs) |
 | Consumer | internal audit (`WP-AU` audits index integrity), readers/delivery surface |
 | Contract artifact | `index.md` (daily index, full product state) |
-| Produces port WP-IDX-P1 | `index.md`, digest `245d5529c0c0c379353de47d2165c96eb105e60c70fc6b80b4831447fdf47f6a` |
+| Produces port WP-IDX-P1 | `index.md`, digest TBR (self-referential — see issue #82 comment for committed SHA) |
 | Produces port WP-IDX-P2 | index link/integrity check output |
 | Needs port WP-IDX-N1 | edition Markdown (WP-RE-P1, `docs/research/edition.md`) |
 | Needs port WP-IDX-N2 | internal audit output (WP-AU-P1, optional `false`) |
@@ -24,7 +24,7 @@ Daily index per WP-IDX (issue #82). Reflects the full product state: readable ed
 
 | Port | port_id | path | required | digest | Status |
 |---|---|---|---|---|---|
-| readable edition | WP-IDX-N1 | `docs/research/edition.md` | true | `d34632e6dcebc86618f0b4147a09e64774723af55d43c442949e43ff3e95cfb1` | EXISTS — WP-RE produced edition, gate `unverified` |
+| readable edition | WP-IDX-N1 | `docs/research/edition.md` | true | TBR (cross-artifact, same PR batch — see issue #82 comment) | EXISTS — WP-RE produced edition, gate `unverified` |
 | internal audit | WP-IDX-N2 | internal audit output (WP-AU-P1) | false | N/A — optional, not yet produced | NOT YET — WP-AU is downstream; not a WP-IDX admission gate |
 | existing root index | WP-IDX-N3 | root index path | true | N/A — no pre-existing root index; this index.md becomes it | NO PRE-EXISTING — no root index existed before this commit; this index.md becomes the root index |
 

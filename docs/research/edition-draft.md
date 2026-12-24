@@ -7,7 +7,7 @@ Draft version of the readable Dutch edition per WP-RE (issue #82). Optional prod
 | Field | Value |
 |---|---|
 | Package ID | WP-RE |
-| Produces port | WP-RE-P3: `docs/research/edition-draft.md` (optional, `false`), digest `04e24237c67db2c5c3c3cde5bde070d3b310229b96380606c57d4c4cd447e815` |
+| Produces port | WP-RE-P3: `docs/research/edition-draft.md` (optional, `false`), digest TBR (self-referential — see issue #82 comment for committed SHA) |
 | Related produce | WP-RE-P1: edition Markdown (`docs/research/edition.md`) |
 | Related produce | WP-RE-P2: `docs/research/edition-gate-record.md` |
 | Gate result | `unverified` — specification/implementation only; not verified by real gate execution |
@@ -20,7 +20,7 @@ Draft version of the readable Dutch edition per WP-RE (issue #82). Optional prod
 
 | Port | port_id | path | required | digest | Status |
 |---|---|---|---|---|---|
-| edition Markdown (context) | WP-RE-P1 (context only) | `docs/research/edition.md` | true | `d34632e6dcebc86618f0b4147a09e64774723af55d43c442949e43ff3e95cfb1` | EXISTS — WP-RE produced edition, gate `unverified` |
+| edition Markdown (context) | WP-RE-P1 (context only) | `docs/research/edition.md` | true | TBR (cross-artifact, same PR batch — see issue #82 comment) | EXISTS — WP-RE produced edition, gate `unverified` |
 
 ## Requirements mapped (ADIQ)
 

@@ -7,7 +7,7 @@ Gate record per WP-RE (issue #82). Exactly one gate result per gate (ADIQ-FUNC-0
 | Field | Value |
 |---|---|
 | Package ID | WP-RE |
-| Produces port | WP-RE-P2: `docs/research/edition-gate-record.md`, digest `0778f737a1b963bb5dcc17dfffda6c2e2fe97712d63e1123b99d916f354aea62` |
+| Produces port | WP-RE-P2: `docs/research/edition-gate-record.md`, digest TBR (self-referential — see issue #82 comment for committed SHA) |
 | Related produce | WP-RE-P1: edition Markdown (`docs/research/edition.md`) |
 | Related produce | WP-RE-P3: `docs/research/edition-draft.md` (optional, `false`) |
 | Gate type | edition composition and novelty gate |
@@ -21,8 +21,8 @@ Gate record per WP-RE (issue #82). Exactly one gate result per gate (ADIQ-FUNC-0
 
 | Port | port_id | path | required | digest | Status |
 |---|---|---|---|---|---|
-| edition Markdown | WP-RE-P1 (consumed as context) | `docs/research/edition.md` | true | `d34632e6dcebc86618f0b4147a09e64774723af55d43c442949e43ff3e95cfb1` | EXISTS — WP-RE produced edition, gate `unverified` |
-| edition draft | WP-RE-P3 (consumed as context) | `docs/research/edition-draft.md` | false | `04e24237c67db2c5c3c3cde5bde070d3b310229b96380606c57d4c4cd447e815` | EXISTS — optional draft |
+| edition Markdown | WP-RE-P1 (consumed as context) | `docs/research/edition.md` | true | TBR (cross-artifact, same PR batch — see issue #82 comment) | EXISTS — WP-RE produced edition, gate `unverified` |
+| edition draft | WP-RE-P3 (consumed as context) | `docs/research/edition-draft.md` | false | TBR (cross-artifact, same PR batch — see issue #82 comment) | EXISTS — optional draft |
 
 ## Requirements mapped (ADIQ)
 
