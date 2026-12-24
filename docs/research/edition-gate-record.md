@@ -2,7 +2,7 @@
 
 Gate record per WP-RE (issue #82). Exactly one gate result per gate (ADIQ-FUNC-008); no inference of pass from absence of error.
 
-## Contract
+## Contract (WP-RE — Edition Gate Record)
 
 | Field | Value |
 |---|---|
@@ -12,6 +12,60 @@ Gate record per WP-RE (issue #82). Exactly one gate result per gate (ADIQ-FUNC-0
 | Related produce | WP-RE-P3: `docs/research/edition-draft.md` (optional, `false`) |
 | Gate type | edition composition and novelty gate |
 | Gate result | `unverified` — specification/implementation only; not verified by real gate execution |
+| Producer | edition implementation (Edition Builder / Edition Service per `docs/architecture/application/edition-builder.md`, `docs/architecture/application/edition-service.md`) |
+| Consumer | index package (`WP-IDX`) and internal audit package (`WP-AU`) |
+| Revision (parent commit) | `ef8515dd7a9b2bec8221e0b5c622b8a4d09e749c` (squash merge of #178; does NOT contain this gate record — parent only) |
+| Revision (this commit) | recorded in PR body + issue #82 comment after commit; a commit cannot contain its own SHA |
+
+## Needs (inputs)
+
+| Port | port_id | path | required | digest | Status |
+|---|---|---|---|---|---|
+| edition Markdown | WP-RE-P1 (consumed as context) | `docs/research/edition.md` | true | TBR | EXISTS — WP-RE produced edition, gate `unverified` |
+| edition draft | WP-RE-P3 (consumed as context) | `docs/research/edition-draft.md` | false | TBR | EXISTS — optional draft |
+
+## Scope
+
+- In scope: exactly one gate result per gate for edition composition, novelty gate, and eligibility window; no inference of pass from absence of error; critical known unresolved omission blocks publication claim with separate blockade explanation.
+- Out of scope: real gate execution (gate result remains `unverified` until real execution); external publishing; quiet-day catch-up (`ADIQ-NFR-003`, blocked).
+
+## Readiness (DoR)
+
+- Edition artifact exists; gate record path resolvable; no fabricated input. Currently NOT satisfied (WP-DO gate is `unverified`, no consumer receipt — edition itself is blocked upstream).
+
+## Completion (DoD)
+
+- Exactly one gate result per gate (PASS/FAIL/UNVERIFIED/NOT_ASSESSABLE); all gate results justified; no gate falsely marked `pass`; blockers visible.
+
+## Verification
+
+| Check | Result |
+|---|---|
+| Gate-result cardinality | pass — exactly one result per gate (3 gates, 3 results) |
+| No infer-pass-from-absence-of-error | pass — all results `unverified`, not pass |
+| Gate results not falsified | pass — all `unverified` justified by missing gate execution |
+
+## Edge cases
+
+| Edge case | Handling |
+|---|---|
+| No real gate execution yet | All gate results `unverified`, not pass |
+| Critical known unresolved omission | Blocks publication claim; blockade explained separately (WP-DO gate `unverified`, no receipt) |
+
+## Acceptance tests
+
+| Test | Result |
+|---|---|
+| Exactly one gate result per gate | pass — 3 gates, 1 result each |
+| No gate marked `pass` | pass — all `unverified` |
+| All gate results justified | pass — each result has justification |
+
+## Blockers / deferrals
+
+- Blocked until `WP-DO` produces `pass` dossier with receipt (WP-DO gate is `unverified`).
+- No consumer receipt recorded for edition outputs.
+- `ADIQ-FUNC-011` spoken edition deferred — not part of gate record.
+- `ADIQ-NFR-003` quiet-day blocked — not a gate record output.
 
 ## Gate results (exactly one per gate)
 
@@ -28,15 +82,6 @@ Gate record per WP-RE (issue #82). Exactly one gate result per gate (ADIQ-FUNC-0
 - Critical known unresolved omission blocks publication claim: yes (no qualifying news; no publication claim made)
 - Blockade explained separately: yes — WP-SD gate `unverified`, no consumer receipt; WP-DO gate `unverified`
 
-## Verification
+## Gate result
 
-| Check | Result |
-|---|---|
-| Gate-result cardinality | pass — exactly one result per gate |
-| No infer-pass-from-absence-of-error | pass — no gate marked `pass` |
-| Gate results not falsified | pass — all `unverified` justified by missing gate execution |
-
-## Blockers
-
-- Blocked until `WP-DO` produces `pass` dossier with receipt (WP-DO gate is `unverified`).
-- No consumer receipt recorded for edition outputs.
+`unverified` — specification/implementation only; not verified by real gate execution.

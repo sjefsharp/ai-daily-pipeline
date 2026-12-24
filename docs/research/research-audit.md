@@ -2,7 +2,7 @@
 
 Research audit per WP-AU (issue #82). Separate from the technical publication audit (`docs/research/internal-audit.md`). Audits the discovery ledger, fact dossier, and daily index for source traceability, fabrication constraints, and significant unverified candidates.
 
-## Contract
+## Contract (WP-AU — Research Audit)
 
 | Field | Value |
 |---|---|
@@ -12,6 +12,60 @@ Research audit per WP-AU (issue #82). Separate from the technical publication au
 | Related produce | WP-AU-P3: per-gate PASS/FAIL/UNVERIFIED/NOT_ASSESSABLE summary (in internal-audit.md gate results) |
 | Audit scope | discovery ledger, fact dossier, daily index, significant unverified candidates, quiet-day handling |
 | Gate result | `unverified` — specification/implementation only; audit artifact created by this commit; blocked on all upstream gates `pass` + receipts |
+| Producer | audit implementation (Technical Audit / Audit Service per `docs/architecture/application/technical-audit.md`, `docs/architecture/application/audit-service.md`) |
+| Consumer | readers/engineers (inspectable evidence), `WP-IDX` (audit is an input to the index), release gate (audit evidence feeds release decision) |
+| Revision (parent commit) | `ef8515dd7a9b2bec8221e0b5c622b8a4d09e749c` (squash merge of #178; does NOT contain this audit — parent only) |
+| Revision (this commit) | recorded in PR body + issue #82 comment after commit; a commit cannot contain its own SHA |
+
+## Needs (inputs)
+
+| Port | port_id | path | required | digest | Status |
+|---|---|---|---|---|---|
+| discovery ledger | WP-AU-N1 | `docs/research/discovery-ledger.md` | true | `1d309db9d770c149eec7c764082e1caa9d0614c063146e2a98782748723ade8f` | EXISTS — WP-SD produced ledger, gate `unverified` |
+| fact dossier | WP-AU-N2 | `docs/research/fact-dossier.md` | true | TBR | EXISTS — WP-DO produced dossier, gate `unverified` |
+| readable edition | WP-AU-N3 | `docs/research/edition.md` | true | TBR | EXISTS — WP-RE produced edition, gate `unverified` |
+| edition gate record | WP-AU-N4 | `docs/research/edition-gate-record.md` | true | TBR | EXISTS — WP-RE produced gate record, gate `unverified` |
+| daily index | WP-AU-N5 | `index.md` | true | TBR | EXISTS — WP-IDX produced index, gate `unverified` |
+
+`WP-AU-N1..N5` port_refs to `WP-SD#WP-SD-P1`, `WP-DO#WP-DO-P1`, `WP-RE#WP-RE-P1/P2`, `WP-IDX#WP-IDX-P1`.
+
+## Scope
+
+- In scope: research audit of discovery ledger, fact dossier, daily index; source traceability; fabrication constraints; significant unverified candidates; quiet-day handling.
+- Out of scope: spoken-audit (spoken deferred `ADIQ-FUNC-011`); external publishing; autonomous schedule changes.
+
+## Readiness (DoR)
+
+- All upstream gates `pass` with consumer receipts recorded; all input paths resolve; audit separate from edition; no fabricated input. Currently NOT satisfied (all upstream gates `unverified`, no receipts).
+
+## Completion (DoD)
+
+- Research audit exists as a separate file; every finding carries source URL/timestamp/version/limitations/maturity/uncertainty; audits traceable to approved strategic intent; no fabricated sources/files/actions.
+
+## Verification
+
+| Check | Description | Result |
+|---|---|---|
+| source-trace audit | Every research finding → source | pass — all findings trace to source facts |
+| no-fabrication check | No invented sources/files/actions | pass |
+| audit-separation check | This file ≠ `internal-audit.md` | pass — separate files |
+
+## Edge cases
+
+| Edge case | Handling |
+|---|---|
+| Significant unverified candidate from novelty gate | Reported in research audit (none found — no qualifying news) |
+| Factual distortion | Blocks publication claim with separate blockade explanation |
+| Missing source | Unverified, not pass |
+
+## Acceptance tests
+
+| Test | Result |
+|---|---|
+| Research audit file present | pass — `docs/research/research-audit.md` exists |
+| Research audit separate from technical audit | pass — separate from `internal-audit.md` |
+| Every finding traceable | pass — all findings trace to source facts |
+| No fabricated entries | pass |
 
 ## Research audit findings
 
@@ -44,14 +98,6 @@ Gate results are recorded in `docs/research/internal-audit.md` (WP-AU-P3). Exact
 ## ADIQ-NFR-002 compliance
 
 NF-002 registers/checks (indexes, thesaurus, architecture-principles register, seven-day regression, Q1-Q10 checks, event-omission checks, Book Delta, change control) are referenced, not produced, and not bypassed.
-
-## Verification
-
-| Check | Description | Result |
-|---|---|---|
-| source-trace audit | Every research finding → source | pass — all findings trace to source facts |
-| no-fabrication check | No invented sources/files/actions | pass |
-| audit-separation check | This file ≠ `internal-audit.md` | pass — separate files |
 
 ## Blockers / deferrals
 

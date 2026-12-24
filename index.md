@@ -39,6 +39,8 @@ Daily index per WP-IDX (issue #82). Reflects the full product state: readable ed
 | Edition draft (optional) | `docs/research/edition-draft.md` | WP-RE | `unverified` | [draft](docs/research/edition-draft.md) |
 | Fact dossier | `docs/research/fact-dossier.md` | WP-DO | `unverified` | [dossier](docs/research/fact-dossier.md) |
 | Discovery ledger | `docs/research/discovery-ledger.md` | WP-SD | `unverified` | [ledger](docs/research/discovery-ledger.md) |
+| Internal audit (technical publication) | `docs/research/internal-audit.md` | WP-AU | `unverified` | [technical audit](docs/research/internal-audit.md) |
+| Research audit | `docs/research/research-audit.md` | WP-AU | `unverified` | [research audit](docs/research/research-audit.md) |
 
 **No pre-existing root index existed.** This `index.md` is the first root index; no file names, relative links, or root index needed preservation from a prior version.
 
@@ -47,8 +49,8 @@ Daily index per WP-IDX (issue #82). Reflects the full product state: readable ed
 | Check | Result |
 |---|---|
 | Link-integrity | pass — all relative links in this index resolve to existing files |
-| Index-content | pass — index reflects edition + audit products as specified |
-| NF-002 preservation | pass — existing indexes/thesaurus/register/seven-day regression/Q1-Q10/event-omission/Book Delta/change control referenced, not bypassed |
+| Index-content | pass — index reflects edition + audit products listed above |
+| NF-002 preservation | pass — existing indexes/thesaurus/register/seven-day regression/Q1-Q10/event-omission/Book Delta/change control referenced, not bypassed (none exist in this repository; not bypassed) |
 | No-fabrication | pass — all index entries trace to real products above |
 
 ## Gate result
@@ -74,7 +76,7 @@ Daily index per WP-IDX (issue #82). Reflects the full product state: readable ed
 | Check | Description | Result |
 |---|---|---|
 | link-integrity check | All relative links on `index.md` resolve | pass |
-| index-content check | Index reflects edition + audit | pass |
+| index-content check | Index reflects edition + audit products | pass |
 | NF-002 preservation check | Existing indexes/thesaurus/register/seven-day regression/Q1-Q10/event-omission/Book Delta/change control intact | pass |
 | no-fabrication check | Index entries trace to real products | pass |
 
@@ -84,6 +86,15 @@ Daily index per WP-IDX (issue #82). Reflects the full product state: readable ed
 |---|---|
 | Edition absent | Index does not fabricate entries; marked unverified/stale rather than pass |
 | Dangling index link | Fails link-integrity or unverified |
+
+## Acceptance tests
+
+| Test | Result |
+|---|---|
+| `index.md` present | pass |
+| Every index link resolves | pass |
+| Index reflects actual edition + audit products | pass — all 7 first-slice products listed |
+| Preserved checks intact | pass — NF-002 registers/checks not bypassed |
 
 ## Scope
 

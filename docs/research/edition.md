@@ -35,7 +35,7 @@ Plain-Dutch, independently readable edition per WP-RE (issue #82). Composed from
 
 ## Edition content (plain Dutch, independently readable)
 
-**Datum**: 24 december 2026  
+**Datum**: 24 december 2026
 **Uitgifte**: 05:00 Europe/Amsterdam (vaste tijd, niet verschoven bij late start)
 
 ### Samenvatting
