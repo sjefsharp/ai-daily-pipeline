@@ -1,3 +1,4 @@
+import subprocess
 import sys
 
 
@@ -15,3 +16,31 @@ def run_all(namespace):
         print(f"{failures} test(s) failed", file=sys.stderr)
         sys.exit(1)
     print("all tests passed")
+
+
+def run_files():
+    import pathlib
+
+    files = sorted(pathlib.Path("scripts").glob("test_*.py"))
+    if not files:
+        print("no test files found", file=sys.stderr)
+        sys.exit(1)
+    failed = 0
+    for path in files:
+        result = subprocess.run(
+            ["python3", str(path)],
+            capture_output=True,
+            text=True,
+        )
+        sys.stdout.write(result.stdout)
+        sys.stderr.write(result.stderr)
+        if result.returncode != 0:
+            failed += 1
+    if failed:
+        print(f"{failed} test file(s) failed", file=sys.stderr)
+        sys.exit(1)
+    print(f"all {len(files)} test files passed")
+
+
+if __name__ == "__main__":
+    run_files()
