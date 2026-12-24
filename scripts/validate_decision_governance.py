@@ -34,6 +34,8 @@ RECORD_FIELDS = [
 
 FALLBACK_MARKERS = ["issue comment", "PR review", "unverified"]
 
+SURFACE_MARKERS = ["GitHub Discussion", "Issue comment", "PR review", "Direct owner clarification"]
+
 
 def _escape_heading(heading):
     return re.sub(r"([\\^$.|?*+(){}])", r"\\\1", heading)
@@ -76,6 +78,12 @@ def check_policy(content):
                 problems.append(
                     f"GitHub Discussions disabled section must address: {marker}"
                 )
+
+    surfaces_body = _extract_section(content, "Decision surfaces")
+    if surfaces_body:
+        for marker in SURFACE_MARKERS:
+            if marker.lower() not in surfaces_body.lower():
+                problems.append(f"Decision surfaces section must map: {marker}")
     return problems
 
 
