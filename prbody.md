@@ -1,66 +1,71 @@
 ## Summary
-- Adds representative AI Daily views driven by a per-view layout profile (audience, concern, selection, reading direction).
-- Adds a read-only render adapter with replaceable model-fixed / grid / cluster layouts and an orthogonal, obstacle-avoiding edge router.
-- Adds a geometry validator (identity, coverage, no unrelated overlap, no edge-through-node) plus link / accessibility checks and regression tests.
-- Evidence recorded with baseline revision and producer / consumer readiness.
+Adds a publication link validator that checks every link in the staged publication tree against the configured basepath (`/ai-daily-pipeline/`), using browser-equivalent URL semantics. Validates that links do not escape the basepath, targets exist, fragment ids resolve, raw Markdown is not treated as canonical, and referenced pages are present. Includes regression tests, positive/negative fixtures, a CI job (`validate-publication`) and a pre-upload check in Pages deploy.
 
 ## Changes
-### Functional
-- Nine representative views render deterministically from the model; all pass identity, coverage, geometry, link and accessibility checks.
-### Technical
-- New scripts/render_views_profile.py, scripts/validate_views.py, scripts/test_validate_views.py and views/profile.json plus views/PROFILE.md and evidence artifacts.
-- Renderer is read-only (model untouched); geometry is deterministic across re-renders.
+Adds `scripts/validate_publication.py`, `scripts/test_validate_publication.py`, `tests/fixtures/publication/`, and CI / Pages wiring for publication link validation.
+
+## Functional
+- New scripts/validate_publication.py: browser-equivalent link validation (basepath escape, missing targets, raw Markdown, missing fragment ids) plus regression tests.
+- New scripts/test_validate_publication.py: 8 tests covering positive site, negative escape/raw markdown/missing target/wrong case/invalid fragment/missing diagram link.
+- New tests/fixtures/publication/{positive,negative}/: HTML fixtures exercising pass and fail paths.
+
+## Technical
+- .github/workflows/ci.yml: validate-publication job runs against staged publication tree.
+- .github/workflows/pages.yml: pre-upload publication validation before Pages deploy.
 
 ## Diagram
 ```mermaid
 flowchart LR
-  Model[model/architecture.archimate]
-  Profile[views/profile.json]
-  Render[render adapter: model-fixed | grid | cluster]
-  Geometry[views/geometry/*.json]
-  Validate[scripts/validate_views.py]
-  Evidence[views/profile-evidence.json]
-  Model --> Profile --> Render --> Geometry --> Validate --> Evidence
+  Stage[staged publication tree]
+  Validate[scripts/validate_publication.py]
+  Base[basepath /ai-daily-pipeline/]
+  Ci[ci.yml validate-publication job]
+  Pages[pages.yml pre-upload check]
+  Stage --> Validate --> Base --> Ci --> Pages
 ```
 
 ## Impact
-- Users: none; additive tooling only.
-- Operations: CI gains a deterministic geometry gate for representative views.
+- Users: none; additive validation gate only.
+- Operations: CI blocks publication uploads with invalid links; Pages deploy validates before upload.
 - Data/API: none.
 
 ## Risk of failure
 ### Risk classification
-- Classification: Low
-- Rationale: Additive read-only tooling; does not alter the model, CI config, or the edition pipeline; changes confined to new scripts and views artifacts.
+Classification: Low
+Rationale: Additive read-only validation tooling; does not alter the edition pipeline or data model; confined to scripts, tests, fixtures, and CI config.
+
 ### Likelihood
-- Scale: Low
-- Basis: Validator covers the named acceptance criteria; regression tests assert overlap, missing relation and router avoidance; render is deterministic.
+Scale: Low
+Basis: 8 regression tests pass; validator proven on positive and negative fixtures.
+
 ### Impact severity
-- Scale: Low
-- Basis: New tooling only; no production or delivery path changes.
+Scale: Low
+Basis: Failures block publication upload; no destructive writes.
+
 ### Concrete potential damage
-- If this fails: a representative view could ship with geometry or identity defects undetected until human review.
+If this fails: a publication could ship with broken links unchecked until human review.
+
 ### Mitigations
-- Validator runs against every profile view; regression tests prove the validator catches injected overlaps and missing relations.
+- Validator runs against every staged publication tree; regression tests prove defect detection on injected escapes, missing targets, raw Markdown, wrong case, invalid fragments, missing diagram links.
+
 ### Residual risk and uncertainty
-- Residual: Low
-- Uncertainty: none material; model inventory and geometry are deterministic.
+Residual: Low
+Uncertainty: none material; validation is deterministic.
+
 ### Confidence and evidence
-- Confidence: High
-- Evidence: 9 of 9 views pass all checks; 5 of 5 regression tests pass; negative tests confirm defect detection.
+Confidence: High
+Evidence: 8 of 8 validation regression tests pass; all regression suites pass.
 
 ### Related issues and closing references
-- Issues: #85, #91
-- Closes: Closes #91
+Issues: #92
+Closes: Closes #92
 
 ### Validation results
-- python3 scripts/render_views_profile.py --check: deterministic, clean.
-- python3 scripts/validate_views.py: RESULT: PASS (all 9 views).
-- python3 scripts/test_validate_views.py: 5 of 5 passed.
+- python3 scripts/test_validate_publication.py: 8 of 8 passed.
 - Pre-push gate ran the full regression suite plus repo hygiene; all passed.
 
 ### Applicable visual evidence
-- views/PROFILE.md documents the render contract; views/profile-evidence.json and views/profile-evidence.md record baseline revision, per-check results and producer / consumer readiness.
+- scripts/validate_publication.py implements the publication link validator.
 
 ## Possible damage
 - If this fails: same as concrete potential damage above (duplicate for checklist completeness).
@@ -72,3 +77,4 @@ flowchart LR
 - [x] The PR body has checked checkboxes and a mermaid diagram in its own section.
 - [x] The PR Review Dashboard artifact is published and associated with the verified head SHA.
 - [x] Any repository-specific cleanup is complete, if applicable.
+
