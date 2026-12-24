@@ -14,7 +14,7 @@ Status: owner-approved baseline, approved by `sjefsharp` on 2026-12-21 as writte
 
 - `ai-daily-intelligence-requirements.md` — StrictDoc source with UID, Status, and Statement. Heading text supplies Title; do not repeat `Title` as a metadata field.
 - `traceability.md` — technology-independent matrix with Type, source trace, rationale, acceptance criteria, verification method, status, relations, and scope notes.
-- `handoff-contract.md` — phase-contract handoff from the strategic model to this baseline.
+- `handoff-contract.md` — phase-contract handoff from the strategic model to this baseline (ADR-011 retires SPEM as normative).
 - `decisions.md` — owner-approved decisions for language, catch-up, review cadence, ledger location, quiet days, objectives, spoken deferral, and scope control.
 - `output/html/` — generated StrictDoc HTML. Derived artifact; do not edit by hand.
 
