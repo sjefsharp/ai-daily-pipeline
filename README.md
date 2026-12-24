@@ -21,6 +21,8 @@ A new publication or product is a new project. The core pipeline should accept a
 - commitlint with an allowed-gitmoji wrapper that requires a gitmoji on PR titles and allows one on commits.
 - PR body hygiene with required sections, checked checkboxes, and a mermaid diagram in its own section.
 - GitHub security and CI hygiene checks.
+- Per-PR auto-merge: `pr_loop.py --auto-merge` enables GitHub auto-merge only when all required checks pass and review threads are resolved, then waits for the merge (respects repo auto-merge permission and required checks; reports BLOCKED if auto-merge is not enabled).
+- Decision governance validators: `scripts/validate_decision_governance.py` and `scripts/validate_decision_records.py` with their regression tests.
 - The delivery charter is in `docs/delivery-charter.md`.
 
 ## Current state
