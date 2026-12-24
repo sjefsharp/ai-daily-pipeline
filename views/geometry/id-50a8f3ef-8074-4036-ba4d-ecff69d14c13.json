@@ -1,0 +1,202 @@
+{
+  "id": "id-50a8f3ef-8074-4036-ba4d-ecff69d14c13",
+  "layout": "model-fixed",
+  "nodes": [
+    {
+      "id": "id-7ab8b585-cc2d-4b29-b37a-3d759c2361bf",
+      "element": "id-f4fae70f-fb1e-470e-9f62-073343ec713a",
+      "x": 60.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Goal",
+      "label": "Publish one edition per scheduled day"
+    },
+    {
+      "id": "id-21eb9816-ffc8-45ea-85a2-2186085807a5",
+      "element": "id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc",
+      "x": 340.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Goal",
+      "label": "Make AI developments understandable without losing depth"
+    },
+    {
+      "id": "id-add6ce57-403e-44a5-ae8c-39e14f254f84",
+      "element": "id-fd67e5f1-0c97-4722-8c2a-e20a8d71a680",
+      "x": 620.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Goal",
+      "label": "Deliver readable and spoken editions independently"
+    },
+    {
+      "id": "id-ee76c3d0-3e08-41cb-9de5-79b806ca6cad",
+      "element": "id-ba89af7f-c35c-4a34-8ac2-e7a15b08a334",
+      "x": 900.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Driver",
+      "label": "Publication timing governs news eligibility"
+    },
+    {
+      "id": "id-bf6af2f8-6a68-467b-b417-e65b4da60def",
+      "element": "id-3edf5c30-6a8a-45c4-b4fb-0f5a2a4aada1",
+      "x": 1180.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Driver",
+      "label": "Readers need accessibility and standalone clarity"
+    },
+    {
+      "id": "id-0bf9a033-da84-4e4f-a17b-3fb79dc49cef",
+      "element": "id-fa04e974-ea2e-47dd-a777-4f70ec34f905",
+      "x": 60.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Driver",
+      "label": "Evidence and traceability are required for trust"
+    },
+    {
+      "id": "id-d7b3493d-60b2-4dd3-93d1-9dd029c62ded",
+      "element": "id-734ddd30-390e-45eb-9196-b4a1fa68f3f4",
+      "x": 340.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Principle",
+      "label": "Evidence before claims"
+    },
+    {
+      "id": "id-00d32525-7c21-43c6-bfd9-7fe47ca380a0",
+      "element": "id-42125392-3815-4c73-93ba-dbf788e57883",
+      "x": 620.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Principle",
+      "label": "Vendor-neutral news judgment"
+    },
+    {
+      "id": "id-7c0cec9a-e62f-48b7-96b1-57985c8f1d72",
+      "element": "id-bcf487bf-ddf5-4ffc-a635-9b11383c991e",
+      "x": 900.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Principle",
+      "label": "Accessible and honest statuses"
+    },
+    {
+      "id": "id-baa7e40d-0fd7-47fc-9674-66b0c83d6035",
+      "element": "id-96fd3066-8ebb-46fc-882e-65fd936a561f",
+      "x": 1180.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Outcome",
+      "label": "Readers understand and use AI developments"
+    },
+    {
+      "id": "id-eab178cd-8dfd-4173-b556-bfd978d87dfb",
+      "element": "id-3c55d554-c6b3-4faa-8335-8c77481e5e22",
+      "x": 60.0,
+      "y": 320.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Outcome",
+      "label": "Engineers can inspect evidence and continue"
+    }
+  ],
+  "edges": [
+    {
+      "id": "id-27493b9d-27ee-46fd-9e43-634b241410fb",
+      "source": "id-ee76c3d0-3e08-41cb-9de5-79b806ca6cad",
+      "target": "id-7ab8b585-cc2d-4b29-b37a-3d759c2361bf",
+      "points": [
+        [
+          1010.0,
+          95.0
+        ],
+        [
+          1010.0,
+          135.0
+        ],
+        [
+          170.0,
+          135.0
+        ],
+        [
+          170.0,
+          95.0
+        ]
+      ],
+      "source_element": "id-ba89af7f-c35c-4a34-8ac2-e7a15b08a334",
+      "target_element": "id-f4fae70f-fb1e-470e-9f62-073343ec713a"
+    },
+    {
+      "id": "id-261ccb04-cbfb-4141-af18-6275966ba555",
+      "source": "id-bf6af2f8-6a68-467b-b417-e65b4da60def",
+      "target": "id-add6ce57-403e-44a5-ae8c-39e14f254f84",
+      "points": [
+        [
+          1290.0,
+          95.0
+        ],
+        [
+          1290.0,
+          135.0
+        ],
+        [
+          730.0,
+          135.0
+        ],
+        [
+          730.0,
+          95.0
+        ]
+      ],
+      "source_element": "id-3edf5c30-6a8a-45c4-b4fb-0f5a2a4aada1",
+      "target_element": "id-fd67e5f1-0c97-4722-8c2a-e20a8d71a680"
+    },
+    {
+      "id": "id-6519ac5b-e1a1-4e0f-99a1-33df6633695f",
+      "source": "id-0bf9a033-da84-4e4f-a17b-3fb79dc49cef",
+      "target": "id-21eb9816-ffc8-45ea-85a2-2186085807a5",
+      "points": [
+        [
+          170.0,
+          225.0
+        ],
+        [
+          450.0,
+          95.0
+        ]
+      ],
+      "source_element": "id-fa04e974-ea2e-47dd-a777-4f70ec34f905",
+      "target_element": "id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc"
+    },
+    {
+      "id": "id-75cbc704-4369-455d-b736-bbbe96935175",
+      "source": "id-00d32525-7c21-43c6-bfd9-7fe47ca380a0",
+      "target": "id-21eb9816-ffc8-45ea-85a2-2186085807a5",
+      "points": [
+        [
+          730.0,
+          225.0
+        ],
+        [
+          450.0,
+          95.0
+        ]
+      ],
+      "source_element": "id-42125392-3815-4c73-93ba-dbf788e57883",
+      "target_element": "id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc"
+    }
+  ]
+}

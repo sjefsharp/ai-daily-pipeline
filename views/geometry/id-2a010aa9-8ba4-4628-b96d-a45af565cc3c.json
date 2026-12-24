@@ -1,0 +1,97 @@
+{
+  "id": "id-2a010aa9-8ba4-4628-b96d-a45af565cc3c",
+  "layout": "grid",
+  "nodes": [
+    {
+      "id": "id-e3c4600c-d01d-480b-8691-edffabaa12c8",
+      "element": "id-0275ca7a-b648-4846-b154-50b61ae56ad6",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "Requirement",
+      "label": "Fixed edition time and eligibility window"
+    },
+    {
+      "id": "id-6868050c-0675-4f66-b5c7-7f26f4e7abb6",
+      "element": "id-28f90739-3b1c-47bc-9db0-30d768fca2c2",
+      "x": 260.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "Constraint",
+      "label": "No scheduled task or system changes"
+    },
+    {
+      "id": "id-360aafbf-d6a8-4a88-8b0f-22f929e0359b",
+      "element": "id-3c55d554-c6b3-4faa-8335-8c77481e5e22",
+      "x": 520.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "Outcome",
+      "label": "Engineers can inspect evidence and continue"
+    },
+    {
+      "id": "id-9051b931-b4ce-4c8f-88d6-ca7fd833a6de",
+      "element": "id-4d961413-8da5-480f-82d3-c7bc7de60171",
+      "x": 780.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "Constraint",
+      "label": "No fabrication or unverified pass"
+    },
+    {
+      "id": "id-7b768925-db45-4e94-9dac-d64e11a99dd6",
+      "element": "id-54ba1b01-cef9-4c93-bf48-6121d4949879",
+      "x": 0.0,
+      "y": 130.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "Assessment",
+      "label": "Operational contract draft status"
+    },
+    {
+      "id": "id-43f07a67-ca26-4627-b72b-3a6086a04bfe",
+      "element": "id-96fd3066-8ebb-46fc-882e-65fd936a561f",
+      "x": 260.0,
+      "y": 130.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "Outcome",
+      "label": "Readers understand and use AI developments"
+    },
+    {
+      "id": "id-d82863a9-ddcf-4ae7-8cad-7eed57a47f0e",
+      "element": "id-cff21fc2-f27d-40ab-b0b3-15760ba34925",
+      "x": 520.0,
+      "y": 130.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "Requirement",
+      "label": "Novelty gate before publication"
+    },
+    {
+      "id": "id-9b368548-3856-4e50-b0f7-822c86c5998a",
+      "element": "id-d09d6746-d8c6-4753-99ba-1b0da89bd66f",
+      "x": 780.0,
+      "y": 130.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "Requirement",
+      "label": "Three products only"
+    },
+    {
+      "id": "id-362039de-2227-4535-8b02-2918cac4cb0b",
+      "element": "id-ef9cbbd6-641c-45bf-80d0-5058ab1476cc",
+      "x": 0.0,
+      "y": 260.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "Assessment",
+      "label": "Source coverage and discovery ledger gap"
+    }
+  ],
+  "edges": []
+}

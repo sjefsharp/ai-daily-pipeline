@@ -1,0 +1,367 @@
+{
+  "id": "id-66412ba6-84f0-4539-a7cf-2ef40261a825",
+  "layout": "cluster",
+  "nodes": [
+    {
+      "id": "id-042e9c1c-f8f2-4091-b619-5e2c303928e8",
+      "element": "id-6d5ae30a-5a73-47a8-8ec7-1d45064ebac0",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "BusinessService",
+      "label": "Daily Edition"
+    },
+    {
+      "id": "id-080e1349-4f79-4d31-9272-2a6e33217441",
+      "element": "id-94db7b02-ac07-4e99-bed1-7b8568882be3",
+      "x": 270.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "BusinessObject",
+      "label": "Fact Dossier"
+    },
+    {
+      "id": "id-28f3a6ff-7627-4879-bc73-392100af6f54",
+      "element": "id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9",
+      "x": 540.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "BusinessProcess",
+      "label": "Compose and Gate Edition"
+    },
+    {
+      "id": "id-45004505-9337-49ba-ab52-0e1a91accef3",
+      "element": "id-56469ce3-5489-472b-9589-248e32fca36a",
+      "x": 810.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "BusinessObject",
+      "label": "Source Ledger"
+    },
+    {
+      "id": "id-4d6df3dc-dc87-48c3-b5ed-2b87aef5830a",
+      "element": "id-90902402-eead-4333-8a5e-29dac308e464",
+      "x": 1080.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "BusinessRole",
+      "label": "Editor"
+    },
+    {
+      "id": "id-8ccc60b8-e11a-47f1-a1f0-00a238f53064",
+      "element": "id-1b11f653-20f1-49d6-9829-dc1b8ee35a1e",
+      "x": 1350.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "BusinessRole",
+      "label": "Reviewer"
+    },
+    {
+      "id": "id-e007acab-79d1-415d-a513-21d435862006",
+      "element": "id-52f39383-5bfd-4241-8af9-dd28637cc24d",
+      "x": 1620.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "BusinessActor",
+      "label": "Reader"
+    },
+    {
+      "id": "id-fbef4816-6404-4466-9a09-e16e32c6feac",
+      "element": "id-3e89db7b-e33d-4dd5-9b97-a639f3d44303",
+      "x": 1890.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "BusinessProcess",
+      "label": "Discover and Filter News"
+    },
+    {
+      "id": "id-0072842f-3073-48e1-a029-62edead68ac8",
+      "element": "id-2fd54be9-2da0-4fa9-a65f-a7aabaed1596",
+      "x": 0.0,
+      "y": 420.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "BusinessActor",
+      "label": "Engineer"
+    },
+    {
+      "id": "id-9412859e-2299-4de8-83fc-d97f61a3c185",
+      "element": "id-12070de3-1ec4-4911-9416-ec7f6c6f2e47",
+      "x": 0.0,
+      "y": 140.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "BusinessProcess",
+      "label": "Review and Approve Edition"
+    },
+    {
+      "id": "id-92fc8858-b784-45db-b486-3a25fd91a33b",
+      "element": "id-1f56a5f4-f11d-468e-ad51-e2e6bf630cc7",
+      "x": 0.0,
+      "y": 280.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "BusinessObject",
+      "label": "Gate Decision"
+    },
+    {
+      "id": "id-e5435d1b-a438-417e-9d7c-9fa1a62129d1",
+      "element": "id-0eec909c-3f6c-4d22-866c-dd2e2ec619b7",
+      "x": 270.0,
+      "y": 280.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "BusinessService",
+      "label": "Evidence Audit"
+    }
+  ],
+  "edges": [
+    {
+      "id": "id-78229514-e730-4562-aa3d-6e064d88b7ce",
+      "source": "id-4d6df3dc-dc87-48c3-b5ed-2b87aef5830a",
+      "target": "id-28f3a6ff-7627-4879-bc73-392100af6f54",
+      "points": [
+        [
+          1190.0,
+          45.0
+        ],
+        [
+          1190.0,
+          125.0
+        ],
+        [
+          650.0,
+          125.0
+        ],
+        [
+          650.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-90902402-eead-4333-8a5e-29dac308e464",
+      "target_element": "id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9"
+    },
+    {
+      "id": "id-9af01134-eeb7-4570-9cc2-d74ba3f7cceb",
+      "source": "id-8ccc60b8-e11a-47f1-a1f0-00a238f53064",
+      "target": "id-9412859e-2299-4de8-83fc-d97f61a3c185",
+      "points": [
+        [
+          1460.0,
+          45.0
+        ],
+        [
+          1460.0,
+          185.0
+        ],
+        [
+          110.0,
+          185.0
+        ]
+      ],
+      "source_element": "id-1b11f653-20f1-49d6-9829-dc1b8ee35a1e",
+      "target_element": "id-12070de3-1ec4-4911-9416-ec7f6c6f2e47"
+    },
+    {
+      "id": "id-58baa6f0-a564-4628-a9a8-e7ab1dc45329",
+      "source": "id-fbef4816-6404-4466-9a09-e16e32c6feac",
+      "target": "id-45004505-9337-49ba-ab52-0e1a91accef3",
+      "points": [
+        [
+          2000.0,
+          45.0
+        ],
+        [
+          2000.0,
+          125.0
+        ],
+        [
+          920.0,
+          125.0
+        ],
+        [
+          920.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-3e89db7b-e33d-4dd5-9b97-a639f3d44303",
+      "target_element": "id-56469ce3-5489-472b-9589-248e32fca36a"
+    },
+    {
+      "id": "id-56184868-991c-48b9-8c64-2b46c49307ba",
+      "source": "id-fbef4816-6404-4466-9a09-e16e32c6feac",
+      "target": "id-28f3a6ff-7627-4879-bc73-392100af6f54",
+      "points": [
+        [
+          2000.0,
+          45.0
+        ],
+        [
+          2000.0,
+          125.0
+        ],
+        [
+          650.0,
+          125.0
+        ],
+        [
+          650.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-3e89db7b-e33d-4dd5-9b97-a639f3d44303",
+      "target_element": "id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9"
+    },
+    {
+      "id": "id-ed2daa71-80ee-4a09-8508-4fdaed3ae6b6",
+      "source": "id-28f3a6ff-7627-4879-bc73-392100af6f54",
+      "target": "id-042e9c1c-f8f2-4091-b619-5e2c303928e8",
+      "points": [
+        [
+          650.0,
+          45.0
+        ],
+        [
+          650.0,
+          125.0
+        ],
+        [
+          110.0,
+          125.0
+        ],
+        [
+          110.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9",
+      "target_element": "id-6d5ae30a-5a73-47a8-8ec7-1d45064ebac0"
+    },
+    {
+      "id": "id-9a1345e7-f733-4a6f-b07e-c20e7fdfd810",
+      "source": "id-28f3a6ff-7627-4879-bc73-392100af6f54",
+      "target": "id-080e1349-4f79-4d31-9272-2a6e33217441",
+      "points": [
+        [
+          650.0,
+          45.0
+        ],
+        [
+          380.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-7c702ffe-6d2e-4c60-9ce8-6a4b921a8df9",
+      "target_element": "id-94db7b02-ac07-4e99-bed1-7b8568882be3"
+    },
+    {
+      "id": "id-0f651071-039a-4f4f-8f0c-2d5474af04ff",
+      "source": "id-9412859e-2299-4de8-83fc-d97f61a3c185",
+      "target": "id-e5435d1b-a438-417e-9d7c-9fa1a62129d1",
+      "points": [
+        [
+          110.0,
+          185.0
+        ],
+        [
+          380.0,
+          325.0
+        ]
+      ],
+      "source_element": "id-12070de3-1ec4-4911-9416-ec7f6c6f2e47",
+      "target_element": "id-0eec909c-3f6c-4d22-866c-dd2e2ec619b7"
+    },
+    {
+      "id": "id-6ea3c633-22c1-415a-b602-a7d7801f6c47",
+      "source": "id-9412859e-2299-4de8-83fc-d97f61a3c185",
+      "target": "id-92fc8858-b784-45db-b486-3a25fd91a33b",
+      "points": [
+        [
+          110.0,
+          185.0
+        ],
+        [
+          110.0,
+          325.0
+        ]
+      ],
+      "source_element": "id-12070de3-1ec4-4911-9416-ec7f6c6f2e47",
+      "target_element": "id-1f56a5f4-f11d-468e-ad51-e2e6bf630cc7"
+    },
+    {
+      "id": "id-dc73fe0c-9a05-4251-91b1-1411dceafb41",
+      "source": "id-042e9c1c-f8f2-4091-b619-5e2c303928e8",
+      "target": "id-e007acab-79d1-415d-a513-21d435862006",
+      "points": [
+        [
+          110.0,
+          45.0
+        ],
+        [
+          110.0,
+          125.0
+        ],
+        [
+          1730.0,
+          125.0
+        ],
+        [
+          1730.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-6d5ae30a-5a73-47a8-8ec7-1d45064ebac0",
+      "target_element": "id-52f39383-5bfd-4241-8af9-dd28637cc24d"
+    },
+    {
+      "id": "id-28d6f6e4-3ac5-49f8-b05c-36732dec536b",
+      "source": "id-e5435d1b-a438-417e-9d7c-9fa1a62129d1",
+      "target": "id-0072842f-3073-48e1-a029-62edead68ac8",
+      "points": [
+        [
+          380.0,
+          325.0
+        ],
+        [
+          110.0,
+          465.0
+        ]
+      ],
+      "source_element": "id-0eec909c-3f6c-4d22-866c-dd2e2ec619b7",
+      "target_element": "id-2fd54be9-2da0-4fa9-a65f-a7aabaed1596"
+    },
+    {
+      "id": "id-a3461cb6-d3f6-434f-a40d-9784e7b046d0",
+      "source": "id-45004505-9337-49ba-ab52-0e1a91accef3",
+      "target": "id-fbef4816-6404-4466-9a09-e16e32c6feac",
+      "points": [
+        [
+          920.0,
+          45.0
+        ],
+        [
+          920.0,
+          125.0
+        ],
+        [
+          2000.0,
+          125.0
+        ],
+        [
+          2000.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-56469ce3-5489-472b-9589-248e32fca36a",
+      "target_element": "id-3e89db7b-e33d-4dd5-9b97-a639f3d44303"
+    }
+  ]
+}
