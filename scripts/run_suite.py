@@ -24,13 +24,20 @@ def _has_main_block(path):
 
     tree = ast.parse(pathlib.Path(path).read_text())
     for node in tree.body:
-        if (
+        if not (
             isinstance(node, ast.If)
             and isinstance(node.test, ast.Compare)
             and isinstance(node.test.left, ast.Name)
             and node.test.left.id == "__name__"
         ):
-            return True
+            continue
+        right = node.test.comparators[0] if node.test.comparators else None
+        if not (isinstance(right, ast.Constant) and right.value == "__main__"):
+            continue
+        for sub in ast.walk(node):
+            if isinstance(sub, (ast.Call, ast.For, ast.AsyncFor)):
+                return True
+        return False
     return False
 
 
