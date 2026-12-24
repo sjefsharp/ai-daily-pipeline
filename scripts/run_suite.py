@@ -18,6 +18,22 @@ def run_all(namespace):
     print("all tests passed")
 
 
+def _has_main_block(path):
+    import ast
+    import pathlib
+
+    tree = ast.parse(pathlib.Path(path).read_text())
+    for node in tree.body:
+        if (
+            isinstance(node, ast.If)
+            and isinstance(node.test, ast.Compare)
+            and isinstance(node.test.left, ast.Name)
+            and node.test.left.id == "__name__"
+        ):
+            return True
+    return False
+
+
 def run_files():
     import pathlib
 
@@ -27,6 +43,10 @@ def run_files():
         sys.exit(1)
     failed = 0
     for path in files:
+        if not _has_main_block(path):
+            print(f"FAIL {path}: no __main__ block; cannot run its tests", file=sys.stderr)
+            failed += 1
+            continue
         result = subprocess.run(
             ["python3", str(path)],
             capture_output=True,

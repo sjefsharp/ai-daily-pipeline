@@ -152,7 +152,7 @@ Before refresh (read at 2026-12-22 before any edit): 44 Done, 43 Todo, 3 In Prog
 **After refresh** (fresh `gh project item-list` read-back): 45 Done, 46 Todo, 2 In Progress, 1 Review, 0 blank. Each of the five values above was re-read individually and matched; no blank remains.
 
 - #20: closed with `status:done` but no board Status — a sync gap, now Done.
-- #108–#110: open with `status:todo` but no board Status — a sync gap, now Todo.
+- #108–#110: open with `status:todo` but no board Status — a sync gap at the 2026-12-22 board snapshot, now Todo. Note: #109 was OPEN with `status:todo` in this snapshot; it is CLOSED with ADR-011 accepted (2026-12-22) since, so this bullet's "open" is historical for #109.
 - #67: board In Progress vs label `status:review` and a pending separate review — now Review; the coordinator moves it to Done on closure.
 
 Refresh applied via `gh project item-edit` with Status field `PVTSSF_lAHOAOPtN84Bwh0hzhuduAk` (Todo `386bc842`, In Progress `eccfa672`, Review `fb76c9e9`, Done `402d6922`). Board Status is a view; issue state remains authoritative. A successful `item-edit` is not proof — the individual read-back is above.
