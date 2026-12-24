@@ -4,7 +4,7 @@ Status: owner-approved baseline, approved by `sjefsharp` on 2026-12-21 as writte
 
 ## Scope
 
-- In scope: requirements derived from the approved motivation model and canonical strategy documents, bounded by the SPEM/process-component handoff contract.
+- In scope: requirements derived from the approved motivation model and canonical strategy documents, bounded by the phase-contract handoff contract.
 - First slice: readable edition, daily index, and internal audit. The spoken narrative is deferred to a later phase.
 - Resolved decisions: Dutch-only now; catch-up not counted as scheduled; quarterly review plus event-driven change control; canonical ledger at `docs/research/discovery-ledger.md` with `INACCESSIBLE` reserved distinct from `CHECKED_NONE`; first strategic objectives are the three Goals; spoken remains deferred. Quiet days record the charter conflict and are not ready until an approved charter exception or amendment; see `decisions.md`.
 - Open for later design/implementation: the approved charter exception or amendment needed for quiet days, the internal mechanics of the approved catch-up behavior, the exact source-ledger export format, and any future bilingual or catch-up expansion. These are implementation details or required approvals, not unresolved scope questions.
@@ -14,7 +14,7 @@ Status: owner-approved baseline, approved by `sjefsharp` on 2026-12-21 as writte
 
 - `ai-daily-intelligence-requirements.md` — StrictDoc source with UID, Status, and Statement. Heading text supplies Title; do not repeat `Title` as a metadata field.
 - `traceability.md` — technology-independent matrix with Type, source trace, rationale, acceptance criteria, verification method, status, relations, and scope notes.
-- `handoff-contract.md` — SPEM/process-component handoff from the strategic model to this baseline.
+- `handoff-contract.md` — phase-contract handoff from the strategic model to this baseline (ADR-011 retires SPEM as normative).
 - `decisions.md` — owner-approved decisions for language, catch-up, review cadence, ledger location, quiet days, objectives, spoken deferral, and scope control.
 - `output/html/` — generated StrictDoc HTML. Derived artifact; do not edit by hand.
 
