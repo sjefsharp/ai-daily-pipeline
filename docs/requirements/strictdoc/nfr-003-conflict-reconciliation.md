@@ -96,7 +96,7 @@ Do not reopen #39 by default: the recording work was done, and reopening adds no
 | Issue #23 | Requirements head | Closed; 16 sub-issues; #39 among them; the baseline header carries the same exception |
 | Architecture traceability | `business-application-traceability.md`, `business-application-to-adr-contract.md` | Consistent: ADIQ-NFR-003 proposed/blocked, not modeled, not ready for design/verification |
 
-## 6. Producer-to-consumer SPEM handoff
+## 6. Producer-to-consumer phase-contract handoff
 
 Handoff id: `HLR-64-001`
 

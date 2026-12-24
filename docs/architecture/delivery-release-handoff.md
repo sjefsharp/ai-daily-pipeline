@@ -144,7 +144,7 @@ Negative path:
 
 Changing a port, required/optional status, completion criterion, evidence rule, approved requirement status, or publication boundary requires owner approval and re-verification. Record decision, approver, date, scope, and rationale. A generated document or green check is not approval.
 
-## SPEM handoff: HLR-71-001
+## Handoff: HLR-71-001
 
 Producer: issue #71 worker, delivery and release handoffs, version 1.0.
 Consumer: release operator and implementation engineer, with CI owner, for charter stage 6 Verification and validation and stage 7 Release, version 1.0.
