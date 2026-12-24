@@ -51,6 +51,19 @@ RECORD_MARKERS = [
 ]
 
 
+def _is_safe_path(path):
+    try:
+        resolved = Path(path).resolve()
+    except (OSError, ValueError):
+        return False
+    repo_root = Path(__file__).resolve().parent.parent
+    try:
+        resolved.relative_to(repo_root)
+        return True
+    except ValueError:
+        return False
+
+
 def check_contract(content):
     problems = []
     for section in REQUIRED_SECTIONS:
@@ -77,6 +90,9 @@ def check_record(content):
 
 
 def validate_path(path):
+    if not _is_safe_path(path):
+        print(f"FAIL: record file path escapes the repository: {path}")
+        return 1
     p = Path(path)
     if not p.exists():
         print(f"FAIL: record file not found: {p}")

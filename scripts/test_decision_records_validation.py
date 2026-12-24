@@ -74,6 +74,10 @@ def test_validate_path_nonexistent_fails():
     assert validate_path("/definitely/not/a/record.md") == 1
 
 
+def test_path_traversal_blocked():
+    assert validate_path("../../etc/passwd") == 1
+
+
 if __name__ == "__main__":
     tests = [
         test_contract_file_exists_and_reads,
@@ -85,6 +89,7 @@ if __name__ == "__main__":
         test_valid_record_passes,
         test_incomplete_record_fails,
         test_validate_path_nonexistent_fails,
+        test_path_traversal_blocked,
     ]
     passed = 0
     for test in tests:
