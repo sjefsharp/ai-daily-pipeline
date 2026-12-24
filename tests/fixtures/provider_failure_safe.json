@@ -1,6 +1,6 @@
 {
   "case": "provider_failure_safe",
-  "description": "Safe fixture: an external provider returns a failure after a real attempt. No edition content is supplied by the provider.",
+  "description": "Safe fixture: a provider returns a failure after a real attempt is simulated (no real request). No edition content is supplied by the provider.",
   "provider_result": {
     "status": "failure",
     "error": "provider unavailable (simulated; safe fixture, no real request)",
