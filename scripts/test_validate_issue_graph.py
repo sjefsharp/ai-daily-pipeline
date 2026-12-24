@@ -47,6 +47,30 @@ def test_malformed_json_rejected():
     assert any("invalid snapshot" in e for e in errors)
 
 
+def test_blockedby_not_list_rejected():
+    snapshot = FIXTURES / "blockedby_not_list.json"
+    errors = validate(snapshot)
+    assert any("blockedBy must be a list" in e for e in errors)
+
+
+def test_toplevel_not_list_rejected():
+    snapshot = FIXTURES / "toplevel_not_list.json"
+    errors = validate(snapshot)
+    assert any("expected a list of issues" in e for e in errors)
+
+
+def test_non_issue_element_rejected():
+    snapshot = FIXTURES / "non_issue_element.json"
+    errors = validate(snapshot)
+    assert any("issue missing number" in e for e in errors)
+
+
+def test_missing_file_rejected():
+    snapshot = FIXTURES / "does_not_exist.json"
+    errors = validate(snapshot)
+    assert any("invalid snapshot" in e for e in errors)
+
+
 def main():
     failures = 0
     for name, func in sorted(globals().items()):
