@@ -1,0 +1,37 @@
+{
+  "id": "id-c4767fd8-a4d6-461c-a54b-577d91237e5c",
+  "layout": "grid",
+  "nodes": [
+    {
+      "id": "id-67f6d798-b5f8-41c2-836b-14be74a013e2",
+      "element": "id-42125392-3815-4c73-93ba-dbf788e57883",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "Principle",
+      "label": "Vendor-neutral news judgment"
+    },
+    {
+      "id": "id-53c83f8e-7730-4b11-8ab9-969dc1bfdca1",
+      "element": "id-734ddd30-390e-45eb-9196-b4a1fa68f3f4",
+      "x": 260.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "Principle",
+      "label": "Evidence before claims"
+    },
+    {
+      "id": "id-6f51350a-db3b-4d64-8ff9-962fb7bbca05",
+      "element": "id-bcf487bf-ddf5-4ffc-a635-9b11383c991e",
+      "x": 520.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "Principle",
+      "label": "Accessible and honest statuses"
+    }
+  ],
+  "edges": []
+}

@@ -1,0 +1,166 @@
+{
+  "id": "id-2d94a818-c81a-41cf-b6f7-dcd90a454e22",
+  "layout": "model-fixed",
+  "nodes": [
+    {
+      "id": "id-75cf7e2b-2bec-4bb5-a5e8-f86322964fb7",
+      "element": "id-f4fae70f-fb1e-470e-9f62-073343ec713a",
+      "x": 60.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Goal",
+      "label": "Publish one edition per scheduled day"
+    },
+    {
+      "id": "id-d161d95d-4255-4ec3-9e11-6dbfbe344984",
+      "element": "id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc",
+      "x": 340.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Goal",
+      "label": "Make AI developments understandable without losing depth"
+    },
+    {
+      "id": "id-953b1992-79b8-40ea-8565-7e9769421a56",
+      "element": "id-fd67e5f1-0c97-4722-8c2a-e20a8d71a680",
+      "x": 620.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Goal",
+      "label": "Deliver readable and spoken editions independently"
+    },
+    {
+      "id": "id-06b77ee2-529b-4b5f-aecf-28d5d61282ca",
+      "element": "id-ba89af7f-c35c-4a34-8ac2-e7a15b08a334",
+      "x": 900.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Driver",
+      "label": "Publication timing governs news eligibility"
+    },
+    {
+      "id": "id-dc0a9330-5ade-4068-88ad-9d2eda51647f",
+      "element": "id-3edf5c30-6a8a-45c4-b4fb-0f5a2a4aada1",
+      "x": 1180.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Driver",
+      "label": "Readers need accessibility and standalone clarity"
+    },
+    {
+      "id": "id-133c2c2f-4cec-43b4-89ad-bcce549be48c",
+      "element": "id-fa04e974-ea2e-47dd-a777-4f70ec34f905",
+      "x": 60.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Driver",
+      "label": "Evidence and traceability are required for trust"
+    },
+    {
+      "id": "id-84d01584-83eb-4ed9-b0d0-89ba9524f1cd",
+      "element": "id-734ddd30-390e-45eb-9196-b4a1fa68f3f4",
+      "x": 340.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Principle",
+      "label": "Evidence before claims"
+    },
+    {
+      "id": "id-cea668e6-2f5b-4d1a-a1e3-d9f63b7f510d",
+      "element": "id-42125392-3815-4c73-93ba-dbf788e57883",
+      "x": 620.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Principle",
+      "label": "Vendor-neutral news judgment"
+    },
+    {
+      "id": "id-b4855062-6568-4e5d-91c6-23baec901c01",
+      "element": "id-bcf487bf-ddf5-4ffc-a635-9b11383c991e",
+      "x": 900.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Principle",
+      "label": "Accessible and honest statuses"
+    }
+  ],
+  "edges": [
+    {
+      "id": "id-dbdf17ca-18fb-4fb6-8420-9df8c5be8755",
+      "source": "id-06b77ee2-529b-4b5f-aecf-28d5d61282ca",
+      "target": "id-75cf7e2b-2bec-4bb5-a5e8-f86322964fb7",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "source_element": "id-ba89af7f-c35c-4a34-8ac2-e7a15b08a334",
+      "target_element": "id-f4fae70f-fb1e-470e-9f62-073343ec713a"
+    },
+    {
+      "id": "id-397ab50b-036d-4096-9cbd-e38804f82aa9",
+      "source": "id-dc0a9330-5ade-4068-88ad-9d2eda51647f",
+      "target": "id-953b1992-79b8-40ea-8565-7e9769421a56",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "source_element": "id-3edf5c30-6a8a-45c4-b4fb-0f5a2a4aada1",
+      "target_element": "id-fd67e5f1-0c97-4722-8c2a-e20a8d71a680"
+    },
+    {
+      "id": "id-031d5650-a2fc-41b8-aa1e-687aff045ad8",
+      "source": "id-133c2c2f-4cec-43b4-89ad-bcce549be48c",
+      "target": "id-d161d95d-4255-4ec3-9e11-6dbfbe344984",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "source_element": "id-fa04e974-ea2e-47dd-a777-4f70ec34f905",
+      "target_element": "id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc"
+    },
+    {
+      "id": "id-5c39814a-579e-4057-9ec3-fc4182c3ef93",
+      "source": "id-cea668e6-2f5b-4d1a-a1e3-d9f63b7f510d",
+      "target": "id-d161d95d-4255-4ec3-9e11-6dbfbe344984",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "source_element": "id-42125392-3815-4c73-93ba-dbf788e57883",
+      "target_element": "id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc"
+    }
+  ]
+}

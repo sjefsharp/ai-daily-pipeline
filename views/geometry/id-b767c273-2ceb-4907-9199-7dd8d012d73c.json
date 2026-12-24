@@ -1,0 +1,273 @@
+{
+  "id": "id-b767c273-2ceb-4907-9199-7dd8d012d73c",
+  "layout": "model-fixed",
+  "nodes": [
+    {
+      "id": "id-a7a9cb62-7aa6-48cd-9c42-ac9de41cacfa",
+      "element": "id-f4fae70f-fb1e-470e-9f62-073343ec713a",
+      "x": 60.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Goal",
+      "label": "Publish one edition per scheduled day"
+    },
+    {
+      "id": "id-dc80a9b6-1e7b-4870-8747-bd4424e39962",
+      "element": "id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc",
+      "x": 340.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Goal",
+      "label": "Make AI developments understandable without losing depth"
+    },
+    {
+      "id": "id-388220fc-f00e-44c8-82b6-852c615f92d1",
+      "element": "id-fd67e5f1-0c97-4722-8c2a-e20a8d71a680",
+      "x": 620.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Goal",
+      "label": "Deliver readable and spoken editions independently"
+    },
+    {
+      "id": "id-36ac5b95-ba25-4a0e-8900-f239d15ca3eb",
+      "element": "id-ba89af7f-c35c-4a34-8ac2-e7a15b08a334",
+      "x": 900.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Driver",
+      "label": "Publication timing governs news eligibility"
+    },
+    {
+      "id": "id-d3dd6530-96b1-49c0-86c8-0345826fca09",
+      "element": "id-3edf5c30-6a8a-45c4-b4fb-0f5a2a4aada1",
+      "x": 1180.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Driver",
+      "label": "Readers need accessibility and standalone clarity"
+    },
+    {
+      "id": "id-cd773623-8b76-4cce-a00d-4591dbd20b8e",
+      "element": "id-fa04e974-ea2e-47dd-a777-4f70ec34f905",
+      "x": 1460.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Driver",
+      "label": "Evidence and traceability are required for trust"
+    },
+    {
+      "id": "id-cd178803-6b51-409d-a6e9-a493259ae080",
+      "element": "id-54ba1b01-cef9-4c93-bf48-6121d4949879",
+      "x": 60.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Assessment",
+      "label": "Operational contract draft status"
+    },
+    {
+      "id": "id-45f38cd7-7d8b-4a14-a8af-ecf6e440f827",
+      "element": "id-ef9cbbd6-641c-45bf-80d0-5058ab1476cc",
+      "x": 340.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Assessment",
+      "label": "Source coverage and discovery ledger gap"
+    },
+    {
+      "id": "id-5761b97d-156a-4f3c-9959-d1d0188fa5f8",
+      "element": "id-734ddd30-390e-45eb-9196-b4a1fa68f3f4",
+      "x": 620.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Principle",
+      "label": "Evidence before claims"
+    },
+    {
+      "id": "id-0945bdf6-7d04-4c25-9d26-ddd07dd75397",
+      "element": "id-42125392-3815-4c73-93ba-dbf788e57883",
+      "x": 900.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Principle",
+      "label": "Vendor-neutral news judgment"
+    },
+    {
+      "id": "id-51b93495-eba8-42f5-817b-4f8ec9c12b1b",
+      "element": "id-bcf487bf-ddf5-4ffc-a635-9b11383c991e",
+      "x": 1180.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Principle",
+      "label": "Accessible and honest statuses"
+    },
+    {
+      "id": "id-e0210cbc-1d51-4e02-8850-1c9fc1b366cb",
+      "element": "id-96fd3066-8ebb-46fc-882e-65fd936a561f",
+      "x": 1460.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Outcome",
+      "label": "Readers understand and use AI developments"
+    },
+    {
+      "id": "id-6d49c5f6-5df2-449e-ae39-d720ef92657e",
+      "element": "id-3c55d554-c6b3-4faa-8335-8c77481e5e22",
+      "x": 60.0,
+      "y": 320.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Outcome",
+      "label": "Engineers can inspect evidence and continue"
+    },
+    {
+      "id": "id-ab397c6e-1d43-4362-afa8-37b3b9880d47",
+      "element": "id-0275ca7a-b648-4846-b154-50b61ae56ad6",
+      "x": 340.0,
+      "y": 320.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Requirement",
+      "label": "Fixed edition time and eligibility window"
+    },
+    {
+      "id": "id-55778566-bc80-49b8-8ccd-6094307f3dc1",
+      "element": "id-cff21fc2-f27d-40ab-b0b3-15760ba34925",
+      "x": 620.0,
+      "y": 320.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Requirement",
+      "label": "Novelty gate before publication"
+    },
+    {
+      "id": "id-be1a8b3c-501c-45f1-bffa-796db20d5559",
+      "element": "id-d09d6746-d8c6-4753-99ba-1b0da89bd66f",
+      "x": 900.0,
+      "y": 320.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Requirement",
+      "label": "Three products only"
+    },
+    {
+      "id": "id-baaa9db3-cd7a-4ca5-aa7e-67cbcfb3966a",
+      "element": "id-28f90739-3b1c-47bc-9db0-30d768fca2c2",
+      "x": 1180.0,
+      "y": 320.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Constraint",
+      "label": "No scheduled task or system changes"
+    },
+    {
+      "id": "id-329087dd-82bf-4f1d-a92a-8f6894539011",
+      "element": "id-4d961413-8da5-480f-82d3-c7bc7de60171",
+      "x": 1460.0,
+      "y": 320.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Constraint",
+      "label": "No fabrication or unverified pass"
+    }
+  ],
+  "edges": [
+    {
+      "id": "id-5c85dda3-b889-4684-ab4a-8a53c6d7fcbe",
+      "source": "id-36ac5b95-ba25-4a0e-8900-f239d15ca3eb",
+      "target": "id-a7a9cb62-7aa6-48cd-9c42-ac9de41cacfa",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "source_element": "id-ba89af7f-c35c-4a34-8ac2-e7a15b08a334",
+      "target_element": "id-f4fae70f-fb1e-470e-9f62-073343ec713a"
+    },
+    {
+      "id": "id-f0faca89-1d16-4a89-a2ee-3b0feb30e6eb",
+      "source": "id-d3dd6530-96b1-49c0-86c8-0345826fca09",
+      "target": "id-388220fc-f00e-44c8-82b6-852c615f92d1",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "source_element": "id-3edf5c30-6a8a-45c4-b4fb-0f5a2a4aada1",
+      "target_element": "id-fd67e5f1-0c97-4722-8c2a-e20a8d71a680"
+    },
+    {
+      "id": "id-dedead0e-d448-47cf-8b9a-4fb057582d40",
+      "source": "id-cd773623-8b76-4cce-a00d-4591dbd20b8e",
+      "target": "id-dc80a9b6-1e7b-4870-8747-bd4424e39962",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "source_element": "id-fa04e974-ea2e-47dd-a777-4f70ec34f905",
+      "target_element": "id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc"
+    },
+    {
+      "id": "id-c0eae380-3d56-4c24-bf6b-12488d2a9eae",
+      "source": "id-5761b97d-156a-4f3c-9959-d1d0188fa5f8",
+      "target": "id-55778566-bc80-49b8-8ccd-6094307f3dc1",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "source_element": "id-734ddd30-390e-45eb-9196-b4a1fa68f3f4",
+      "target_element": "id-cff21fc2-f27d-40ab-b0b3-15760ba34925"
+    },
+    {
+      "id": "id-fe3ec5a8-8862-48ed-a1ee-843c8c1c3a89",
+      "source": "id-0945bdf6-7d04-4c25-9d26-ddd07dd75397",
+      "target": "id-dc80a9b6-1e7b-4870-8747-bd4424e39962",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "source_element": "id-42125392-3815-4c73-93ba-dbf788e57883",
+      "target_element": "id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc"
+    }
+  ]
+}

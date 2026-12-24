@@ -1,0 +1,308 @@
+{
+  "id": "id-54d5a2ac-95c3-406b-a961-357364af52ad",
+  "layout": "cluster",
+  "nodes": [
+    {
+      "id": "id-2e8916db-682e-4c1f-966a-8aae8d1f4e18",
+      "element": "id-ef99255f-7fe1-4cd2-93f1-9785f2b6be95",
+      "x": 0.0,
+      "y": 140.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "ApplicationComponent",
+      "label": "Discovery Runner"
+    },
+    {
+      "id": "id-29197849-eba0-4b03-b251-9120a43e6e9d",
+      "element": "id-6d5069c8-4bac-4b75-8bd6-a58661aaf35c",
+      "x": 0.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "ApplicationService",
+      "label": "Audit Service"
+    },
+    {
+      "id": "id-3262fb31-a3c1-4147-897c-c812c11f038b",
+      "element": "id-7698e282-bd8f-4dba-a1d2-71c2425cd540",
+      "x": 270.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "ApplicationService",
+      "label": "Edition Service"
+    },
+    {
+      "id": "id-4876df99-8b66-4f12-9a80-4e18f85644b7",
+      "element": "id-5b7a75f7-ab8c-4cb8-91b8-f2c23d2f818a",
+      "x": 540.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "ApplicationService",
+      "label": "Novelty Service"
+    },
+    {
+      "id": "id-7113eae9-bfd1-45e8-ac15-2c9b5aeb55de",
+      "element": "id-085a163b-32fd-45c5-b2b0-4b6ee09db3d9",
+      "x": 810.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "ApplicationComponent",
+      "label": "Technical Audit"
+    },
+    {
+      "id": "id-8ff360e8-5915-4e21-9824-cfa4d1a793ba",
+      "element": "id-2cf4ace2-8518-4fe1-a70d-3454473bfab9",
+      "x": 1080.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "DataObject",
+      "label": "Gate Record"
+    },
+    {
+      "id": "id-ace24b2e-262e-4d5a-ab0f-75b62780ba86",
+      "element": "id-151e7757-a1af-4270-9b45-054b5b2a7c53",
+      "x": 1350.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "ApplicationService",
+      "label": "Discovery Service"
+    },
+    {
+      "id": "id-c21efe3b-afd4-4435-82a4-126a647ab56b",
+      "element": "id-d4da1bf0-cd9c-486e-a7f5-be7d7316c036",
+      "x": 1620.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "ApplicationComponent",
+      "label": "Eligibility Window"
+    },
+    {
+      "id": "id-dcf307bf-a33a-4377-8a38-b38179960162",
+      "element": "id-4f48d4ea-80ff-4104-8fcd-6c05b35ec347",
+      "x": 1890.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "ApplicationComponent",
+      "label": "Novelty Gate"
+    },
+    {
+      "id": "id-f4c932d8-580b-450a-9734-3ecdbb57a419",
+      "element": "id-4eef2c91-af90-4baf-aead-2a5b07f2d4b9",
+      "x": 2160.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "ApplicationComponent",
+      "label": "Edition Builder"
+    },
+    {
+      "id": "id-fa82a6c7-7848-42a2-9c98-1d0ef422a6a2",
+      "element": "id-2ff8699b-1903-441f-a425-2f145e298b12",
+      "x": 2430.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "DataObject",
+      "label": "Edition Draft"
+    },
+    {
+      "id": "id-fe393e4a-ac51-4d85-bc1e-fb3b5064c0ad",
+      "element": "id-cd0bcb62-8fdf-42d9-820e-0ab35c19d735",
+      "x": 2700.0,
+      "y": 0.0,
+      "width": 220.0,
+      "height": 90.0,
+      "type": "ApplicationService",
+      "label": "Eligibility Service"
+    }
+  ],
+  "edges": [
+    {
+      "id": "id-86f32eb8-1105-4d75-8a06-46185837b29b",
+      "source": "id-2e8916db-682e-4c1f-966a-8aae8d1f4e18",
+      "target": "id-ace24b2e-262e-4d5a-ab0f-75b62780ba86",
+      "points": [
+        [
+          110.0,
+          185.0
+        ],
+        [
+          1460.0,
+          185.0
+        ],
+        [
+          1460.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-ef99255f-7fe1-4cd2-93f1-9785f2b6be95",
+      "target_element": "id-151e7757-a1af-4270-9b45-054b5b2a7c53"
+    },
+    {
+      "id": "id-bb9d3beb-85a1-4326-b828-1be9cdd22575",
+      "source": "id-c21efe3b-afd4-4435-82a4-126a647ab56b",
+      "target": "id-fe393e4a-ac51-4d85-bc1e-fb3b5064c0ad",
+      "points": [
+        [
+          1730.0,
+          45.0
+        ],
+        [
+          1730.0,
+          125.0
+        ],
+        [
+          2810.0,
+          125.0
+        ],
+        [
+          2810.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-d4da1bf0-cd9c-486e-a7f5-be7d7316c036",
+      "target_element": "id-cd0bcb62-8fdf-42d9-820e-0ab35c19d735"
+    },
+    {
+      "id": "id-bbbd7fbc-d0f0-40bf-b63d-17deb5676578",
+      "source": "id-dcf307bf-a33a-4377-8a38-b38179960162",
+      "target": "id-4876df99-8b66-4f12-9a80-4e18f85644b7",
+      "points": [
+        [
+          2000.0,
+          45.0
+        ],
+        [
+          2000.0,
+          125.0
+        ],
+        [
+          650.0,
+          125.0
+        ],
+        [
+          650.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-4f48d4ea-80ff-4104-8fcd-6c05b35ec347",
+      "target_element": "id-5b7a75f7-ab8c-4cb8-91b8-f2c23d2f818a"
+    },
+    {
+      "id": "id-73d69f14-0ccd-4605-a359-2da6ec4776e5",
+      "source": "id-dcf307bf-a33a-4377-8a38-b38179960162",
+      "target": "id-8ff360e8-5915-4e21-9824-cfa4d1a793ba",
+      "points": [
+        [
+          2000.0,
+          45.0
+        ],
+        [
+          2000.0,
+          125.0
+        ],
+        [
+          1190.0,
+          125.0
+        ],
+        [
+          1190.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-4f48d4ea-80ff-4104-8fcd-6c05b35ec347",
+      "target_element": "id-2cf4ace2-8518-4fe1-a70d-3454473bfab9"
+    },
+    {
+      "id": "id-39c9bc1c-066d-48fc-a8f1-4948919b06f5",
+      "source": "id-f4c932d8-580b-450a-9734-3ecdbb57a419",
+      "target": "id-3262fb31-a3c1-4147-897c-c812c11f038b",
+      "points": [
+        [
+          2270.0,
+          45.0
+        ],
+        [
+          2270.0,
+          125.0
+        ],
+        [
+          380.0,
+          125.0
+        ],
+        [
+          380.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-4eef2c91-af90-4baf-aead-2a5b07f2d4b9",
+      "target_element": "id-7698e282-bd8f-4dba-a1d2-71c2425cd540"
+    },
+    {
+      "id": "id-55f5ea23-6642-4463-b2bf-4306307d9f79",
+      "source": "id-f4c932d8-580b-450a-9734-3ecdbb57a419",
+      "target": "id-fa82a6c7-7848-42a2-9c98-1d0ef422a6a2",
+      "points": [
+        [
+          2270.0,
+          45.0
+        ],
+        [
+          2540.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-4eef2c91-af90-4baf-aead-2a5b07f2d4b9",
+      "target_element": "id-2ff8699b-1903-441f-a425-2f145e298b12"
+    },
+    {
+      "id": "id-18d36890-0811-4eff-908d-6e307a2a0dd1",
+      "source": "id-7113eae9-bfd1-45e8-ac15-2c9b5aeb55de",
+      "target": "id-29197849-eba0-4b03-b251-9120a43e6e9d",
+      "points": [
+        [
+          920.0,
+          45.0
+        ],
+        [
+          920.0,
+          125.0
+        ],
+        [
+          110.0,
+          125.0
+        ],
+        [
+          110.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-085a163b-32fd-45c5-b2b0-4b6ee09db3d9",
+      "target_element": "id-6d5069c8-4bac-4b75-8bd6-a58661aaf35c"
+    },
+    {
+      "id": "id-45089c2e-fce2-40da-a305-c1e77a6cb6c3",
+      "source": "id-7113eae9-bfd1-45e8-ac15-2c9b5aeb55de",
+      "target": "id-8ff360e8-5915-4e21-9824-cfa4d1a793ba",
+      "points": [
+        [
+          920.0,
+          45.0
+        ],
+        [
+          1190.0,
+          45.0
+        ]
+      ],
+      "source_element": "id-085a163b-32fd-45c5-b2b0-4b6ee09db3d9",
+      "target_element": "id-2cf4ace2-8518-4fe1-a70d-3454473bfab9"
+    }
+  ]
+}

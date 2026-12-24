@@ -1,0 +1,430 @@
+{
+  "profile": "views/profile.yaml",
+  "model": "model/architecture.archimate",
+  "views": [
+    {
+      "view": "Motivation overview",
+      "id": "id-b767c273-2ceb-4907-9199-7dd8d012d73c",
+      "checks": [
+        {
+          "check": "identity.view_id",
+          "result": "pass",
+          "detail": "profile id id-b767c273-2ceb-4907-9199-7dd8d012d73c == geometry id id-b767c273-2ceb-4907-9199-7dd8d012d73c"
+        },
+        {
+          "check": "identity.node_set",
+          "result": "pass",
+          "detail": "view nodes 18 == diagram nodes 18"
+        },
+        {
+          "check": "identity.semantics",
+          "result": "pass",
+          "detail": "all node elements resolve with matching type/name"
+        },
+        {
+          "check": "coverage.selected_relations",
+          "result": "pass",
+          "detail": "0 missing of 5"
+        },
+        {
+          "check": "geometry.no_unrelated_overlap",
+          "result": "pass",
+          "detail": "0 overlapping unrelated pair(s)"
+        },
+        {
+          "check": "geometry.no_edge_through_node",
+          "result": "pass",
+          "detail": "0 crossing(s)"
+        },
+        {
+          "check": "accessibility.text_alternative",
+          "result": "pass",
+          "detail": "text/role/aria/label present"
+        },
+        {
+          "check": "link.no_absolute_dev_paths",
+          "result": "pass",
+          "detail": "no localhost/file absolute paths"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "view": "Stakeholder viewpoint",
+      "id": "id-2d94a818-c81a-41cf-b6f7-dcd90a454e22",
+      "checks": [
+        {
+          "check": "identity.view_id",
+          "result": "pass",
+          "detail": "profile id id-2d94a818-c81a-41cf-b6f7-dcd90a454e22 == geometry id id-2d94a818-c81a-41cf-b6f7-dcd90a454e22"
+        },
+        {
+          "check": "identity.node_set",
+          "result": "pass",
+          "detail": "view nodes 9 == diagram nodes 9"
+        },
+        {
+          "check": "identity.semantics",
+          "result": "pass",
+          "detail": "all node elements resolve with matching type/name"
+        },
+        {
+          "check": "coverage.selected_relations",
+          "result": "pass",
+          "detail": "0 missing of 4"
+        },
+        {
+          "check": "geometry.no_unrelated_overlap",
+          "result": "pass",
+          "detail": "0 overlapping unrelated pair(s)"
+        },
+        {
+          "check": "geometry.no_edge_through_node",
+          "result": "pass",
+          "detail": "0 crossing(s)"
+        },
+        {
+          "check": "accessibility.text_alternative",
+          "result": "pass",
+          "detail": "text/role/aria/label present"
+        },
+        {
+          "check": "link.no_absolute_dev_paths",
+          "result": "pass",
+          "detail": "no localhost/file absolute paths"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "view": "Goal Realization viewpoint",
+      "id": "id-1eb121f8-a11d-4e39-8189-9d61248a3643",
+      "checks": [
+        {
+          "check": "identity.view_id",
+          "result": "pass",
+          "detail": "profile id id-1eb121f8-a11d-4e39-8189-9d61248a3643 == geometry id id-1eb121f8-a11d-4e39-8189-9d61248a3643"
+        },
+        {
+          "check": "identity.node_set",
+          "result": "pass",
+          "detail": "view nodes 8 == diagram nodes 8"
+        },
+        {
+          "check": "identity.semantics",
+          "result": "pass",
+          "detail": "all node elements resolve with matching type/name"
+        },
+        {
+          "check": "coverage.selected_relations",
+          "result": "pass",
+          "detail": "0 missing of 1"
+        },
+        {
+          "check": "geometry.no_unrelated_overlap",
+          "result": "pass",
+          "detail": "0 overlapping unrelated pair(s)"
+        },
+        {
+          "check": "geometry.no_edge_through_node",
+          "result": "pass",
+          "detail": "0 crossing(s)"
+        },
+        {
+          "check": "accessibility.text_alternative",
+          "result": "pass",
+          "detail": "text/role/aria/label present"
+        },
+        {
+          "check": "link.no_absolute_dev_paths",
+          "result": "pass",
+          "detail": "no localhost/file absolute paths"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "view": "Principles viewpoint",
+      "id": "id-c4767fd8-a4d6-461c-a54b-577d91237e5c",
+      "checks": [
+        {
+          "check": "identity.view_id",
+          "result": "pass",
+          "detail": "profile id id-c4767fd8-a4d6-461c-a54b-577d91237e5c == geometry id id-c4767fd8-a4d6-461c-a54b-577d91237e5c"
+        },
+        {
+          "check": "identity.node_set",
+          "result": "pass",
+          "detail": "view nodes 3 == diagram nodes 3"
+        },
+        {
+          "check": "identity.semantics",
+          "result": "pass",
+          "detail": "all node elements resolve with matching type/name"
+        },
+        {
+          "check": "coverage.selected_relations",
+          "result": "pass",
+          "detail": "0 missing of 0"
+        },
+        {
+          "check": "geometry.no_unrelated_overlap",
+          "result": "pass",
+          "detail": "0 overlapping unrelated pair(s)"
+        },
+        {
+          "check": "geometry.no_edge_through_node",
+          "result": "pass",
+          "detail": "0 crossing(s)"
+        },
+        {
+          "check": "accessibility.text_alternative",
+          "result": "pass",
+          "detail": "text/role/aria/label present"
+        },
+        {
+          "check": "link.no_absolute_dev_paths",
+          "result": "pass",
+          "detail": "no localhost/file absolute paths"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "view": "Strategy viewpoint",
+      "id": "id-50a8f3ef-8074-4036-ba4d-ecff69d14c13",
+      "checks": [
+        {
+          "check": "identity.view_id",
+          "result": "pass",
+          "detail": "profile id id-50a8f3ef-8074-4036-ba4d-ecff69d14c13 == geometry id id-50a8f3ef-8074-4036-ba4d-ecff69d14c13"
+        },
+        {
+          "check": "identity.node_set",
+          "result": "pass",
+          "detail": "view nodes 11 == diagram nodes 11"
+        },
+        {
+          "check": "identity.semantics",
+          "result": "pass",
+          "detail": "all node elements resolve with matching type/name"
+        },
+        {
+          "check": "coverage.selected_relations",
+          "result": "pass",
+          "detail": "0 missing of 4"
+        },
+        {
+          "check": "geometry.no_unrelated_overlap",
+          "result": "pass",
+          "detail": "0 overlapping unrelated pair(s)"
+        },
+        {
+          "check": "geometry.no_edge_through_node",
+          "result": "pass",
+          "detail": "0 crossing(s)"
+        },
+        {
+          "check": "accessibility.text_alternative",
+          "result": "pass",
+          "detail": "text/role/aria/label present"
+        },
+        {
+          "check": "link.no_absolute_dev_paths",
+          "result": "pass",
+          "detail": "no localhost/file absolute paths"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "view": "Requirements Realization viewpoint",
+      "id": "id-2a010aa9-8ba4-4628-b96d-a45af565cc3c",
+      "checks": [
+        {
+          "check": "identity.view_id",
+          "result": "pass",
+          "detail": "profile id id-2a010aa9-8ba4-4628-b96d-a45af565cc3c == geometry id id-2a010aa9-8ba4-4628-b96d-a45af565cc3c"
+        },
+        {
+          "check": "identity.node_set",
+          "result": "pass",
+          "detail": "view nodes 9 == diagram nodes 9"
+        },
+        {
+          "check": "identity.semantics",
+          "result": "pass",
+          "detail": "all node elements resolve with matching type/name"
+        },
+        {
+          "check": "coverage.selected_relations",
+          "result": "pass",
+          "detail": "0 missing of 0"
+        },
+        {
+          "check": "geometry.no_unrelated_overlap",
+          "result": "pass",
+          "detail": "0 overlapping unrelated pair(s)"
+        },
+        {
+          "check": "geometry.no_edge_through_node",
+          "result": "pass",
+          "detail": "0 crossing(s)"
+        },
+        {
+          "check": "accessibility.text_alternative",
+          "result": "pass",
+          "detail": "text/role/aria/label present"
+        },
+        {
+          "check": "link.no_absolute_dev_paths",
+          "result": "pass",
+          "detail": "no localhost/file absolute paths"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "view": "Business layer",
+      "id": "id-66412ba6-84f0-4539-a7cf-2ef40261a825",
+      "checks": [
+        {
+          "check": "identity.view_id",
+          "result": "pass",
+          "detail": "profile id id-66412ba6-84f0-4539-a7cf-2ef40261a825 == geometry id id-66412ba6-84f0-4539-a7cf-2ef40261a825"
+        },
+        {
+          "check": "identity.node_set",
+          "result": "pass",
+          "detail": "view nodes 12 == diagram nodes 12"
+        },
+        {
+          "check": "identity.semantics",
+          "result": "pass",
+          "detail": "all node elements resolve with matching type/name"
+        },
+        {
+          "check": "coverage.selected_relations",
+          "result": "pass",
+          "detail": "0 missing of 11"
+        },
+        {
+          "check": "geometry.no_unrelated_overlap",
+          "result": "pass",
+          "detail": "0 overlapping unrelated pair(s)"
+        },
+        {
+          "check": "geometry.no_edge_through_node",
+          "result": "pass",
+          "detail": "0 crossing(s)"
+        },
+        {
+          "check": "accessibility.text_alternative",
+          "result": "pass",
+          "detail": "text/role/aria/label present"
+        },
+        {
+          "check": "link.no_absolute_dev_paths",
+          "result": "pass",
+          "detail": "no localhost/file absolute paths"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "view": "Application layer",
+      "id": "id-54d5a2ac-95c3-406b-a961-357364af52ad",
+      "checks": [
+        {
+          "check": "identity.view_id",
+          "result": "pass",
+          "detail": "profile id id-54d5a2ac-95c3-406b-a961-357364af52ad == geometry id id-54d5a2ac-95c3-406b-a961-357364af52ad"
+        },
+        {
+          "check": "identity.node_set",
+          "result": "pass",
+          "detail": "view nodes 12 == diagram nodes 12"
+        },
+        {
+          "check": "identity.semantics",
+          "result": "pass",
+          "detail": "all node elements resolve with matching type/name"
+        },
+        {
+          "check": "coverage.selected_relations",
+          "result": "pass",
+          "detail": "0 missing of 8"
+        },
+        {
+          "check": "geometry.no_unrelated_overlap",
+          "result": "pass",
+          "detail": "0 overlapping unrelated pair(s)"
+        },
+        {
+          "check": "geometry.no_edge_through_node",
+          "result": "pass",
+          "detail": "0 crossing(s)"
+        },
+        {
+          "check": "accessibility.text_alternative",
+          "result": "pass",
+          "detail": "text/role/aria/label present"
+        },
+        {
+          "check": "link.no_absolute_dev_paths",
+          "result": "pass",
+          "detail": "no localhost/file absolute paths"
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "view": "Business Application requirements realization",
+      "id": "id-ddcc3822-474f-4e47-8a7d-ee746cc56515",
+      "checks": [
+        {
+          "check": "identity.view_id",
+          "result": "pass",
+          "detail": "profile id id-ddcc3822-474f-4e47-8a7d-ee746cc56515 == geometry id id-ddcc3822-474f-4e47-8a7d-ee746cc56515"
+        },
+        {
+          "check": "identity.node_set",
+          "result": "pass",
+          "detail": "view nodes 13 == diagram nodes 13"
+        },
+        {
+          "check": "identity.semantics",
+          "result": "pass",
+          "detail": "all node elements resolve with matching type/name"
+        },
+        {
+          "check": "coverage.selected_relations",
+          "result": "pass",
+          "detail": "0 missing of 11"
+        },
+        {
+          "check": "geometry.no_unrelated_overlap",
+          "result": "pass",
+          "detail": "0 overlapping unrelated pair(s)"
+        },
+        {
+          "check": "geometry.no_edge_through_node",
+          "result": "pass",
+          "detail": "0 crossing(s)"
+        },
+        {
+          "check": "accessibility.text_alternative",
+          "result": "pass",
+          "detail": "text/role/aria/label present"
+        },
+        {
+          "check": "link.no_absolute_dev_paths",
+          "result": "pass",
+          "detail": "no localhost/file absolute paths"
+        }
+      ],
+      "result": "pass"
+    }
+  ],
+  "result": "pass"
+}

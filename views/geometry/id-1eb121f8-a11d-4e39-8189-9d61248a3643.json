@@ -1,0 +1,105 @@
+{
+  "id": "id-1eb121f8-a11d-4e39-8189-9d61248a3643",
+  "layout": "model-fixed",
+  "nodes": [
+    {
+      "id": "id-a6fb2527-2b0f-40fd-bace-7eed26c029d5",
+      "element": "id-f4fae70f-fb1e-470e-9f62-073343ec713a",
+      "x": 60.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Goal",
+      "label": "Publish one edition per scheduled day"
+    },
+    {
+      "id": "id-f0bc54a0-7951-4ae6-a393-57ccedae8590",
+      "element": "id-1de3d09d-d88d-488f-9bc5-4bde6afa1afc",
+      "x": 340.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Goal",
+      "label": "Make AI developments understandable without losing depth"
+    },
+    {
+      "id": "id-c00955c5-a942-46a4-bcba-25e017597305",
+      "element": "id-fd67e5f1-0c97-4722-8c2a-e20a8d71a680",
+      "x": 620.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Goal",
+      "label": "Deliver readable and spoken editions independently"
+    },
+    {
+      "id": "id-c0e0c8b0-c869-4ff5-a494-c5f1c54b0112",
+      "element": "id-0275ca7a-b648-4846-b154-50b61ae56ad6",
+      "x": 900.0,
+      "y": 60.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Requirement",
+      "label": "Fixed edition time and eligibility window"
+    },
+    {
+      "id": "id-4cc48fbc-c6bb-4498-b10b-fbf26936ce43",
+      "element": "id-cff21fc2-f27d-40ab-b0b3-15760ba34925",
+      "x": 60.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Requirement",
+      "label": "Novelty gate before publication"
+    },
+    {
+      "id": "id-d195e465-305a-44fd-8f30-101a0d69e496",
+      "element": "id-d09d6746-d8c6-4753-99ba-1b0da89bd66f",
+      "x": 340.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Requirement",
+      "label": "Three products only"
+    },
+    {
+      "id": "id-e5a2b404-b838-4e5f-9a33-9ac5bc0524de",
+      "element": "id-28f90739-3b1c-47bc-9db0-30d768fca2c2",
+      "x": 620.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Constraint",
+      "label": "No scheduled task or system changes"
+    },
+    {
+      "id": "id-c895216c-bb10-4655-b223-82e681531c5a",
+      "element": "id-4d961413-8da5-480f-82d3-c7bc7de60171",
+      "x": 900.0,
+      "y": 190.0,
+      "width": 220.0,
+      "height": 70.0,
+      "type": "Constraint",
+      "label": "No fabrication or unverified pass"
+    }
+  ],
+  "edges": [
+    {
+      "id": "id-6bba3fc4-2d05-42c3-bef1-0f2bf17c1dfd",
+      "source": "id-a6fb2527-2b0f-40fd-bace-7eed26c029d5",
+      "target": "id-d195e465-305a-44fd-8f30-101a0d69e496",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "source_element": "id-f4fae70f-fb1e-470e-9f62-073343ec713a",
+      "target_element": "id-d09d6746-d8c6-4753-99ba-1b0da89bd66f"
+    }
+  ]
+}
