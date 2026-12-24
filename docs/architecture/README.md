@@ -47,3 +47,4 @@ This directory contains the canonical Business and Application architecture slic
 
 ## Model and views
 The authoritative model is `model/architecture.archimate`. The views are generated artifacts and are never independent sources of truth.
+
