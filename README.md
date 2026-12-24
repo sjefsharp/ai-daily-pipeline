@@ -24,6 +24,7 @@ A new publication or product is a new project. The core pipeline should accept a
 - Per-PR auto-merge: `pr_loop.py --auto-merge` enables GitHub auto-merge only when all required checks pass and review threads are resolved, then waits for the merge (respects repo auto-merge permission and required checks; reports BLOCKED if auto-merge is not enabled).
 - Decision governance validators: `scripts/validate_decision_governance.py` and `scripts/validate_decision_records.py` with their regression tests.
 - Issue-graph validation: `scripts/validate_issue_graph.py` checks read-only snapshots for missing dependency references and dependency cycles (fixtures-only scope; path confined to `tests/fixtures`), with regression tests in `scripts/test_validate_issue_graph.py`.
+- Conformance validation: `scripts/validate_conformance.py` checks coverage records for missing required decisions, stale evidence (baseline revision vs current), unapproved changes in change-control scope (`docs/strategy/*`, `model/architecture.archimate`, `docs/architecture/**`), and incomplete phase contracts (sources: ADR scope-status fields, HEAD of `model/architecture.archimate`), with regression tests in `scripts/test_validate_conformance.py`.
 - The delivery charter is in `docs/delivery-charter.md`.
 
 ## Current state
