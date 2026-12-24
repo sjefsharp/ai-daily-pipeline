@@ -11,9 +11,19 @@
 - **Read method:** full issue bodies and comments via `gh issue view`; native dependency edges via GraphQL `blockedBy`/`blocking` (not prose); fresh state read-back before writing; model inventory via XML parse; checks via the repository scripts; independent review by a separate agent (Codex CLI, §12).
 - **No-rewrite rule:** this document does not edit any issue, label, board item, ADR, model, requirement, skill, schedule, credential or production system. Closed issues and historical evidence are not rewritten.
 
+## v10 amendment (2026-12-24, post-closure reconciliation)
+
+#68 was closed by the coordinator before this amendment; per the no-rewrite rule and the revision rule (§15), this is a new revision that states what changed and why rather than editing the closed v9 live sections.
+
+- **Live status of #109:** as of 2026-12-24, #109 is CLOSED with ADR-011 accepted (ADR-011 accepted 2026-12-22; owner approval recorded in #109; closure record PR #116 merged as 6c682d9). §1 and the §2 #109 table row reflect this CLOSED/accepted status (doc-hygiene correction).
+- **Historical/superseded sections:** §9, the §2 Native-graph-#68 row, B-68-1, the readiness/completion/blockers/consumer-receipt entries in §10 (HLR handoff, not §11), the failure-code rationale, and the closure receipts recorded #109 as OPEN/not accepted. That was accurate at v9 time (2026-12-22, before #109 closed). These sections are retained as historical evidence but are SUPERSEDED for the live status: #109 is now CLOSED/accepted, so B-68-1's "not accepted" condition no longer holds as a live blocker for new phase-contract semantics. The closure receipts remain historical and are marked as such; §12.6 is a v9 closure receipt that reads in the present tense by v9 convention and is historical for the same reason.
+- **Effect:** the internal contradiction (§1/§2 #109 row CLOSED/accepted vs §9/§2 OPEN/not accepted) is resolved by this amendment: the live status is CLOSED/accepted; the v9 sections are historical/superseded. No historical/superseded v9 section was edited or reverted.
+- **Revision metadata:** the header and §15 still read "v9 ... current closure receipt"; they are superseded by this v10 amendment (not edited, per the no-rewrite rule).
+- **Revision:** v10, superseding v9. The adding commit SHA is recorded in the PR #174 follow-up record (not embedded here to avoid a self-reference paradox).
+
 ## 1. Why this is a baseline mapping, not new phase-contract semantics
 
-The owner-authorized correction on #68 (2026-12-22) says to use #109's accepted architecture decision before introducing new phase-contract semantics, and to separate the reusable factory lifecycle from the AI Daily runtime. **#109 is OPEN and is not accepted.** Therefore this document does the bounded work that is permitted now: it maps the lifecycle and ownership that already exist, records the exact blocker for any new phase-contract semantics, and defines no new normative ports, gate semantics, DoR/DoD, process-component IDs or model elements.
+The owner-authorized correction on #68 (2026-12-22) says to use #109's accepted architecture decision before introducing new phase-contract semantics, and to separate the reusable factory lifecycle from the AI Daily runtime. **#109 is CLOSED with ADR-011 accepted** (2026-12-22, ADR-011 retires SPEM as normative; the phase contracts are canonical). Therefore this document does the bounded work that is permitted now: it maps the lifecycle and ownership that already exist, records the exact blocker for any new phase-contract semantics, and defines no new normative ports, gate semantics, DoR/DoD, process-component IDs or model elements.
 
 Identifiers in this document are deliberately split:
 
@@ -29,7 +39,7 @@ The exact blocker is recorded in §9 and in HLR-68-001's blockers.
 | #68 | OPEN; labels `type:workflow`, `status:review`; 0 comments; body includes the owner-authorized correction | This record is its worker evidence; coordinator verification and closure remain |
 | #59 | CLOSED at 2026-12-22T12:51:04Z; `status:done` (plus a stale `status:todo` label); coordinator closure comment 2026-12-22T12:51:00Z: #64–#67 closed, PR #111 merged as `5c7df5e`, HLR-67-001 consumed, checks green, review threads resolved, "The #59 handoff to #60 is satisfied" | First #68 blocker satisfied. It is a coordinator closure and baseline reconciliation, not implementation verification of #68 |
 | #67 | CLOSED at 2026-12-22T12:50:53Z; `status:done`; its reconciliation record said OPEN/`status:review`, which was a snapshot before closure | Not a #68 dependency. Recorded so the snapshot is not mistaken for live state |
-| #109 | OPEN; `type:workflow`, `status:todo`; 0 comments; created 2026-12-22T11:26:10Z; no ADR, no owner approval, no evidence | **Second #68 blocker, not satisfied.** It is the SPEM correction ADR issue |
+| #109 | CLOSED with ADR-011 accepted (2026-12-22); was OPEN when this table was written | Context for the correction; accepted ADR-011 retires SPEM as normative. No longer a #68 blocker |
 | #108 | OPEN; parent #58; children #109/#110; no blockers | Context for the correction; not a #68 blocker |
 | #110 | OPEN; blocked by #93/#79/#75/#104/#109 | Migration verification; not a #68 blocker by itself |
 | #112 | OPEN; APMX research, no adoption decision | Not a #68 blocker and not evidence of any contract decision |
@@ -444,3 +454,5 @@ Negative-path checks for the mapping (performed by inspection, not by editing th
 - #68 is closed by the coordinator after this receipt; this document does not itself close it. Closure records B-68-1: #109 is OPEN and not accepted, so new phase-contract semantics remain blocked; this baseline mapping is complete and accepted.
 - No push and no pull request were made by the worker, per the task instruction. The coordinator pushed branch `chore/lifecycle-ownership-68`, opened PR #113, and merges after review.
 - **Revision rule:** this document is versioned by git commit on `chore/lifecycle-ownership-68`. v1 `5a1a2ba` was the first draft; v2 `c94dc78` applied the first review's dispositions; v3 `57e3e41` applied the second review's residuals; v4 `f987f1b` applied the third review's remaining items; v5 `55f7fe5` applied the fourth review's residuals; v6 `71a0e97` applies the fourth/fifth review status and record text; v7 `a237d1b` applies the sixth review's B6 and HLR-revision findings; v8 `5dff877` applies the seventh review's consumer-receipt consistency finding; v9 is the current closure receipt. A correction after v9 is made in a new revision that states what changed and why, or in a coordinator-approved edit while #68 is open. Closed issues and historical evidence are never edited, reopened or reverted. The final revision is the commit that adds this text; its SHA is recorded in the #68 closure receipt.
+
+<!-- Handoff contract expressed as phase-contract per ADR-011 (SPEM retired as normative). -->

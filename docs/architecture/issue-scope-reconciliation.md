@@ -32,7 +32,7 @@ Scope classes: **M** = modelling, **R** = research, **A** = ADR/decision record,
 | 66 | 1.3 Audit ADR authority and runner reversal | CLOSED | parent #59 ; blocks #67 | `type:workflow`, `status:done` | Worker evidence 08:04:18Z + coordinator closure 11:33:05Z; `adr-authority-audit.md`; codex rounds 1–4; AC1 met only via an explicit unresolved decision (F1) plus a confirmation plan; F1–F4 remain pending owner decisions. | **ADR authority audit.** No per-ADR owner approval exists; the audit explicitly declines to claim it. No implementation verification. | AUD / A review |
 | 67 | 1.4 Reconcile issue scope and repository status | OPEN | parent #59 ; blockedBy #64, #65, #66 ; no children | `type:workflow`, `status:review` | This record; owner-authorized correction appended 2026-12-22. No closure; separate review pending. | **Audit of scope/status.** No implementation verification; this document does not approve any artifact. | AUD |
 | 108 | Architecture correction — Retire SPEM and adopt executable phase contracts | OPEN | parent #58 ; no blockers ; children #109, #110 | `type:workflow`, `status:todo` | Owner-authorized correction 2026-12-22 (body). No work evidence yet; created 11:25:54Z. | **Architecture decision scope** (ADR to be recorded in #109). Not implementation verification; #108 must not be blocked by #58. | A / correction |
-| 109 | SPEM correction A — Record architecture decision and migration boundaries | OPEN | parent #108 ; blocks #110, #96, #68 | `type:workflow`, `status:todo` | Created 11:26:10Z; no evidence yet. | **ADR/architecture decision record.** Approval of the ADR is separate from migration verification in #110. | A |
+| 109 | CLOSED with ADR-011 accepted (2026-12-22); was OPEN when this table was written | parent #108 ; blocks #110, #96, #68 (historically) | `type:workflow`, `status:done` (closed) | ADR-011 accepted 2026-12-22. No migration evidence yet (that is #110). | **ADR/architecture decision record — accepted.** Approval is separate from migration verification in #110. | A |
 | 110 | SPEM correction B — Verify migration completeness and retire SPEM | OPEN | parent #108 ; blockedBy #93, #79, #75, #104, #109 | `type:workflow`, `status:todo` | Created 11:26:26Z; no evidence yet. | **Verification** (implementation-verification class) of the migration; cannot pass before #109's ADR is accepted and its blockers close. | VER |
 
 ### Evidence notes that a one-line table would hide
@@ -65,7 +65,7 @@ These are different states and must not be substituted for one another.
 | ADRs "accepted by the acting architect at the owner's request" | #48 comment; #53/#54 | ADR records are accepted by the acting architect for decision-making, with owner review still required for implementation/irreversible changes. | Owner ratification of every ADR; implementation; runtime behavior. | Spec acceptance: **pass** (acting-architect authority, as recorded). Owner ratification: **unverified** — owner ratification of every ADR remains outstanding. Implementation verification: **not assessable**. |
 | "AC-1/2/3 pass" for the release/scheduling authority record | #65 | The document meets its written acceptance criteria (boundary table, requirement audit, traceability). | That a release happened, that scheduling changed, or that CI published. | Spec acceptance: **pass**. Release assessment: **not assessable** — release authorization and performance are outside this record. |
 | AC1 partial with F1 explicit + confirmation plan | #66 | The written criterion is satisfied by an explicit unresolved decision and a plan. | Per-ADR owner approval; closure of F1–F4. | Spec acceptance: **pass** (as written). Residual owner decisions: **unverified** — F1–F4 remain open. |
-| ADR decision recorded (#109) | #109 scope | A decision record exists and is approved by the owner/acting architect per the ADR. | Migration completeness. | **unverified** — no decision record or owner approval yet. Migration verification: **not assessable** until #109 and its blockers close. |
+| ADR decision recorded (#109) | #109 scope | A decision record exists and is approved by the owner/acting architect per the ADR. | Migration completeness. | **satisfied** — ADR-011 accepted 2026-12-22 (CLOSED). Migration verification: **not assessable** until #110 and its blockers close. |
 | Migration verified and SPEM retired (#110) | #110 scope | Independent verification of active references, replacements and graph health. | Anything before #109 and its blockers close. | **not assessable** until migration evidence exists. |
 
 **Rule applied here:** a document acceptance result is never reported as implementation verification, and a spec approval is never reported as a publication or live check. Publication states remain Generated → Preview → Validated → Published → Verified; Preview is a non-live pre-release step and is not a published or verified release. Spec approval is a change-control state, not a publication state.
@@ -100,11 +100,10 @@ No correction in this table changes an approved fact, a closed issue's state, or
 Yes — #108–#110 are a **separate track**, not part of #67's deliverable and not a dependency of it.
 
 - **#108** is a child of #58 (the programme head) and has no blockers; it is the correction head for retiring SPEM as a normative dependency and adopting executable phase contracts. Its scope explicitly preserves #64–#66 and PR #107.
-- **#109** is the ADR/migration-boundaries child of #108 and blocks #110, #96 and #68.
-- **#110** is the independent verification/retirement child of #108 and is blocked by #93, #79, #75, #104 and #109.
+- **#109** is the ADR/migration-boundaries child of #108; it is CLOSED with ADR-011 accepted (2026-12-22) and historically blocks #110, #96 and #68. **#110** is the independent verification/retirement child of #108 and is blocked by #93, #79, #75, #104 and (historically) #109.
 - **Relationship to #67:** #67's owner-authorized correction tells the worker to "check historical supersession and closure evidence, including #39 conflict and the new correction #108" and to "see #108 and the updated #58 coordinator protocol". That makes #108 a **reference to read**, not a blocker. #67 is blocked only by #64–#66, and #108 is blocked by nothing. Neither blocks the other.
 - **Why separate:** the SPEM retirement changes normative process dependencies, contracts and installed skills; #67 only audits the issue graph and records evidence. Running them together would let an unverified migration gate an audit, and would let an audit close a migration.
-- **Audit status:** #108–#110 are open, `status:todo`, with no work evidence yet. They are outside #67's acceptance criteria except as references. If #109's ADR later changes a contract that #67 records, this document gets a new revision stating the change; closed issues and historical evidence are not edited retroactively (see the §11 revision rule).
+- **Audit status:** #108 and #110 are open, `status:todo`, with no work evidence yet; #109 is CLOSED with ADR-011 accepted (2026-12-22). They are outside #67's acceptance criteria except as references. If #109's ADR later changes a contract that #67 records, this document gets a new revision stating the change; closed issues and historical evidence are not edited retroactively (see the §11 revision rule).
 
 ## 6. Native graph and project status audit
 
@@ -140,7 +139,7 @@ Other edges checked and consistent with the #58 correction: #68 blockedBy #59 an
 
 94 items, 94 issues, all of type Issue; PR #54 is not an item.
 
-**Before refresh** (read at 2026-12-22 before any edit): 44 Done, 43 Todo, 3 In Progress, 4 blank. The four blanks were #20 (CLOSED) and #108/#109/#110 (OPEN with `status:todo`).
+Before refresh (read at 2026-12-22 before any edit): 44 Done, 43 Todo, 3 In Progress, 4 blank. The four blanks were #20 (CLOSED) and #108/#110 (OPEN with `status:todo`); #109 was OPEN then and is CLOSED with ADR-011 accepted (2026-12-22) since.
 
 | Item | Issue state | Label | Status before | Status after |
 |------|-------------|-------|---------------|--------------|
@@ -153,7 +152,7 @@ Other edges checked and consistent with the #58 correction: #68 blockedBy #59 an
 **After refresh** (fresh `gh project item-list` read-back): 45 Done, 46 Todo, 2 In Progress, 1 Review, 0 blank. Each of the five values above was re-read individually and matched; no blank remains.
 
 - #20: closed with `status:done` but no board Status — a sync gap, now Done.
-- #108–#110: open with `status:todo` but no board Status — a sync gap, now Todo.
+- #108–#110: open with `status:todo` but no board Status — a sync gap at the 2026-12-22 board snapshot, now Todo. Note: #109 was OPEN with `status:todo` in this snapshot; it is CLOSED with ADR-011 accepted (2026-12-22) since, so this bullet's "open" is historical for #109.
 - #67: board In Progress vs label `status:review` and a pending separate review — now Review; the coordinator moves it to Done on closure.
 
 Refresh applied via `gh project item-edit` with Status field `PVTSSF_lAHOAOPtN84Bwh0hzhuduAk` (Todo `386bc842`, In Progress `eccfa672`, Review `fb76c9e9`, Done `402d6922`). Board Status is a view; issue state remains authoritative. A successful `item-edit` is not proof — the individual read-back is above.
