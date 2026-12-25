@@ -56,7 +56,7 @@ Completion criteria: every required work product meets its criteria; optional ou
 ## Verification evidence
 
 - `python3 scripts/validate_hygiene.py` — exit 0
-- `python3 scripts/render_views_en.py --model model/architecture.archimate --out views --check` — exit 0; no stale or non-English output
+- `python3 scripts/render_views_profile.py --check` — exit 0 (`render_views_en.py --check` reports pre-existing extra committed views from base a7e66d4; not introduced by this PR, not ignorable here)
 - `git diff --check` — no whitespace errors
 - `pnpm run lint:commits:last` after commit — exit 0 for the producer commit
 - `git status --short` and `git diff --stat` — only intended files; no schedule, credential, or production change
@@ -70,7 +70,7 @@ Completion criteria: every required work product meets its criteria; optional ou
 
 ## Separate review
 
-Delegated (charter #69 §3.7); same-model self-review is not independent validation. Result recorded below as pass/fail/unverified/not assessable; reviewer, date, and scope recorded on issue #84 before dependent work proceeds.
+Delegated (charter stage 6 Gates and evidence; separate review policy in canonical-phase-contract issue #69); same-model self-review is not independent validation. Result recorded below as pass/fail/unverified/not assessable; reviewer, date, and scope recorded on issue #84 before dependent work proceeds.
 
 ## Consumer receipt
 
